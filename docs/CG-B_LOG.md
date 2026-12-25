@@ -73,3 +73,14 @@ Updated alongside:
    - In debug mode, `TenantDnsService` appends the domain to the Windows hosts file. This fails silently without admin rights.
 
    The CG-B plan said B4 used "local provisioning" only, and that was wrong. **B4 waits for the user's decision.**
+
+## 2026-12-25 · B4 decision: a test bucket first (option b)
+
+The user chose (b): point the local Enroll's S3 settings at an empty test bucket, then create the demo store.
+
+Checked in the code:
+- `S3Service::ensureBucketExists()` (create a bucket, open public access, set a public-read policy) is called nowhere.
+- Provisioning only calls `createFolder()`: one `headObject` and one empty `putObject` (`<store uuid>/`) in the configured bucket. So the test bucket must already exist.
+- Enroll reads the settings from the database first (Admin → Settings → S3, table `system_settings`), then from `config/app_local.php`.
+
+The user changes the settings in Enroll's staff area. The values are never read or written by Claude.
