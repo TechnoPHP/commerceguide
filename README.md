@@ -13,7 +13,7 @@ It is a static website built with [Astro Starlight](https://starlight.astro.buil
 | `src/assets/shots/` | Screenshots, taken by the scripts in `tools/shots/`. |
 | `src/styles/guide.css` | The guide's look. |
 | `tools/` | The screenshot scripts and the link check. |
-| `deploy/apache/` | The local Apache virtual host (`guide.saleswim.local`). |
+| `deploy/apache/` | The local Apache virtual host (`guide.shopify.local`). |
 | `docs/` | Working documents: the plan, logs and records of each part. Not on the website. |
 
 ## Commands
@@ -24,7 +24,7 @@ Run them in this folder (PowerShell on Windows).
 |---|---|
 | `npm install` | Once, after cloning. Then `npx playwright install chromium` for the screenshots. |
 | `npm run dev` | A local preview at http://localhost:4321 that reloads as you edit. |
-| (Apache) | The built site at **http://guide.saleswim.local**: see `deploy/apache/guide.saleswim.local.conf` (a hosts line and a virtual host; run `npm run build` after each change). |
+| (Apache) | The built site at **http://guide.shopify.local**: see `deploy/apache/guide.shopify.local.conf` (a hosts line and a virtual host; run `npm run build` after each change). |
 | `npm run build` | The site in `dist/`, with its search index. |
 | `npm run check:links` | After a build: every link inside the site leads to a page. |
 | `npm run shots:enroll` | Retake Enroll's sign-up screenshots from the **local** Enroll (`ENROLL_URL`, default `http://enrollnow.local`). |
