@@ -76,11 +76,12 @@ export async function exampleValues(page, swaps = []) {
 	await page.evaluate(([pairs, platform]) => {
 		document.querySelectorAll('[id^="__debug_kit"], .debug-kit-toolbar, iframe[src*="debug-kit"], iframe[src*="debug_kit"]').forEach((n) => n.remove());
 		document.querySelectorAll('#subdomain_status, #domain_status').forEach((n) => { n.textContent = ''; n.className = 'form-hint'; });
-		const local = /[a-z0-9.-]*(shopify|enrollnow|saleswim)\.local/gi;
+		// Only the local host part changes: demohome.shopify.local -> demohome.yourplatform.example.
+		const local = /\b(shopify|enrollnow|saleswim)\.local\b/gi;
 		const swap = (s) => pairs.reduce((acc, [from, to]) => (from ? acc.split(from).join(to) : acc), s);
 		const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
 		for (let n = walk.nextNode(); n; n = walk.nextNode()) {
-			n.nodeValue = swap(n.nodeValue).replace(local, (m) => (m.startsWith('.') ? '.' : '') + platform);
+			n.nodeValue = swap(n.nodeValue).replace(local, platform);
 		}
 		document.querySelectorAll('input').forEach((i) => { if (i.type !== 'hidden' && i.type !== 'password') i.value = swap(i.value); });
 	}, [swaps, PLATFORM]);

@@ -84,3 +84,44 @@ Checked in the code:
 - Enroll reads the settings from the database first (Admin → Settings → S3, table `system_settings`), then from `config/app_local.php`.
 
 The user changes the settings in Enroll's staff area. The values are never read or written by Claude.
+
+## 2026-12-25 · B4, the demo store
+
+**Test bucket (option b, way 1.B):** `enroll-guide-test-cefb87` in `us-west-2`.
+- Created by `tools/shots/enroll-helper.php bucket-create` with the local Enroll's own S3 key, which was never displayed.
+- Private: all public access blocked, owner-enforced objects.
+- The local Enroll pointed at it (`setting-set`) and was **restored afterwards to `vacdobucket`, `us-west-2`**.
+- The bucket holds one empty folder, `7f46501690a4451eaa65dafbc279c02e/`. You can delete it, or keep it for later runs.
+
+**Paused for CR-08.** Before running the store creation, the setup was checked for outside calls. The staff "Edit store" screen called `api.b3c2.com` on every visit, so the user asked to remove it from Enroll first: CR-08 (store app docs `docs/IMPLEMENTATION/CR_08_*`, Enroll commit `e4edb21`).
+
+**Store creation:**
+- `npm run shots:enroll-staff -- --create-store` ran "Create a store for a client" for the newest demo owner (`asha.owner+my2xxdq4@example.com`) and confirmed it.
+- Store `7f46501690a4451eaa65dafbc279c02e`: *Demo Home & Living*, Furniture Store, Growth yearly, `demohome-my2xxdq4.shopify.local`.
+- **The first setup failed** with "Ecommerce tenant setup failed (HTTP 0)". The store app finished the setup with HTTP 200, but it took 22.4 s, and Enroll gives up after 15 s (finding 8).
+- Running provisioning again (`AdminStoreController::runProvisioning`, what the staff "Run provisioning" button does) finished in 1.5 s: CDN, database and DNS active.
+- The hosts-file line was not added (no admin rights). It's only needed to open the store locally (CG-C).
+
+**Pictures:**
+- `signup-09-created.png` (the owner's Step 7).
+- The five store screens.
+- The other owner screens retaken with the store.
+- Staff: `staff-create-review.png`, `staff-create-done.png`.
+
+Picture fixes on the way:
+- `lib.mjs`'s address swap kept only "yourplatform.example" and dropped the subdomain; now only the local host part changes.
+- Some markers were moved off text.
+- **The owner's Step 7** shows "Amount charged $0.00", because the store was created at no charge. That row is left out of the picture; the page explains what a paid sign-up shows.
+
+**Not as planned:**
+- **The add-ons weren't saved.** The demo owner's sign-up has `modules: []`: the script's add-on clicks in Step 3 didn't register (the same code as `enroll-signup.mjs`). So the demo store has the plan's modules only. **To fix before CG-C**, which needs Inventory and warehouses and Point of sale in the demo store: either fix the clicks and add them, or have the Enroll team add them to the store.
+- The staff "Edit store" screen and the rest of the Enroll team's screens are B2, still to do.
+
+### More found in Enroll (not changed)
+
+7. **A "no charge" store gets an open invoice.** `StoreProvisioningService::createInitialInvoice()` marks the first invoice paid only when the payment status is `paid`. The staff path records `admin_confirmed`, so the owner of a store created "Admin Created — No Charge" is asked to pay the full plan (₹988 here).
+8. **Tenant setup times out after 15 s.** `EcommerceRegistryClient` uses a 15 s timeout for `setup`. A first setup ran 22.4 s locally, so the store shows "We hit a snag" and needs "Run provisioning" again, even though the store app finished.
+9. **Step 7 and Setup progress show the domain as "—"**, while the dashboard shows it.
+10. **Billing shows "Demo Home &amp;amp; Living"**: `templates/User/User/billing.php` escapes the name twice (`Html->link(h(...))`).
+11. **Step 7 says 100%, while Setup progress says 83%** for the same store. Locally the SSL certificate stays Waiting; the two pages count it differently.
+12. **The owner's Step 7 for a staff-created store** shows "Payment received" and a Payment box (invoice, Razorpay, $0.00), not "Payment Successful" or "Admin Created".

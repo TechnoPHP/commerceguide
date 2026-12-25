@@ -18,7 +18,9 @@ const BASE = localBase('ENROLL_URL', 'http://enrollnow.local');
 const owner = process.env.OWNER_EMAIL || latestDemoOwner();
 if (!owner) throw new Error('No demo owner found: run `npm run shots:enroll` first, or set OWNER_EMAIL.');
 const password = process.env.OWNER_PASSWORD || demo.password;
-const swaps = [[owner, demo.email]];
+// The demo store's subdomain is unique per run (demohome-<run>); pictures show "demohome".
+const run = owner.match(/\+([a-z0-9]+)@/)?.[1];
+const swaps = [[owner, demo.email], ...(run ? [[`demohome-${run}`, demo.subdomain]] : [])];
 
 const shot = (page, name, marks = [], clip = null) => take(page, OUT, name, marks, { clip, swaps });
 const open = (page, path) => page.goto(`${BASE}${path}`, { waitUntil: 'networkidle' });
@@ -78,6 +80,17 @@ try {
 	await page.fill('#tab-password #password_confirmation', demo.password);
 	await shot(page, 'account-settings-password.png', ['.tab-link[data-tab=password]@right', '#current_password', '#tab-password input[name=password]', '#tab-password #password_confirmation', '#tab-password .btn-primary@corner']);
 
+	// Step 7 · Store created, as the owner sees it (after the store is set up).
+	await open(page, '/onboarding/confirmed');
+	if (page.url().includes('/onboarding/confirmed')) {
+		// The demo store was created by the Enroll team at no charge; a paying owner sees their amount here.
+		// The picture leaves out the "Amount charged" row rather than show $0.00 (CG-B log).
+		await page.evaluate(() => document.querySelectorAll('.details-list li').forEach((li) => { if (/Amount charged/.test(li.textContent)) li.remove(); }));
+		await shot(page, 'signup-09-created.png', ['.success-icon@right', '.two-col .card', '.two-col .card:nth-child(2)', '.provision-summary', '.checklist', 'a.btn-primary:has(.fa-arrow-right)@right']);
+	} else {
+		console.warn('skipped signup-09-created.png: the demo owner has no finished sign-up');
+	}
+
 	// A store's screens: only when the demo owner has a store.
 	if (!store) {
 		console.warn('The demo owner has no store yet: the store screens are skipped (see CG-B B4).');
@@ -88,9 +101,9 @@ try {
 		await open(page, `${s}/edit`);
 		await shot(page, 'account-store-edit-details.png', ['.tab-link[data-tab=details]', '#name', 'input[name=email]', '#tab-details .btn-primary@corner']);
 		await page.click('.tab-link[data-tab=modules]');
-		await shot(page, 'account-store-edit-modules.png', ['.tab-link[data-tab=modules]', '#tab-modules .eyebrow', '#tab-modules .eyebrow:nth-of-type(2)', '#tab-modules form button@right']);
+		await shot(page, 'account-store-edit-modules.png', ['.tab-link[data-tab=modules]@right', '#tab-modules .eyebrow', '#tab-modules .eyebrow:nth-of-type(2)', '#tab-modules form button@right']);
 		await open(page, `${s}/billing`);
-		await shot(page, 'account-store-billing.png', ['.card.mb-3 strong', '.billing-toggle', '.plan-card.is-selected', '#billingPlanForm > button.btn-primary@corner', '.card.mb-3 .btn-secondary@right']);
+		await shot(page, 'account-store-billing.png', ['.card.mb-3 .card-body@corner', '.billing-toggle', '.plan-card.is-selected', '#billingPlanForm > button.btn-primary@corner', '.card.mb-3 .btn-secondary@right']);
 		await open(page, `${s}/pay`);
 		if (page.url().endsWith('/pay')) {
 			await shot(page, 'account-store-pay.png', ['.card-header', '.details-list li:last-child', 'form button.btn-primary@corner']);
