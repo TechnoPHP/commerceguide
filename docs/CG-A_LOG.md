@@ -73,7 +73,7 @@ Plan: [PLAN.md](PLAN.md), approved 2026-12-25. Answers:
 - **The store demo data script:** it comes at the start of CG-C, where the store screens need it. The Enroll pages didn't need it.
 - **The staff guide build:** in CG-B, with the staff pages.
 
-**Local address (asked by the user):** `guide.shopify.local`.
-- `deploy/apache/guide.shopify.local.conf` serves `dist/` with Starlight's 404 page and the `.wasm` type for search.
-- The user adds `127.0.0.1 guide.shopify.local` to the hosts file, appends the block to `httpd-vhosts.conf`, and restarts Apache. Both need administrator rights.
-- **Changed by the user** to `guide.shopify.local`: their hosts line is `127.0.0.1 guide.shopify.local`, and the file was renamed to match. The store app's site has `ServerAlias *.shopify.local`, so the guide's block must come **above** it in `httpd-vhosts.conf`; Apache uses the first block that matches.
+**Local address (asked by the user):** `guide.saleswim.local`.
+- `deploy/apache/guide.saleswim.local.conf` serves `dist/` with Starlight's 404 page and the `.wasm` type for search.
+- The user adds `127.0.0.1 guide.saleswim.local` to the hosts file, appends the block to `httpd-vhosts.conf`, and restarts Apache. Both need administrator rights.
+- **Briefly changed** to `guide.shopify.local`, then **back to `guide.saleswim.local`** (user): the store app's block has `ServerAlias *.shopify.local`, so the two clashed (the address opened the store app's "Store not found" page).
