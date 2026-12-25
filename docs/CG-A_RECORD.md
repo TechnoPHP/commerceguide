@@ -1,6 +1,6 @@
 # CG-A — Completion Record: the site, the home page, and Enroll's sign-up
 
-**Status:** implemented 2026-12-25; committed on the user's instruction ("keep committing"; the user pushes the repository later). Plan: [PLAN.md](PLAN.md). Log: [CG-A_LOG.md](CG-A_LOG.md).
+**Status:** implemented 2026-12-25; approved by the user ("approved", 2026-12-25). Committed as it was done ("keep committing"); the user pushes the repository later. Plan: [PLAN.md](PLAN.md). Log: [CG-A_LOG.md](CG-A_LOG.md).
 
 ## Delivered
 
