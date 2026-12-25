@@ -1,6 +1,6 @@
 # CG-C — Plan: the store's admin, part 1 (catalog, inventory, sales, customers, settings)
 
-**Status:** planned 2026-12-25, waiting for the user's answers and approval. Part of [PLAN.md](PLAN.md) §C8. CG-B is done ([CG-B_RECORD.md](CG-B_RECORD.md)).
+**Status:** planned 2026-12-25. **Approved 2026-12-25** ("approved": the (a) answer to every question: Q1 (a) a demo data command, CR-10; Q2 (a) through the invitation and forgot-password emails; Q3 (a) the address mapped in the browser; Q4 (a) one part; Q5 (a) Staff and Roles in CG-C). Work is logged in [CG-C_LOG.md](CG-C_LOG.md). Part of [PLAN.md](PLAN.md) §C8. CG-B is done ([CG-B_RECORD.md](CG-B_RECORD.md)).
 
 ## 1. What CG-C covers (found in the store app's admin, `frontend/src/app/routes.tsx`)
 
