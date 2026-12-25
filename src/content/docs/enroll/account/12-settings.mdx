@@ -1,0 +1,89 @@
+---
+title: Settings
+description: Your name, email, phone and password, and verifying your email.
+sidebar:
+  order: 12
+---
+
+import ScreenInfo from '../../../../components/ScreenInfo.astro';
+import Shot from '../../../../components/Shot.astro';
+import { Aside, Steps } from '@astrojs/starlight/components';
+
+<ScreenInfo where="Enroll → Settings (/user/settings)" who="Store owners" time="2 minutes" />
+
+## What this screen is for
+
+Your own details as the account holder. It has two tabs: **Profile** and **Password**.
+
+## Profile
+
+<Shot src="enroll/account-settings-profile.png" alt="Settings, Profile tab: First name, Last name, Email and Phone fields and a Save changes button." caption="Settings · Profile." />
+
+<ol class="cg-callouts">
+	<li>The <strong>Profile</strong> tab.</li>
+	<li><strong>First name</strong> and <strong>Last name</strong>.</li>
+	<li><strong>Email</strong>: the address you sign in with and receive Enroll's emails at.</li>
+	<li><strong>Phone</strong>.</li>
+	<li><strong>Save changes</strong>.</li>
+</ol>
+
+| Field | Example | Required |
+|---|---|---|
+| First name | Asha | Yes |
+| Last name | Demo | Yes |
+| Email | asha.owner@example.com | Yes |
+| Phone | +91 98765 43210 | No |
+
+## Password
+
+<Shot src="enroll/account-settings-password.png" alt="Settings, Password tab: Current password, New password and Confirm new password fields and an Update password button." caption="Settings · Password." />
+
+<ol class="cg-callouts">
+	<li>The <strong>Password</strong> tab.</li>
+	<li><strong>Current password</strong>: your password now.</li>
+	<li><strong>New password</strong>: at least 8 characters.</li>
+	<li><strong>Confirm new password</strong>: the same again.</li>
+	<li><strong>Update password</strong>.</li>
+</ol>
+
+<Steps>
+
+1. Open **Settings** and the **Password** tab.
+2. Enter your current password, then the new one twice.
+3. Select **Update password**. Use the new password the next time you sign in.
+
+</Steps>
+
+## Verify your email
+
+If your email isn't verified, a note at the top of **Settings** says so.
+
+<Steps>
+
+1. Select **Verify now**. Enroll emails you a 6-digit code.
+2. Enter the code and select **Verify email**. Use **Resend code** if it didn't arrive.
+
+</Steps>
+
+## Example record
+
+> Asha's new phone number is **+91 98765 43210**: she updates it on **Profile** and selects **Save changes**.
+
+## Where it is useful
+
+- **A new email or phone:** keep your contact details current, so Enroll's emails reach you.
+- **Security:** change your password regularly, or straight away if you think someone else knows it.
+
+## Good to know
+
+<Aside>
+Each email address can belong to one Enroll account only. If it is already in use, the change isn't saved.
+</Aside>
+
+<Aside type="tip">
+Forgot your current password? Sign out and use [Forgot your password?](/enroll/account/01-sign-in/#reset-a-forgotten-password).
+</Aside>
+
+## Related screens
+
+- [Sign in and reset your password](/enroll/account/01-sign-in/)

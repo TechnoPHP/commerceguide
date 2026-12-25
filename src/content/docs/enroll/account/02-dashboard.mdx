@@ -1,0 +1,57 @@
+---
+title: Your dashboard
+description: The start page of your Enroll account, with every store and any setup you haven't finished.
+sidebar:
+  order: 2
+---
+
+import ScreenInfo from '../../../../components/ScreenInfo.astro';
+import Shot from '../../../../components/Shot.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+<ScreenInfo where="Enroll → Dashboard (/user/dashboard)" who="Store owners" time="A glance" />
+
+## What this screen is for
+
+Your dashboard is the first page after you sign in. It shows **every store on your account** and reminds you of a store setup you haven't finished.
+
+<Shot src="enroll/account-dashboard.png" alt="The dashboard: the menu on the left, Welcome back, Asha, an In progress box with a Resume setup button, the Your stores list, and a New store button at the top." caption="The dashboard, with a store setup still in progress." />
+
+<ol class="cg-callouts">
+	<li>The <strong>menu</strong>: Dashboard, My Stores, Billing, Notifications, Support and Settings.</li>
+	<li>The greeting with your first name.</li>
+	<li><strong>In progress</strong>: a store setup you started but didn't finish, with the step you stopped at. <strong>Resume setup</strong> takes you back to that step.</li>
+	<li><strong>Your stores</strong>: a card for each store. Select a card to open the store.</li>
+	<li><strong>New store</strong> starts the setup of another store.</li>
+</ol>
+
+## What each store card shows
+
+| On the card | What it means | Example |
+|---|---|---|
+| Name | The store's name | Demo Home & Living |
+| Status | Active, Pending, Provisioning (being set up), Failed or Suspended | Active |
+| Type | The kind of store you chose | Furniture Store |
+| Domain | The store's address | demohome.yourplatform.example |
+| Plan | The store's plan | Growth |
+
+## Example record
+
+> Asha signs in. Her dashboard shows **Demo Home & Living**: *Active*, *Furniture Store*, on the **Growth** plan.
+
+## Where it is useful
+
+- **Every visit:** see at once whether each store is active.
+- **Coming back to a setup:** resume exactly where you stopped.
+- **Another store:** start it with **New store**.
+
+## Good to know
+
+<Aside>
+While a setup is in progress, **New store** takes you back to that setup. Finish it before you start another store.
+</Aside>
+
+## Related screens
+
+- [My Stores](/enroll/account/03-my-stores/)
+- [A store](/enroll/account/04-store/)

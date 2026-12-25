@@ -8,112 +8,20 @@
 //   the staff "create on behalf of a client" path, which needs no payment).
 // - Every picture shows the example record from the guide; the run's unique address and
 //   subdomain are replaced with the example values before each picture.
-// - Leaves one demo user and its unfinished sign-up in the local Enroll database.
+// - Leaves one demo user and its unfinished sign-up in the local Enroll database (the owner
+//   screenshots, shots:enroll-owner, sign in as the newest of them).
 import { chromium } from 'playwright';
-import { readFileSync, existsSync, mkdirSync } from 'node:fs';
-import { join, dirname } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { demo as base, localBase, outDir, shot as take, next, latestCode } from './lib.mjs';
 
-const here = dirname(fileURLToPath(import.meta.url));
-const OUT = join(here, '..', '..', 'src', 'assets', 'shots', 'enroll');
-const BASE = (process.env.ENROLL_URL || 'http://enrollnow.local').replace(/\/$/, '');
-const LOGS = process.env.ENROLL_LOGS || join(here, '..', '..', '..', 'onboardai-cake', 'logs');
-if (!/^https?:\/\/[^/]*(localhost|127\.0\.0\.1|\.local|\.test)(:\d+)?$/.test(BASE)) {
-	throw new Error(`Refusing to run against ${BASE}: screenshots are taken from a local Enroll only.`);
-}
-mkdirSync(OUT, { recursive: true });
+const OUT = outDir('enroll');
+const BASE = localBase('ENROLL_URL', 'http://enrollnow.local');
 
 const run = Date.now().toString(36);
-const demo = {
-	first: 'Asha',
-	last: 'Demo',
-	email: 'asha.owner@example.com',
-	runEmail: `asha.owner+${run}@example.com`,
-	phone: '+91 98765 43210',
-	password: 'Demo-guide-2026!',
-	store: 'Demo Home & Living',
-	storeEmail: 'hello@demohome.example.com',
-	subdomain: 'demohome',
-	runSubdomain: `demohome-${run}`,
-};
+const demo = { ...base, runEmail: `asha.owner+${run}@example.com`, runSubdomain: `demohome-${run}` };
+const swaps = [[demo.runEmail, demo.email], [demo.runSubdomain, demo.subdomain]];
 
-/** Numbered amber markers on the page, matching the guide's numbered list. */
-async function mark(page, selectors) {
-	await page.evaluate((list) => {
-		document.querySelectorAll('.cg-mark').forEach((n) => n.remove());
-		list.forEach((entry, i) => {
-			// "selector" (marker left of the element), "selector@corner" (on its top-left corner),
-			// "selector@right" (right of it): chosen so the marker never covers text.
-			const [sel, at = 'left'] = entry.split('@');
-			const el = document.querySelector(sel);
-			if (!el) return;
-			const r = el.getBoundingClientRect();
-			const m = document.createElement('div');
-			m.className = 'cg-mark';
-			m.textContent = String(i + 1);
-			const middle = r.top + window.scrollY + Math.min(r.height / 2, 22) - 14;
-			const left = at === 'right' ? r.right + window.scrollX + 10 : at === 'corner' ? r.left + window.scrollX - 12 : r.left + window.scrollX - 38;
-			const top = at === 'corner' ? r.top + window.scrollY - 12 : middle;
-			Object.assign(m.style, {
-				position: 'absolute', left: `${Math.max(4, left)}px`, top: `${Math.max(4, top)}px`,
-				width: '28px', height: '28px', borderRadius: '50%', background: '#f59e0b', color: '#1f2937',
-				font: '700 15px/28px system-ui, sans-serif', textAlign: 'center', zIndex: 99999,
-				boxShadow: '0 0 0 3px #fff, 0 2px 6px rgba(0,0,0,.35)', pointerEvents: 'none',
-			});
-			document.body.appendChild(m);
-		});
-	}, selectors);
-}
-
-/** The platform's address as readers should see it (never the local development host). */
-const PLATFORM = 'yourplatform.example';
-
-/** Show the guide's example values instead of this run's unique ones, and hide local tools. */
-async function exampleValues(page) {
-	await page.evaluate(([runEmail, email, runSub, sub, platform]) => {
-		document.querySelectorAll('[id^="__debug_kit"], .debug-kit-toolbar, iframe[src*="debug-kit"], iframe[src*="debug_kit"]').forEach((n) => n.remove());
-		document.querySelectorAll('#subdomain_status, #domain_status').forEach((n) => { n.textContent = ''; n.className = 'form-hint'; });
-		const local = /[a-z0-9.-]*(shopify|enrollnow)\.local/gi;
-		const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-		for (let n = walk.nextNode(); n; n = walk.nextNode()) {
-			n.nodeValue = n.nodeValue.split(runEmail).join(email).split(runSub).join(sub).replace(local, (m) => (m.startsWith('.') ? '.' : '') + platform);
-		}
-		document.querySelectorAll('input').forEach((i) => {
-			if (i.value === runEmail) i.value = email;
-			if (i.value === runSub) i.value = sub;
-		});
-	}, [demo.runEmail, demo.email, demo.runSubdomain, demo.subdomain, PLATFORM]);
-}
-
-async function shot(page, name, marks = [], clip = null) {
-	await exampleValues(page);
-	await mark(page, marks);
-	if (clip) {
-		// Only the part that matters (a small form in the middle of an empty page), with a margin for the markers.
-		const box = await page.locator(clip).first().boundingBox();
-		const pad = 48;
-		await page.screenshot({ path: join(OUT, name), clip: { x: Math.max(0, box.x - pad), y: Math.max(0, box.y - pad), width: box.width + pad * 2, height: box.height + pad * 2 } });
-	} else {
-		await page.screenshot({ path: join(OUT, name), fullPage: true });
-	}
-	await page.evaluate(() => document.querySelectorAll('.cg-mark').forEach((n) => n.remove()));
-	console.log('saved', name);
-}
-
-async function next(page) {
-	await Promise.all([page.waitForLoadState('load'), page.locator('form button.btn-primary').last().click()]);
-	await page.waitForLoadState('networkidle');
-}
-
-function latestCode(email) {
-	for (const file of ['debug.log', 'cli-debug.log']) {
-		const p = join(LOGS, file);
-		if (!existsSync(p)) continue;
-		const found = [...readFileSync(p, 'utf8').matchAll(new RegExp(`OTP for user ${email.replace(/[.+]/g, '\\$&')}: (\\d{6})`, 'g'))];
-		if (found.length) return found[found.length - 1][1];
-	}
-	throw new Error(`No verification code for ${email} in ${LOGS} (is Enroll logging at info level?)`);
-}
+/** A picture with this run's address and subdomain shown as the guide's example values. */
+const shot = (page, name, marks = [], clip = null) => take(page, OUT, name, marks, { clip, swaps });
 
 const browser = await chromium.launch();
 const page = await (await browser.newContext({ viewport: { width: 1440, height: 900 } })).newPage();

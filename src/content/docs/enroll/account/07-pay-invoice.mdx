@@ -1,0 +1,60 @@
+---
+title: Pay an invoice
+description: Pay a store's open invoice securely with Razorpay.
+sidebar:
+  order: 7
+---
+
+import ScreenInfo from '../../../../components/ScreenInfo.astro';
+import Shot from '../../../../components/Shot.astro';
+import { Aside, Steps } from '@astrojs/starlight/components';
+
+<ScreenInfo where="Enroll → A store → Pay now" who="Store owners" time="2 minutes" />
+
+## What this screen is for
+
+It shows a store's **unpaid invoice**, line by line, and lets you pay it.
+
+<Shot src="enroll/account-store-pay.png" alt="Pay Invoice: the invoice number, its lines, the total due, and a Pay securely button." caption="Pay an invoice." />
+
+<ol class="cg-callouts">
+	<li>The <strong>invoice number</strong>.</li>
+	<li><strong>Total due</strong>, after any discount and with any tax.</li>
+	<li><strong>Pay … securely</strong> opens the payment window.</li>
+</ol>
+
+## How to pay
+
+<Steps>
+
+1. Open the invoice: select **Pay now** on the store's page, on [Billing](/enroll/account/09-billing/), or **Pay** beside an add-on.
+2. Check the lines and the **Total due**.
+3. Select **Pay … securely**. The Razorpay payment window opens.
+4. Pay in the window. You come back to your store's page, with a message that the payment worked.
+
+</Steps>
+
+## Example record
+
+> Asha added **Email marketing** halfway through the year. Its invoice has one line, for the months left until renewal. She pays it, and the add-on switches on.
+
+## Where it is useful
+
+- **Add-ons:** an add-on switches on when its invoice is paid.
+- **A plan change:** the new plan's invoice is paid here.
+- **Renewals:** pay an open renewal invoice before its due date.
+
+## Good to know
+
+<Aside>
+Payments go through **Razorpay**: you enter your payment details in the Razorpay window, not in Enroll.
+</Aside>
+
+<Aside type="caution" title="If the payment isn't confirmed">
+If you see "We could not confirm the payment", don't pay again straight away. Check the store's **Recent invoices**: if the invoice is still Open and you were charged, contact [Support](/enroll/account/11-support/).
+</Aside>
+
+## Related screens
+
+- [A store](/enroll/account/04-store/)
+- [Billing for all your stores](/enroll/account/09-billing/)

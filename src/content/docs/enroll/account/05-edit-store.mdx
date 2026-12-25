@@ -1,0 +1,101 @@
+---
+title: Edit a store and its add-ons
+description: Change the store's name and email, and add or remove paid add-ons.
+sidebar:
+  order: 5
+---
+
+import ScreenInfo from '../../../../components/ScreenInfo.astro';
+import Shot from '../../../../components/Shot.astro';
+import { Aside, Steps } from '@astrojs/starlight/components';
+
+<ScreenInfo where="Enroll → A store → Edit" who="Store owners" time="2 minutes" />
+
+## What this screen is for
+
+It has two tabs:
+- **Details**: the store's name and email;
+- **Modules**: what your plan includes, and the **add-ons** you can add or remove.
+
+## Details
+
+<Shot src="enroll/account-store-edit-details.png" alt="Edit Store, Details tab: Store name and Store email fields and a Save details button." caption="Edit a store · Details." />
+
+<ol class="cg-callouts">
+	<li>The <strong>Details</strong> tab.</li>
+	<li><strong>Store name</strong>: the name customers and your team see.</li>
+	<li><strong>Store email</strong>: the store's contact address.</li>
+	<li><strong>Save details</strong> saves both.</li>
+</ol>
+
+| Field | What it is | Example | Required |
+|---|---|---|---|
+| Store name | Your store's name | Demo Home & Living | Yes |
+| Store email | The store's contact address | hello@demohome.example.com | No |
+
+## Modules
+
+<Shot src="enroll/account-store-edit-modules.png" alt="Edit Store, Modules tab: the modules included in the plan, then the add-ons, each with its price and an Add or Remove button." caption="Edit a store · Modules." />
+
+<ol class="cg-callouts">
+	<li>The <strong>Modules</strong> tab.</li>
+	<li><strong>Included in your plan</strong>: the modules that come with your plan, marked Included.</li>
+	<li><strong>Add-ons</strong>: extra modules, each with its price for your billing cycle (per month or per year).</li>
+	<li>The button of each add-on: <strong>Add</strong>, <strong>Remove</strong> or <strong>Keep it</strong>.</li>
+</ol>
+
+### What an add-on's label means
+
+| Label | Meaning | Button |
+|---|---|---|
+| (none) | Not added | **Add** |
+| Waiting for payment | Added; its invoice isn't paid yet | **Pay**, then it switches on |
+| Active | On, and paid | **Remove** |
+| Ends *date* | Removed; it stays on until that date | **Keep it** to cancel the removal |
+
+### Add an add-on
+
+<Steps>
+
+1. Open the **Modules** tab.
+2. Find the add-on under **Add-ons** and select **Add**. For **Several stores**, first enter how many extra stores you need.
+3. Enroll creates an invoice for the add-on's price for **the rest of your current period**. The add-on shows **Waiting for payment**.
+4. Select **Pay** and [pay the invoice](/enroll/account/07-pay-invoice/). The add-on switches on once it is paid.
+
+</Steps>
+
+### Remove an add-on
+
+<Steps>
+
+1. Open the **Modules** tab and select **Remove** beside the add-on.
+2. The add-on stays on until the end of the period you paid for, and shows **Ends** with the date.
+3. Changed your mind before that date? Select **Keep it**.
+
+</Steps>
+
+## Example record
+
+> Asha's store already has **Inventory and warehouses** and **Point of sale**. In the middle of the year she adds **Email marketing**: Enroll invoices it for the months left until the renewal date, and it switches on when she pays.
+
+## Where it is useful
+
+- **A new name or contact address:** keep the store's details current.
+- **Growing:** add a module when you need it, and pay only for the rest of the period.
+- **Saving:** remove what you no longer use. You keep it until the end of the paid period.
+
+## Good to know
+
+<Aside>
+Removing an add-on **keeps its data** in your store. If you add it back later, your records are still there.
+</Aside>
+
+<Aside type="caution">
+Some add-ons need another one. For example, **Warehouse bins** needs **Inventory and warehouses**.
+</Aside>
+
+## Related screens
+
+- [A store](/enroll/account/04-store/)
+- [Pay an invoice](/enroll/account/07-pay-invoice/)
+- [Step 3 · Configure your store](/enroll/sign-up/05-store-setup/): where you chose your first add-ons.

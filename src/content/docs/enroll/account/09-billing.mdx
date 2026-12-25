@@ -1,0 +1,54 @@
+---
+title: Billing for all your stores
+description: Subscriptions, next payments and invoices across every store on your account.
+sidebar:
+  order: 9
+---
+
+import ScreenInfo from '../../../../components/ScreenInfo.astro';
+import Shot from '../../../../components/Shot.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+<ScreenInfo where="Enroll → Billing (/user/billing)" who="Store owners" time="A glance" />
+
+## What this screen is for
+
+One place for the money side of **all your stores**: each store's plan and status, the **next payment** and when it's due, any **open invoice**, and the invoice history.
+
+<Shot src="enroll/account-billing.png" alt="Billing: a box for each store with a Manage plan button, an open invoice warning with Pay now, the plan and status, the next payment and its due date, and the store's invoices." caption="Billing." />
+
+<ol class="cg-callouts">
+	<li>The store's name: select it to open [the store](/enroll/account/04-store/).</li>
+	<li><strong>Manage plan</strong> opens [the store's billing](/enroll/account/06-store-billing/).</li>
+	<li>An <strong>open invoice</strong>, with its amount and <strong>Pay now</strong>.</li>
+	<li>The store's <strong>invoices</strong>: number, status, total and date.</li>
+</ol>
+
+## What each store's box shows
+
+| Item | Example |
+|---|---|
+| Plan | Growth |
+| Status | Active |
+| Next payment | The amount of the next renewal |
+| Due | The renewal date |
+
+## Example record
+
+> Asha checks **Billing** before the renewal of **Demo Home & Living**: plan *Growth*, *Active*, the next payment and its due date in one year, and no open invoice.
+
+## Where it is useful
+
+- **Planning spending:** every upcoming payment in one list.
+- **Bookkeeping:** the invoice numbers and dates of every store.
+
+## Good to know
+
+<Aside>
+Invoice statuses are explained on [A store](/enroll/account/04-store/#invoice-statuses).
+</Aside>
+
+## Related screens
+
+- [A store's billing](/enroll/account/06-store-billing/)
+- [Pay an invoice](/enroll/account/07-pay-invoice/)

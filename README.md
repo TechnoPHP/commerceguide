@@ -28,13 +28,15 @@ Run them in this folder (PowerShell on Windows).
 | `npm run build` | The site in `dist/`, with its search index. |
 | `npm run check:links` | After a build: every link inside the site leads to a page. |
 | `npm run shots:enroll` | Retake Enroll's sign-up screenshots from the **local** Enroll (`ENROLL_URL`, default `http://enrollnow.local`). |
+| `npm run shots:enroll-owner` | Retake the owner's account screenshots. Signs in as the newest demo owner from `shots:enroll` (or `OWNER_EMAIL`). |
 
 ## Screenshots
 
 - **Local apps only:** the scripts refuse any address that isn't local (`localhost`, `*.local`, `*.test`).
 - **Example records:** every picture shows the guide's example data, fake names and `example.com` addresses. The platform's address is shown as `yourplatform.example`.
 - **Numbered markers:** each picture has amber numbers that match the list under it on the page.
-- **No payment:** the sign-up script stops at "Review & pay" and never opens the payment window.
+- **No payment:** the sign-up script stops at "Review & pay" and never opens the payment window. The owner script never selects a pay, change plan, cancel, add or remove button.
+- **Passwords:** the owner script stops on "Set a new password" without saving. Staff logins are given only in environment variables (`ENROLL_STAFF_EMAIL`, `ENROLL_STAFF_PASSWORD`), never in a file.
 - **What a run leaves behind:** one demo owner (`asha.owner+<run>@example.com`) and its unfinished sign-up, in the local Enroll database.
 
 ## Deploying

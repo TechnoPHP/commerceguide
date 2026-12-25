@@ -1,0 +1,53 @@
+---
+title: Setup progress
+description: Follow a new store being set up, task by task.
+sidebar:
+  order: 8
+---
+
+import ScreenInfo from '../../../../components/ScreenInfo.astro';
+import Shot from '../../../../components/Shot.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+<ScreenInfo where="Enroll → My Stores → Status" who="Store owners with a store being set up" time="2–5 minutes of waiting" />
+
+## What this screen is for
+
+It shows the setup of a new store, task by task. It's the same information as [Step 7 · Store created](/enroll/sign-up/09-store-created/), and you can come back to it any time from **My Stores**.
+
+<Shot src="enroll/account-store-provisioning.png" alt="Provisioning: a progress bar with a percentage, four setup tasks each marked Waiting or Done, and the store's details." caption="Setup progress." />
+
+<ol class="cg-callouts">
+	<li>The progress bar and percentage. The page refreshes by itself every 10 seconds.</li>
+	<li>The four setup tasks, each <strong>Waiting</strong> or <strong>Done</strong>.</li>
+	<li><strong>Store details</strong>: name, domain and Store ID.</li>
+</ol>
+
+## The setup tasks
+
+| Task | What happens |
+|---|---|
+| Database | Your store's own database is created |
+| Assets & CDN | The space for your store's images and files is prepared |
+| SSL Certificate | The secure (https) certificate for your domain |
+| Application Deployment | Your store's website is switched on at its domain |
+
+## Where it is useful
+
+- **Knowing when to start:** when every task shows Done, select **Go to store**.
+- **Asking for help:** the **Store ID** identifies your store when you contact support.
+
+## Good to know
+
+<Aside>
+When the demo store is ready, **Preview demo store** opens it, so you can look around before adding your own products.
+</Aside>
+
+<Aside type="caution">
+If a task still shows **Waiting** after 15 minutes, contact [Support](/enroll/account/11-support/) with the store's name and Store ID.
+</Aside>
+
+## Related screens
+
+- [Step 7 · Store created](/enroll/sign-up/09-store-created/)
+- [A store](/enroll/account/04-store/)

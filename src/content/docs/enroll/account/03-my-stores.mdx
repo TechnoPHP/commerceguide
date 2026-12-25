@@ -1,0 +1,51 @@
+---
+title: My Stores
+description: Every store on your account, with its status and any invoice that is due.
+sidebar:
+  order: 3
+---
+
+import ScreenInfo from '../../../../components/ScreenInfo.astro';
+import Shot from '../../../../components/Shot.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+<ScreenInfo where="Enroll → My Stores (/user/stores)" who="Store owners" time="A glance" />
+
+## What this screen is for
+
+**My Stores** lists all the stores on your account. Unlike the dashboard, each card also warns you of an **invoice that is due**, and has buttons to open the store or follow its setup.
+
+<Shot src="enroll/account-my-stores.png" alt="My Stores: a New store button at the top right and a card for each store, with View and Status buttons." caption="My Stores." />
+
+<ol class="cg-callouts">
+	<li><strong>New store</strong> starts the setup of another store.</li>
+	<li>A card for each store: name, status, type and domain. <strong>Invoice due</strong> appears when the store has an unpaid invoice.</li>
+</ol>
+
+## The buttons on a card
+
+| Button | What it does | When it appears |
+|---|---|---|
+| View | Opens [the store](/enroll/account/04-store/) | Always |
+| Status | Opens [the setup progress](/enroll/account/08-provisioning/) | While the store is Pending or Provisioning |
+
+## Example record
+
+> Asha's card for **Demo Home & Living** shows *Active*, *Furniture Store* and *demohome.yourplatform.example*. No invoice is due.
+
+## Where it is useful
+
+- **Several stores:** see every store and which ones need payment.
+- **Paying on time:** the **Invoice due** warning shows the amount, so you can pay it in time.
+
+## Good to know
+
+<Aside>
+If you started a setup and didn't finish it, a note at the top says so: select **Resume it** to continue.
+</Aside>
+
+## Related screens
+
+- [Your dashboard](/enroll/account/02-dashboard/)
+- [A store](/enroll/account/04-store/)
+- [Pay an invoice](/enroll/account/07-pay-invoice/)

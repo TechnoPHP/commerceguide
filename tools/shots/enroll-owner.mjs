@@ -1,0 +1,105 @@
+// Screenshots of the store owner's Enroll account (CG-B), taken from the LOCAL Enroll only.
+//
+//   npm run shots:enroll-owner      (ENROLL_URL defaults to http://enrollnow.local)
+//
+// - Signs in as the newest demo owner that `npm run shots:enroll` created (asha.owner+<run>@example.com,
+//   the demo password), or as OWNER_EMAIL if it is set. Every picture shows asha.owner@example.com.
+// - Forgot password: sends a code to the demo owner, reads it from the local Enroll log, and stops on
+//   "Set a new password" without saving, so the password never changes.
+// - The store's own screens (a store, edit, billing, pay, provisioning) are taken only when the demo owner
+//   has a store (made through the Enroll team's "create a store for a client", CG-B B4); otherwise they
+//   are skipped and the guide shows "Screenshot to be taken".
+// - Never selects a payment, plan-change, cancel, add or remove button: nothing is changed or charged.
+import { chromium } from 'playwright';
+import { demo, localBase, outDir, shot as take, next, latestCode, latestDemoOwner } from './lib.mjs';
+
+const OUT = outDir('enroll');
+const BASE = localBase('ENROLL_URL', 'http://enrollnow.local');
+const owner = process.env.OWNER_EMAIL || latestDemoOwner();
+if (!owner) throw new Error('No demo owner found: run `npm run shots:enroll` first, or set OWNER_EMAIL.');
+const password = process.env.OWNER_PASSWORD || demo.password;
+const swaps = [[owner, demo.email]];
+
+const shot = (page, name, marks = [], clip = null) => take(page, OUT, name, marks, { clip, swaps });
+const open = (page, path) => page.goto(`${BASE}${path}`, { waitUntil: 'networkidle' });
+
+const browser = await chromium.launch();
+const page = await (await browser.newContext({ viewport: { width: 1440, height: 900 } })).newPage();
+try {
+	// Forgot password: the three screens (the last one is filled in but never saved).
+	await open(page, '/forgot-password');
+	await page.fill('input[name=email]', demo.email);
+	await shot(page, 'account-forgot-1-email.png', ['input[name=email]', 'form button.btn-primary@corner', '.auth-links a@right'], '.card');
+	await page.fill('input[name=email]', owner);
+	await next(page);
+	await page.fill('input[name=otp]', '482915');
+	await shot(page, 'account-forgot-2-code.png', ['input[name=otp]', 'form button.btn-primary@corner', '.auth-links button@right'], '.card');
+	await page.fill('input[name=otp]', latestCode(owner));
+	await next(page);
+	if (page.url().includes('/forgot-password/reset')) {
+		await page.fill('input[name=password]', demo.password);
+		await page.fill('#password_confirmation', demo.password);
+		await shot(page, 'account-forgot-3-new-password.png', ['input[name=password]', '#password_confirmation', 'form button.btn-primary@corner'], '.card');
+	} else {
+		console.warn('skipped account-forgot-3-new-password.png: the code was not accepted');
+	}
+
+	// Sign in.
+	await open(page, '/login');
+	await page.fill('input[name=email]', demo.email);
+	await page.fill('input[name=password]', password);
+	await shot(page, 'account-sign-in.png', ['input[name=email]', 'input[name=password]', 'form button.btn-primary@corner', '.auth-links a@right'], '.card');
+	await page.fill('input[name=email]', owner);
+	await next(page);
+	if (!page.url().includes('/user')) throw new Error(`Sign-in failed for the demo owner (now at ${page.url()}).`);
+
+	// The account's own pages.
+	await open(page, '/user/dashboard');
+	const store = await page.locator('a.card[href*="/user/stores/"]').first().getAttribute('href').catch(() => null);
+	await shot(page, 'account-dashboard.png', ['.admin-nav-link.is-active@right', '.admin-page-header h1@right', '.card .eyebrow', 'h3', '.admin-topbar .btn-primary']);
+
+	await open(page, '/user/stores');
+	await shot(page, 'account-my-stores.png', ['.page-actions .btn-primary', '.option-cards-grid .card, .empty-state']);
+
+	await open(page, '/user/billing');
+	await shot(page, 'account-billing.png', ['.card-header a, .empty-state', '.card-header .btn-secondary@right', '.flash-warning', '.data-table']);
+
+	await open(page, '/user/notifications');
+	await shot(page, 'account-notifications.png', ['.empty-state']);
+
+	await open(page, '/user/support');
+	await shot(page, 'account-support.png', ['.card-body .btn-primary@corner']);
+
+	await open(page, '/user/settings');
+	await shot(page, 'account-settings-profile.png', ['.tab-link[data-tab=profile]', '#first_name', 'input[name=email]', 'input[name=phone]', '#tab-profile .btn-primary@corner']);
+	await page.click('.tab-link[data-tab=password]');
+	await page.fill('#current_password', demo.password);
+	await page.fill('#tab-password input[name=password]', demo.password);
+	await page.fill('#tab-password #password_confirmation', demo.password);
+	await shot(page, 'account-settings-password.png', ['.tab-link[data-tab=password]@right', '#current_password', '#tab-password input[name=password]', '#tab-password #password_confirmation', '#tab-password .btn-primary@corner']);
+
+	// A store's screens: only when the demo owner has a store.
+	if (!store) {
+		console.warn('The demo owner has no store yet: the store screens are skipped (see CG-B B4).');
+	} else {
+		const s = store.replace(/\/$/, '');
+		await open(page, s);
+		await shot(page, 'account-store.png', ['.page-actions .btn-secondary', '.page-actions .btn-primary@right', '.flex.flex-gap-sm.mb-3', '.two-col .card', '.two-col .card:nth-child(2)', '.admin-content > .card:last-child .card-header']);
+		await open(page, `${s}/edit`);
+		await shot(page, 'account-store-edit-details.png', ['.tab-link[data-tab=details]', '#name', 'input[name=email]', '#tab-details .btn-primary@corner']);
+		await page.click('.tab-link[data-tab=modules]');
+		await shot(page, 'account-store-edit-modules.png', ['.tab-link[data-tab=modules]', '#tab-modules .eyebrow', '#tab-modules .eyebrow:nth-of-type(2)', '#tab-modules form button@right']);
+		await open(page, `${s}/billing`);
+		await shot(page, 'account-store-billing.png', ['.card.mb-3 strong', '.billing-toggle', '.plan-card.is-selected', '#billingPlanForm > button.btn-primary@corner', '.card.mb-3 .btn-secondary@right']);
+		await open(page, `${s}/pay`);
+		if (page.url().endsWith('/pay')) {
+			await shot(page, 'account-store-pay.png', ['.card-header', '.details-list li:last-child', 'form button.btn-primary@corner']);
+		} else {
+			console.warn('skipped account-store-pay.png: the store has no open invoice');
+		}
+		await open(page, `${s}/provisioning`);
+		await shot(page, 'account-store-provisioning.png', ['.provision-summary', '.checklist', '.details-list']);
+	}
+} finally {
+	await browser.close();
+}

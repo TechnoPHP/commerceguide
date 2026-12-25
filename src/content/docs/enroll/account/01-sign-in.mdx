@@ -1,0 +1,96 @@
+---
+title: Sign in and reset your password
+description: Getting back into your Enroll account, and choosing a new password if you forgot it.
+sidebar:
+  order: 1
+---
+
+import ScreenInfo from '../../../../components/ScreenInfo.astro';
+import Shot from '../../../../components/Shot.astro';
+import { Aside, Steps } from '@astrojs/starlight/components';
+
+<ScreenInfo where="Enroll → Sign in (/login)" who="Store owners with an Enroll account" time="1 minute" />
+
+## What this screen is for
+
+You sign in to Enroll with the email and password you chose when you [created your account](/enroll/sign-up/01-create-account/). After signing in you land on your [dashboard](/enroll/account/02-dashboard/).
+
+<Shot src="enroll/account-sign-in.png" alt="The Sign in card: Email address, Password, a Sign in button, and the links Forgot your password? and Start setting up your store." caption="Sign in." />
+
+<ol class="cg-callouts">
+	<li><strong>Email address</strong>: the address of your Enroll account.</li>
+	<li><strong>Password</strong>: your Enroll password.</li>
+	<li><strong>Sign in</strong> opens your dashboard.</li>
+	<li><strong>Forgot your password?</strong> starts the password reset below.</li>
+</ol>
+
+## How to fill it in
+
+| Field | What it is | Example | Required |
+|---|---|---|---|
+| Email address | Your account's email | asha.owner@example.com | Yes |
+| Password | Your Enroll password | (your password) | Yes |
+
+New to Enroll? **Start setting up your store** under the button opens the [sign-up](/enroll/sign-up/01-create-account/).
+
+## Reset a forgotten password
+
+It takes three screens. Enroll sends a **6-digit code** to your email to check it's you.
+
+<Shot src="enroll/account-forgot-1-email.png" alt="Reset your password: an Email address field and a Send verification code button." caption="1 · Ask for a code." />
+
+<ol class="cg-callouts">
+	<li>Your account's <strong>email address</strong>.</li>
+	<li><strong>Send verification code</strong> sends the code and opens the next screen.</li>
+	<li><strong>Back to sign in</strong> if you remembered your password.</li>
+</ol>
+
+<Shot src="enroll/account-forgot-2-code.png" alt="Check your email: a Verification code field, a Verify code button and a Resend code link." caption="2 · Enter the code." />
+
+<ol class="cg-callouts">
+	<li>The <strong>6-digit code</strong> from the email.</li>
+	<li><strong>Verify code</strong> checks it.</li>
+	<li><strong>Resend code</strong> sends a new one if the first didn't arrive or has expired.</li>
+</ol>
+
+<Shot src="enroll/account-forgot-3-new-password.png" alt="Set a new password: New password and Confirm password fields and an Update password button." caption="3 · Choose a new password." />
+
+<ol class="cg-callouts">
+	<li>Your <strong>new password</strong>, at least 8 characters.</li>
+	<li>The same password again.</li>
+	<li><strong>Update password</strong> saves it. Then sign in with the new password.</li>
+</ol>
+
+<Steps>
+
+1. On the sign-in screen, select **Forgot your password?**
+2. Enter your email and select **Send verification code**.
+3. Open the email from Enroll, copy the 6-digit code into **Verification code** and select **Verify code**.
+4. Enter a new password twice and select **Update password**.
+5. Sign in with your email and the new password.
+
+</Steps>
+
+## Example record
+
+> Asha forgot her password. She enters **asha.owner@example.com**, types the code **482915** from the email, and chooses a new password of 16 characters.
+
+## Where it is useful
+
+- **A new computer or browser:** sign in to reach your stores and invoices.
+- **A forgotten password:** reset it yourself, without contacting anyone.
+
+## Good to know
+
+<Aside>
+A code is valid for **10 minutes**. If it has expired, select **Resend code**: only the newest code works.
+</Aside>
+
+<Aside type="tip">
+No email? Check your spam folder, and check that you typed the address of your Enroll account.
+</Aside>
+
+## Related screens
+
+- [Your dashboard](/enroll/account/02-dashboard/)
+- [Settings](/enroll/account/12-settings/): change your password when you know the current one.

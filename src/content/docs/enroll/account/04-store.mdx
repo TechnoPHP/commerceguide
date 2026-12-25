@@ -1,0 +1,66 @@
+---
+title: A store
+description: One store's status, plan, subscription, modules and recent invoices.
+sidebar:
+  order: 4
+---
+
+import ScreenInfo from '../../../../components/ScreenInfo.astro';
+import Shot from '../../../../components/Shot.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+<ScreenInfo where="Enroll → My Stores → View" who="Store owners" time="A glance" />
+
+## What this screen is for
+
+The page of one store. It brings together its **status**, its **subscription**, the **modules** it has, and its **latest invoices**, with the buttons to edit the store and manage its billing.
+
+<Shot src="enroll/account-store.png" alt="A store's page: Edit and Billing buttons, the store's badges, a Subscription box, a Modules box and a Recent invoices table." caption="A store." />
+
+<ol class="cg-callouts">
+	<li><strong>Edit</strong>: [the store's details and add-ons](/enroll/account/05-edit-store/).</li>
+	<li><strong>Billing</strong>: [change the plan or cancel](/enroll/account/06-store-billing/).</li>
+	<li>The badges: status, store type, plan and domain. Select the domain to open your store's website.</li>
+	<li><strong>Subscription</strong>: plan, billing cycle, status and the date it renews.</li>
+	<li><strong>Modules</strong>: the modules switched on for this store.</li>
+	<li><strong>Recent invoices</strong>: the latest 5, with number, status, total and date.</li>
+</ol>
+
+## Messages you may see
+
+| Message | What it means | What to do |
+|---|---|---|
+| You have an outstanding invoice of … | An invoice is unpaid | Select **Pay now**: see [Pay an invoice](/enroll/account/07-pay-invoice/) |
+| Your store is still being set up. | Setup isn't finished | Select **View progress**: see [Setup progress](/enroll/account/08-provisioning/) |
+| No active subscription. | The store has no current plan | Select **Choose a plan** |
+
+## Invoice statuses
+
+| Status | Meaning |
+|---|---|
+| Paid | Paid in full |
+| Open | Waiting for payment |
+| Draft | Being prepared, not yet due |
+| Void | Cancelled; nothing to pay |
+| Uncollectible | Closed without payment, for example replaced by a newer invoice |
+
+## Example record
+
+> **Demo Home & Living**: *Active*, *Furniture Store*, **Growth**, billed **yearly**, renews in one year. Modules include **Inventory and warehouses** and **Point of sale**.
+
+## Where it is useful
+
+- **Checking a store:** its plan, renewal date and payments, in one place.
+- **Acting on a message:** pay an invoice or follow the setup straight from here.
+
+## Good to know
+
+<Aside>
+To work *inside* your store (products, orders, customers), open the store's own admin at its domain. See [About the eCommerce Store](/store/).
+</Aside>
+
+## Related screens
+
+- [Edit a store](/enroll/account/05-edit-store/)
+- [A store's billing](/enroll/account/06-store-billing/)
+- [My Stores](/enroll/account/03-my-stores/)

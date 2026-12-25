@@ -5,7 +5,7 @@
 - **Q2 (b):** a new demo staff account, created by the user in Enroll's staff area for the guide and given to the script in environment variables.
 - **Q3 (a):** create *Demo Home & Living* locally through the staff path.
 
-Waiting for approval. Part of [PLAN.md](PLAN.md) §C8.
+**Approved 2026-12-25.** Work is logged in [CG-B_LOG.md](CG-B_LOG.md). Part of [PLAN.md](PLAN.md) §C8.
 
 ## 1. What CG-B covers (found in Enroll)
 

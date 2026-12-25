@@ -1,0 +1,72 @@
+---
+title: A store's billing
+description: Change a store's plan or billing cycle, or cancel its subscription.
+sidebar:
+  order: 6
+---
+
+import ScreenInfo from '../../../../components/ScreenInfo.astro';
+import Shot from '../../../../components/Shot.astro';
+import { Aside, Steps } from '@astrojs/starlight/components';
+
+<ScreenInfo where="Enroll → A store → Billing" who="Store owners" time="2 minutes" />
+
+## What this screen is for
+
+You change the store's **plan**, switch between **monthly** and **yearly** billing, or **cancel** the subscription.
+
+<Shot src="enroll/account-store-billing.png" alt="Billing for a store: the current plan with a Cancel subscription button, a Monthly / Yearly switch, the plan cards with the current plan marked, and a Change plan button." caption="A store's billing." />
+
+<ol class="cg-callouts">
+	<li><strong>Current plan</strong>: the plan, billing cycle and status.</li>
+	<li>The <strong>Monthly / Yearly</strong> switch.</li>
+	<li>The plan cards. Your plan is marked <strong>Current plan</strong>; select another card to choose it.</li>
+	<li><strong>Change plan</strong> saves your choice and opens the payment of the new plan.</li>
+	<li><strong>Cancel subscription</strong>.</li>
+</ol>
+
+## Change your plan
+
+<Steps>
+
+1. Choose **Monthly** or **Yearly**.
+2. Select the plan you want.
+3. Select **Change plan**. Enroll creates an invoice for the new plan and takes you to [pay it](/enroll/account/07-pay-invoice/).
+
+</Steps>
+
+| Choice | Example |
+|---|---|
+| Billing cycle | Yearly |
+| Plan | Growth |
+
+## Cancel the subscription
+
+<Steps>
+
+1. Select **Cancel subscription** and confirm.
+2. The store stays active **until the end of the current billing period**. The current plan shows **Cancels** and the date.
+
+</Steps>
+
+## Example record
+
+> After a busy first year, Asha moves **Demo Home & Living** to a bigger plan, keeping **yearly** billing.
+
+## Where it is useful
+
+- **Growing:** a bigger plan when you need more.
+- **Saving:** yearly billing costs less over the year.
+- **Closing:** cancel and keep the store until the end of the period you paid for.
+
+## Good to know
+
+<Aside type="caution">
+Changing the plan **starts a new billing period on that day**, and the new invoice is for the new plan's full price for that period. Any unpaid invoice of the store is closed and replaced by the new one.
+</Aside>
+
+## Related screens
+
+- [A store](/enroll/account/04-store/)
+- [Pay an invoice](/enroll/account/07-pay-invoice/)
+- [Billing for all your stores](/enroll/account/09-billing/)
