@@ -46,6 +46,7 @@
   - "Pay an open invoice";
   - "Open your store's admin".
 - **B2. The Enroll team's guide:** a section "Enroll for the Enroll team" on the same public site (Q1). The pages show screens and how to use them, never real data, secrets or server addresses.
+  - **Changed 2026-12-25:** the guide covers no super admin use cases for Enroll (the user's rule). The 12 team pages and the "The Enroll team" role guide are kept in the repo as drafts (`draft: true`), off the site. See `CG-B_LOG.md`.
 - **B3. Screenshots of staff screens:** taken with a new local demo staff account that you create in Enroll's staff area (Q2 b). You give its email and password to the script in environment variables (`ENROLL_STAFF_EMAIL`, `ENROLL_STAFF_PASSWORD`), never in a file or in git.
 - **B4. A demo store, created through the staff path:** "Create a store for a client" makes *Demo Home & Living* on the local Enroll with no payment. That gives:
   - the missing "Store created" picture;

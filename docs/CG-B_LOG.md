@@ -233,3 +233,14 @@ The user asked for 20 and 21 to be fixed (in Enroll, as part of CR-09).
 - **15, again.** The re-taken Modules tab still showed empty boxes for the icons. The icons are stored as bare Font Awesome 6 names (`fa-sliders`), which draw only with a style class. The owner's screens add `fa-solid`; three team screens didn't (Modules, Store Types, the store's Modules tab). They do now. The v4 shims from CR-09 didn't cause this and didn't fix it.
 
 Pictures re-taken (the staff tour, read-only): `staff-store`, `staff-spinup`, `staff-edit-pipeline`, `staff-edit-modules`, `staff-modules`, `staff-module-form` and `staff-store-type-form`. Team pages 04, 05 and 07 now give the figure and say it is the owner's.
+
+## 2026-12-25 · No super admin content: the team pages hidden
+
+The user: "for onboarding app, you do not need to create any content for the super admin use cases." Asked what to do with the existing pages, the user chose **hide, don't delete**.
+
+- `draft: true` on the 12 pages in `enroll/team/` and on `roles/enroll-team.mdx`. Starlight leaves drafts out of the built site. The files, and the staff pictures they use, stay in the repo so the pages can come back.
+- The sidebar group "The Enroll team" is removed from `astro.config.mjs` (a comment marks its place).
+- The "The Enroll team" cards on the Enroll overview (`enroll/index.mdx`) are removed (an MDX comment marks the place).
+- No page left on the site linked to the team pages. Owner-facing lines that name "the Enroll team" (Support, a store made by the team) stay: they are about the owner's own use.
+- `npm run build`: complete. `npm run check:links`: 35 pages, 0 broken links. No `dist/enroll/team/` or `dist/roles/enroll-team/`. No "Shopify".
+- From now on: no new Enroll super admin or team pages. The staff screenshot script (`enroll-staff.mjs`) is kept. Its `--create-store`, `--review-only` and `--addons` modes still serve the owner pages' demo store, and its pictures feed only the hidden pages.
