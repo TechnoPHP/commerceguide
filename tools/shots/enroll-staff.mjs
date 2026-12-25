@@ -3,6 +3,8 @@
 //   npm run shots:enroll-staff -- --create-store     create the demo store, then the pictures
 //   npm run shots:enroll-staff                       the pictures only
 //   npm run shots:enroll-staff -- --explore          plain full-page pictures (no markers) in tools/shots/.explore
+//   npm run shots:enroll-staff -- --review-only      the staff review picture only: the create steps up to Review, never confirmed
+//   npm run shots:enroll-staff -- --addons           give the demo store its two add-ons first (CR-09), then the pictures
 //
 // - Signs in as the local guide staff account (guide.staff@example.com, super-admin). The helper
 //   enroll-helper.php gives it a NEW random password each run, passed only through a pipe: it is never
@@ -11,6 +13,8 @@
 //   with the guide's answers, then "Confirm & create store". No payment is taken. This provisions the store:
 //   one empty folder in the S3 bucket the local Enroll is set to (CG-B: a private test bucket), a store
 //   database on the local MySQL, and an attempt to add its address to the hosts file.
+// - --addons: ticks Inventory and warehouses and Point of sale, with their features, on the demo store's
+//   Edit store -> Modules tab and saves that tab (no invoice; the store app gets the modules with the next push).
 // - The tour only opens screens and tabs: it never presses a save, delete, retry or run button. Every filled field
 //   on the Settings and Server Config tabs shows an example value in the picture, never the local value.
 import { chromium } from 'playwright';
@@ -47,6 +51,10 @@ const MARKS = {
 	'staff-report.png': ['.admin-content .card@corner', '.admin-content form button.btn-primary@right', 'a[href*="/download"]@corner', '.data-table thead@corner'],
 	'staff-costs.png': ['.page-actions a.btn-primary@corner', '.admin-content .card@corner'],
 	'staff-pages.png': ['.page-actions a.btn-primary@corner', '.data-table thead@corner', '.data-table tbody tr:first-child a:has(.fa-eye)@right'],
+	// CR-09: real Transactions and Payment logs screens; "Create a store" on a client's row.
+	'staff-transactions.png': ['.kpi-grid@corner', '.admin-content form[method=get]@corner', '.data-table thead@corner'],
+	'staff-payment-logs.png': ['.kpi-grid@corner', '.admin-content form[method=get]@corner', '.data-table thead@corner, .empty-state@corner'],
+	'staff-users.png': ['.page-actions a.btn-primary@corner', '.data-table thead@corner', '.data-table tbody tr:first-child a:has(.fa-pen)@corner', 'a[title^="Create a store"]@corner'],
 };
 
 const browser = await chromium.launch();
@@ -60,7 +68,8 @@ try {
 	if (!page.url().includes('/admin')) throw new Error('Staff sign-in failed.');
 	if (page.url().includes('/admin/login')) throw new Error('Staff sign-in failed.');
 
-	if (process.argv.includes('--create-store')) {
+	const REVIEW_ONLY = process.argv.includes('--review-only');
+	if (process.argv.includes('--create-store') || REVIEW_ONLY) {
 		await open(page, `/admin/stores/create-for/${helper('owner-id', owner)}`);
 		if (!page.url().includes('/onboarding/purpose')) throw new Error(`"Create for a client" did not open Step 1 (now at ${page.url()}).`);
 
@@ -104,10 +113,38 @@ try {
 		// Step 6 · Review: the staff version (no payment), then confirm.
 		if (!(await page.locator('form[action*="confirm-store"]').count())) throw new Error('This is not the staff review (no "Confirm & create store").');
 		await shot(page, 'staff-create-review.png', ['.flash-info', '.details-list li:nth-child(1)', 'form[action*="confirm-store"] button.btn-primary@right']);
+		if (REVIEW_ONLY) {
+			console.log('--review-only: stopped at the review; no store was created.');
+			await browser.close();
+			process.exit(0);
+		}
 		console.log('Creating the store (provisioning runs now; this can take a minute)...');
 		await Promise.all([page.waitForURL('**/onboarding/confirmed', { timeout: 240000 }), page.locator('form[action*="confirm-store"] button.btn-primary').click()]);
 		await page.waitForLoadState('networkidle');
 		await shot(page, 'staff-create-done.png', ['.badge-primary', '.two-col .card', '.two-col .card:nth-child(2)', '.timeline']);
+	}
+
+	if (process.argv.includes('--addons')) {
+		// CR-09 (Q5 (a)): the demo store gets its two add-ons on the team's Edit store -> Modules tab,
+		// with every feature of each, and no invoice. The only save this script presses outside --create-store.
+		await open(page, `/admin/stores?user_id=${helper('owner-id', owner)}`);
+		const edit = await page.locator('.data-table tbody tr:first-child a[href$="/edit"]').first().getAttribute('href');
+		await open(page, edit);
+		await page.click('a.tab-link[data-tab="modules"]');
+		let added = 0;
+		for (const name of ['Inventory and warehouses', 'Point of sale']) {
+			const box = page.locator('.tab-panel.is-active label').filter({ hasText: new RegExp(`^\\s*${name}\\s*$`) }).locator('input.module-check');
+			if (!(await box.count())) throw new Error(`No module "${name}" on the Modules tab.`);
+			if (!(await box.isChecked())) { await box.check(); added++; }
+			// Its features: enabled and ticked, as the tab does when a module is ticked by hand.
+			const id = await box.getAttribute('data-module-id');
+			await page.evaluate((m) => document.querySelectorAll(`.feature-row[data-for-module="${m}"] input.feature-check`)
+				.forEach((f) => { f.disabled = false; f.checked = true; }), id);
+		}
+		await Promise.all([page.waitForLoadState('networkidle'), page.locator('.tab-panel.is-active button.btn-primary:has-text("Save modules")').click()]);
+		await page.waitForLoadState('networkidle');
+		const msg = (await page.locator('.message').allTextContents()).map((t) => t.trim()).join(' | ');
+		console.log(`Add-ons: ${added} added. ${msg}`);
 	}
 
 	// ---- The read-only tour of the staff screens ----
@@ -200,6 +237,7 @@ try {
 		['/admin/plans', 'staff-plans.png'], ['/admin/plans/create', 'staff-plan-form.png'],
 		['/admin/reports', 'staff-reports.png'], ['/admin/reports/revenue?preset=this_year&grain=month', 'staff-report.png'],
 		['/admin/reports/costs', 'staff-costs.png'], ['/admin/reports/costs/add', 'staff-cost-form.png'],
+		['/admin/transactions', 'staff-transactions.png'], ['/admin/payment-logs', 'staff-payment-logs.png'],
 		['/admin/pages', 'staff-pages.png'], ['/admin/pages/create', 'staff-page-form.png'],
 		['/admin/tooltips', 'staff-tooltips.png'], ['/admin/questions', 'staff-questions.png'], ['/admin/questions/create', 'staff-question-form.png'],
 		['/admin/roles', 'staff-roles.png'], ['/admin/roles/create', 'staff-role-form.png'],
@@ -207,6 +245,8 @@ try {
 	]) {
 		await open(page, path);
 		if (/spinup|trashed|users$/.test(path)) await demoRows('.data-table', demoOnly);
+		// Every store's invoices and payment calls: only the demo store's rows stay.
+		if (/transactions|payment-logs/.test(path)) await demoRows('.data-table', ['Demo Home']);
 		const isForm = /-form\.png$/.test(name);
 		const marks = MARKS[name] ?? (isForm
 			? ['.admin-content form label', '.admin-content form button.btn-primary@corner']

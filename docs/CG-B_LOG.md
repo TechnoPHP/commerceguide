@@ -168,3 +168,58 @@ Transactions and Payment Logs are not given pages: they have no screen yet (find
 19. **Clicking an add-on card in Step 3 doesn't choose it.** `webroot/js/onboarding.js` toggles the card's checkbox, then the browser's own `<label>` click toggles it back. The card looks selected, but the add-on isn't sent. This is why the demo store has no add-ons, so the guide scripts are not at fault.
 
 Findings 1–19 go to the user as CR-09 (plan in `shopify/docs/IMPLEMENTATION/CR_09_PLAN.md`).
+
+## 2026-12-25 · CR-09: the guide after the Enroll fixes
+
+CR-09 fixed findings 1–19 in Enroll, except the raw ids in findings 1 and 17, which wait for their own CR (CR-09 Q3 (a)). The plan is `shopify/docs/IMPLEMENTATION/CR_09_PLAN.md`; the Enroll side is in `CR_09_IMPLEMENTATION_LOG.md`. This entry covers plan item 13, the guide.
+
+### Findings 1–19: fixed
+
+| # | Now |
+|---|---|
+| 1 | Raw ids: **still open**, kept for a later CR. |
+| 2 | **Open store admin** on Dashboard, My Stores and A store. It signs the owner in to their store's admin with a one-minute, one-use link. |
+| 3 | All amounts in ₹, the sign-up and add-ons included. |
+| 4 | Status labels come from one helper ("Past due"). |
+| 5 | A plan change keeps the add-ons' own invoices. |
+| 6 | Decided in B4 (a test bucket). Not a code change. |
+| 7 | A no-charge store's first invoice is marked **Paid**, with *Admin created - no charge*. |
+| 8 | The setup timeout is 120 s. |
+| 9 | The domain shows on Step 7 and Setup progress. |
+| 10, 13 | The names are escaped once. |
+| 11 | Step 7 and Setup progress count six steps the same way (83% here, with SSL waiting). |
+| 12 | A staff-created store's Step 7 shows **Created by admin**. |
+| 14 | **Transactions** and **Payment Logs** are real screens. |
+| 15 | The module icons show (the Font Awesome 4 shims are loaded). |
+| 16 | The store page shows "4 — Demo Mode". |
+| 17 | **Create a store** on a client's row in Admin Users. The raw id is still open (as 1). |
+| 18 | The team's review says "Review" and "Total (not charged)", in ₹. |
+| 19 | Clicking an add-on card chooses it. |
+
+### The scripts
+
+- `enroll-staff.mjs`:
+  - **`--addons`** (CR-09 Q5 (a)) adds *Inventory and warehouses* and *Point of sale* to the demo store on Edit store → Modules, ticks their features and selects **Save modules & features**. This is the one save the staff tour may press, with `--create-store`. The feature boxes are ticked in the page, because Playwright's `check()` left them disabled.
+  - **`--review-only`** walks "Create a store for a client" up to the review and takes `staff-create-review.png`. It never confirms, so it creates no store.
+  - New pictures `staff-transactions.png` and `staff-payment-logs.png` (rows limited to the demo store). `staff-users.png` gets marker 4, **Create a store**. Its selector is `a[title^="Create a store"]`, because `mark()` uses plain CSS and `:has-text()` is Playwright-only.
+- `enroll-owner.mjs`: the dashboard card is now `.card > a[href*="/user/stores/"]`.
+- `enroll-helper.php`: **`demo-no-charge <email>`** marks a staff-created store's first invoice paid if it is still open (the fix in 7 only covers new stores). Run once: `INV-1F27A1CC06`.
+- **`OWNER_EMAIL` is now needed** for the owner and staff scripts: `OWNER_EMAIL=asha.owner+my2xxdq4@example.com`. The sign-up script was re-run for its pictures and left a newer demo owner, so `latestDemoOwner()` no longer finds the demo store's owner. That newer owner is a local test account; it isn't shown in any picture.
+
+### Pictures and pages
+
+- Re-taken:
+  - all staff pictures;
+  - all owner pictures except `account-store-pay.png` (the invoice is paid now; the old picture is still a correct Pay invoice screen, already in ₹);
+  - the sign-up pictures 01–08 and 09;
+  - the staff review.
+- Pages changed:
+  - account 02, 03, 04 (new section "Open your store's admin"), 07, 08 and 09;
+  - sign-up 09;
+  - team 04, 05, 06, 09 (new sections Transactions and Payment Logs) and 11.
+- `npm run build`: complete. `npm run check:links`: 48 pages, 0 broken links. No "Shopify" in `dist/`.
+
+### More found in Enroll (not changed)
+
+20. **The team's store page shows "Progress 100%"** while the owner's pages show 83% for the same store. `store_show.php` prints the stored `progress` column, not `Store::setupProgress()`. The guide gives no figure on that page.
+21. **The Modules tab's hint says features are "enabled automatically when the module is checked."** The script only makes them tickable; unticking a module clears them. The guide describes what it does.

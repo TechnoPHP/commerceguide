@@ -57,7 +57,7 @@ try {
 
 	// The account's own pages.
 	await open(page, '/user/dashboard');
-	const store = await page.locator('a.card[href*="/user/stores/"]').first().getAttribute('href').catch(() => null);
+	const store = await page.locator('.card > a[href*="/user/stores/"]').first().getAttribute('href').catch(() => null);
 	await shot(page, 'account-dashboard.png', ['.admin-nav-link.is-active@right', '.admin-page-header h1@right', '.card .eyebrow', 'h3', '.admin-topbar .btn-primary']);
 
 	await open(page, '/user/stores');

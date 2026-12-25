@@ -11,6 +11,8 @@ declare(strict_types=1);
  *   php enroll-helper.php <enroll root> hosts                    the store app's registry host, and whether it is configured
  *   php enroll-helper.php <enroll root> owner-id <email>          the account number of a demo owner (the staff
  *                                                                "create for a client" address needs it)
+ *   php enroll-helper.php <enroll root> demo-no-charge <email>   CR-09: the demo owner's team-made store gets its
+ *                                                                first invoice paid with no charge, as new ones are
  *   php enroll-helper.php <enroll root> staff-login              JSON {email,password}: a NEW random password
  *                                                                for guide.staff@example.com (super-admin);
  *                                                                read only by enroll-staff.mjs through a pipe
@@ -113,6 +115,38 @@ switch ($command) {
             exit(4);
         }
         echo $user->id, "\n";
+        break;
+
+    case 'demo-no-charge':
+        // CR-09 (Q1 (b)): a store the team creates with no charge has its first invoice paid in full. The
+        // demo store was made before that fix, so its first invoice is brought in line, once.
+        $email = (string)($argv[3] ?? '');
+        if (!preg_match('/^asha\.owner(\+[a-z0-9]+)?@example\.com$/', $email)) {
+            fwrite(STDERR, "Only the guide's demo owners: {$email}\n");
+            exit(2);
+        }
+        $tables = TableRegistry::getTableLocator();
+        $user = $tables->get('Users')->find()->where(['email' => $email])->firstOrFail();
+        $sessions = $tables->get('OnboardingSessions')->find()->where(['user_id' => $user->id, 'store_id IS NOT' => null])->all();
+        foreach ($sessions as $session) {
+            if (($session->payment['status'] ?? null) !== 'admin_confirmed') {
+                continue;
+            }
+            $Invoices = $tables->get('Invoices');
+            $first = $Invoices->find()->where(['store_id' => $session->store_id])->orderBy(['id' => 'ASC'])->first();
+            if ($first === null || $first->status !== 'open') {
+                echo "store {$session->store_id}: nothing to change\n";
+                continue;
+            }
+            $first->status = 'paid';
+            $first->amount_paid = $first->total;
+            $first->amount_due = 0;
+            $first->paid_at = $first->created_at ?? DateTime::now();
+            $first->payment_gateway = 'none';
+            $first->payment_method = \App\Service\StoreProvisioningService::ADMIN_NO_CHARGE;
+            $Invoices->saveOrFail($first);
+            echo "store {$session->store_id}: invoice {$first->invoice_number} marked paid (no charge)\n";
+        }
         break;
 
     case 'staff-login':

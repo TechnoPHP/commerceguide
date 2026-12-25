@@ -13,9 +13,9 @@ import { Aside } from '@astrojs/starlight/components';
 
 ## What this screen is for
 
-**My Stores** lists all the stores on your account. Unlike the dashboard, each card also warns you of an **invoice that is due**, and has buttons to open the store or follow its setup.
+**My Stores** lists all the stores on your account. Unlike the dashboard, each card also warns you of an **invoice that is due**, and has buttons to open the store, follow its setup or open the store's own admin.
 
-<Shot src="enroll/account-my-stores.png" alt="My Stores: a New store button at the top right, and the card of Demo Home &amp; Living with an Invoice due warning and a View button." caption="My Stores." />
+<Shot src="enroll/account-my-stores.png" alt="My Stores: a New store button at the top right, and the card of Demo Home &amp; Living with View and Open store admin buttons." caption="My Stores." />
 
 <ol class="cg-callouts">
 	<li><strong>New store</strong> starts the setup of another store.</li>
@@ -28,10 +28,11 @@ import { Aside } from '@astrojs/starlight/components';
 |---|---|---|
 | View | Opens [the store](/enroll/account/04-store/) | Always |
 | Status | Opens [the setup progress](/enroll/account/08-provisioning/) | While the store is Pending or Provisioning |
+| Open store admin | Signs you in to [the store's own admin](/enroll/account/04-store/#open-your-stores-admin) | Once the store is set up |
 
 ## Example record
 
-> Asha's card for **Demo Home & Living** shows *Active*, *Furniture Store* and *demohome.yourplatform.example*, and **Invoice due** with the amount of the store's first invoice.
+> Asha's card for **Demo Home & Living** shows *Active*, *Furniture Store* and *demohome.yourplatform.example*, with **View** and **Open store admin**. Its first invoice is paid, so there is no **Invoice due**.
 
 ## Where it is useful
 

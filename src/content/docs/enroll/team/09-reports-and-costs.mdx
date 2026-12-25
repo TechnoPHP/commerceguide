@@ -1,6 +1,6 @@
 ---
 title: Reports and costs
-description: "Revenue, profit and subscription reports, and the platform's costs."
+description: "Revenue, profit and subscription reports, the platform's costs, and the Transactions and Payment Logs lists."
 sidebar:
   order: 9
 ---
@@ -9,11 +9,11 @@ import ScreenInfo from '../../../../components/ScreenInfo.astro';
 import Shot from '../../../../components/Shot.astro';
 import { Aside } from '@astrojs/starlight/components';
 
-<ScreenInfo where="Control panel → Reports → Reports, Costs" who="Super admins" time="A few minutes" />
+<ScreenInfo where="Control panel → Reports → Reports, Costs; Billing → Transactions, Payment Logs" who="Super admins; Transactions and Payment Logs: anyone with transactions.view" time="A few minutes" />
 
 ## What this screen is for
 
-**Reports** shows the platform's money and growth: revenue, profit, subscriptions, plans and add-ons. **Costs** is where you enter what running the platform costs, so the profit reports can take it off.
+**Reports** shows the platform's money and growth: revenue, profit, subscriptions, plans and add-ons. **Costs** is where you enter what running the platform costs, so the profit reports can take it off. Under **Billing**, **Transactions** lists every invoice and **Payment Logs** every call to and from the payment service.
 
 ## The list of reports
 
@@ -63,6 +63,30 @@ import { Aside } from '@astrojs/starlight/components';
 	<li>Save it.</li>
 </ol>
 
+## Transactions
+
+<Shot src="enroll/staff-transactions.png" alt="Transactions: counts of invoices by status, the search and status filter, and the invoice of Demo Home &amp; Living, Paid, Admin created - no charge." caption="Transactions." />
+
+<ol class="cg-callouts">
+	<li>How many invoices there are, and how many are <strong>Paid</strong>, <strong>Open</strong>, <strong>Void</strong> and <strong>Uncollectible</strong>. The counts cover the whole platform.</li>
+	<li>Search by <strong>invoice number or store</strong>, and pick a <strong>status</strong>. <strong>Show</strong> applies them.</li>
+	<li>The invoices: number, store and owner, plan, total, status, how it was paid and the date. The store name opens [the store](/enroll/team/04-store/).</li>
+</ol>
+
+Super admins also see a **Refund** button, with the amount to refund, on a paid invoice that went through the payment service. The refund sends real money back to the customer. An invoice the team created with no charge, as here, has no refund button.
+
+## Payment Logs
+
+<Shot src="enroll/staff-payment-logs.png" alt="Payment Logs: counts of calls, succeeded and failed, the filters, and the table of calls." caption="Payment Logs." />
+
+<ol class="cg-callouts">
+	<li>How many calls there were, and how many <strong>succeeded</strong> and <strong>failed</strong>, for the whole platform.</li>
+	<li>The filters: an <strong>object id or text</strong>, the payment service, the kind of call, the result, and <strong>from</strong> and <strong>to</strong> dates.</li>
+	<li>The calls, newest first: time, payment service, call, object id, store, invoice and result.</li>
+</ol>
+
+The table in this picture is empty because the demo store was created with no charge, so it never called the payment service. Super admins also see **Request and response (secrets masked)** under each call, which opens what was sent and received. Keys, signatures, tokens, and card and bank details show as ••••••.
+
 ## Example record
 
 > In December, the team adds a cost in *Hosting and servers*, ₹4,000, repeating every month. **Profit and loss** then takes ₹4,000 off each month from December.
@@ -70,7 +94,7 @@ import { Aside } from '@astrojs/starlight/components';
 ## Good to know
 
 <Aside>
-A store's own costs are taken off its profit in **Profit by store**. The **Billing** menu's **Transactions** and **Payment Logs** have no screen yet: use the **Invoices**, **Refunds** and **Failed payments** reports.
+A store's own costs are taken off its profit in **Profit by store**. For totals over a period, use the **Invoices**, **Refunds** and **Failed payments** reports; **Transactions** and **Payment Logs** show one invoice or one call at a time.
 </Aside>
 
 ## Related screens
