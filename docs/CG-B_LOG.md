@@ -190,7 +190,7 @@ CR-09 fixed findings 1–19 in Enroll, except the raw ids in findings 1 and 17, 
 | 11 | Step 7 and Setup progress count six steps the same way (83% here, with SSL waiting). |
 | 12 | A staff-created store's Step 7 shows **Created by admin**. |
 | 14 | **Transactions** and **Payment Logs** are real screens. |
-| 15 | The module icons show (the Font Awesome 4 shims are loaded). |
+| 15 | The module icons show. The Font Awesome 4 shims didn't fix it, so it was fixed again (see below). |
 | 16 | The store page shows "4 — Demo Mode". |
 | 17 | **Create a store** on a client's row in Admin Users. The raw id is still open (as 1). |
 | 18 | The team's review says "Review" and "Total (not charged)", in ₹. |
@@ -221,5 +221,15 @@ CR-09 fixed findings 1–19 in Enroll, except the raw ids in findings 1 and 17, 
 
 ### More found in Enroll (not changed)
 
-20. **The team's store page shows "Progress 100%"** while the owner's pages show 83% for the same store. `store_show.php` prints the stored `progress` column, not `Store::setupProgress()`. The guide gives no figure on that page.
-21. **The Modules tab's hint says features are "enabled automatically when the module is checked."** The script only makes them tickable; unticking a module clears them. The guide describes what it does.
+20. **The team's store page shows "Progress 100%"** while the owner's pages show 83% for the same store. `store_show.php` prints the stored `progress` column, not `Store::setupProgress()`.
+21. **The Modules tab's hint says features are "enabled automatically when the module is checked."** The script only makes them tickable; unticking a module clears them.
+
+## 2026-12-25 · Findings 20 and 21 fixed, and 15 again
+
+The user asked for 20 and 21 to be fixed (in Enroll, as part of CR-09).
+
+- **20.** The team's store page, the Spinup Queue and the Pipeline tab now show `Store::setupProgress()`, the same figure as the owner's pages: 83% for the demo store. Saving the Pipeline tab stores that figure too.
+- **21.** The hint now says: "checking a module lets you choose its features, and unchecking it clears them."
+- **15, again.** The re-taken Modules tab still showed empty boxes for the icons. The icons are stored as bare Font Awesome 6 names (`fa-sliders`), which draw only with a style class. The owner's screens add `fa-solid`; three team screens didn't (Modules, Store Types, the store's Modules tab). They do now. The v4 shims from CR-09 didn't cause this and didn't fix it.
+
+Pictures re-taken (the staff tour, read-only): `staff-store`, `staff-spinup`, `staff-edit-pipeline`, `staff-edit-modules`, `staff-modules`, `staff-module-form` and `staff-store-type-form`. Team pages 04, 05 and 07 now give the figure and say it is the owner's.
