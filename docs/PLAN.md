@@ -3,7 +3,7 @@
 **Status:** planned 2026-12-25. Answers (2026-12-25), all four recommended:
 - Q1 (a) Astro Starlight;
 - Q2 (a) automatic screenshots with Playwright;
-- Q3 (a) a separate staff guide, not on the public site;
+- Q3 (a) a separate staff guide, not on the public site. **Changed at CG-B (2026-12-25): every page public, the staff pages included** (CG-B_PLAN.md Q1);
 - Q4 (a) its own folder and git repository.
 
 Q7 answered by the user (2026-12-25): **English only for now.**
