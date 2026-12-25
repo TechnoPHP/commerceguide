@@ -1,0 +1,74 @@
+---
+title: Set up your domain
+description: Step 4 — a free subdomain, or your own domain.
+sidebar:
+  order: 6
+---
+
+import ScreenInfo from '../../../../components/ScreenInfo.astro';
+import Shot from '../../../../components/Shot.astro';
+import { Aside, Steps, Tabs, TabItem } from '@astrojs/starlight/components';
+
+<ScreenInfo where="Enroll → Step 4 · Domain (/onboarding/domain)" who="Store owners signing up" time="2 minutes" />
+
+## What this screen is for
+
+You choose the web address of your store: a **free subdomain** that works at once, or **your own domain** (for example one bought from GoDaddy or Namecheap).
+
+<Shot src="enroll/signup-06-domain.png" alt="Step 4, Set up your domain: two cards, Free Subdomain and Connect Existing Domain, and the subdomain box with the platform's address after it." caption="Step 4 · Set up your domain." />
+
+<ol class="cg-callouts">
+	<li><strong>Free Subdomain:</strong> your store at <em>yourname</em>.<em>platform address</em>, with no setup.</li>
+	<li><strong>Connect Existing Domain:</strong> use a domain you already own.</li>
+	<li>The subdomain or domain box, with a check that it is free.</li>
+</ol>
+
+## How to fill it in
+
+<Tabs>
+<TabItem label="Free subdomain">
+
+| Field | What it is | Example | Required | Rules |
+|---|---|---|---|---|
+| Your free subdomain | The first part of your store's address | demohome | Yes | Small letters, numbers and hyphens; 2–63 characters; can't start or end with a hyphen; must not be taken |
+
+</TabItem>
+<TabItem label="Your own domain">
+
+| Field | What it is | Example | Required | Rules |
+|---|---|---|---|---|
+| Your domain | The domain you own | www.demohome.example | Yes | A full domain such as `www.example.com`; not already used by another store |
+
+</TabItem>
+</Tabs>
+
+<Steps>
+
+1. Choose **Free Subdomain** or **Connect Existing Domain**.
+2. Type the name. Enroll checks it as you type and says whether it is available.
+3. Select **Continue →**.
+
+</Steps>
+
+## Example record
+
+> *Demo Home & Living* starts with the free subdomain **demohome**. It will connect **www.demohome.example** later, once the store is ready.
+
+## Where it is useful
+
+- **Opening quickly:** a free subdomain works at once and needs no DNS changes.
+- **Using your brand:** your own domain looks more trustworthy to customers. You point it to the platform at your domain registrar.
+
+## Good to know
+
+<Aside type="caution">
+"This subdomain is already taken." or "This domain is already registered." means another store uses it. Try another name.
+</Aside>
+
+- The suggested subdomain comes from your store's name. You can change it.
+- With your own domain, the store answers on it once the domain's DNS points to the platform. Ask the Enroll team which DNS record to add at your registrar.
+
+## Related screens
+
+- Previous: [Configure your store](/enroll/sign-up/05-store-setup/)
+- Next: [Choose your plan](/enroll/sign-up/07-plan/)

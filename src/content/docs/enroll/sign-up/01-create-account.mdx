@@ -1,0 +1,69 @@
+---
+title: Create your account
+description: The first screen of Enroll, where you give your name, email, phone number and a password.
+sidebar:
+  order: 1
+---
+
+import ScreenInfo from '../../../../components/ScreenInfo.astro';
+import Shot from '../../../../components/Shot.astro';
+import { Aside, Steps } from '@astrojs/starlight/components';
+
+<ScreenInfo where="Enroll → Get started (/onboarding/register)" who="Anyone opening a new store" time="1 minute" />
+
+## What this screen is for
+
+It creates your **Enroll account**: the login you use to set up your store, pay for your plan and manage your stores later. Your store itself is created at the end of the sign-up.
+
+<Shot src="enroll/signup-01-account.png" alt="The Create your account form with first name, last name, email, contact number, password and confirm password, filled in with the example below." caption="Create your account, filled in with the example record." />
+
+<ol class="cg-callouts">
+	<li>Your first and last name, as the Enroll team will know you.</li>
+	<li>Your email: you sign in with it, and the verification code is sent to it.</li>
+	<li>Your contact number: for the Enroll team if they need to reach you.</li>
+	<li>A password of at least 8 characters, typed twice.</li>
+	<li><strong>Create account</strong> saves your details and sends the code.</li>
+</ol>
+
+## How to fill it in
+
+| Field | What it is | Example | Required | Rules |
+|---|---|---|---|---|
+| First name | Your given name | Asha | Yes | Up to 255 characters |
+| Last name | Your family name | Demo | Yes | Up to 255 characters |
+| Email address | Your login, and where the code is sent | asha.owner@example.com | Yes | An address you can open now. Each email can have one account. |
+| Contact number | A phone number with country code | +91 98765 43210 | Yes | Any format |
+| Password | Your Enroll password | (your own) | Yes | At least 8 characters |
+| Confirm password | The same password again | (the same) | Yes | Must match the password |
+
+<Steps>
+
+1. Fill in every field. Every field on this screen is required.
+2. Choose a password only you know, of at least 8 characters. A short sentence is easy to remember and hard to guess.
+3. Select **Create account →**.
+4. Enroll sends a 6-digit code to your email and opens [Verify your email](/enroll/sign-up/02-verify-email/).
+
+</Steps>
+
+## Example record
+
+> **Asha Demo**, asha.owner@example.com, +91 98765 43210, opening a furniture and home goods shop called *Demo Home & Living*.
+
+## Where it is useful
+
+- **Opening your first store:** this is where every store starts.
+- **Opening a store for a client:** an agency or consultant can sign up with their own email and later invite the client's staff into the store.
+
+## Good to know
+
+<Aside type="caution" title="Already have an account?">
+If the email is already registered, you'll see "Could not create account - the email may already be registered." Use **Sign in** under the form instead. Enroll then takes you back to the step where you left off.
+</Aside>
+
+- "Please fill in all required fields correctly." means a field is empty, the password is shorter than 8 characters, or the two passwords differ.
+- Your account can't be used until you verify your email.
+
+## Related screens
+
+- Next: [Verify your email](/enroll/sign-up/02-verify-email/)
+- [Questions and problems](/help/faq/)

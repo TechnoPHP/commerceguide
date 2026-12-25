@@ -1,0 +1,68 @@
+---
+title: Review and pay
+description: Step 6 — check the order summary, then pay securely.
+sidebar:
+  order: 8
+---
+
+import ScreenInfo from '../../../../components/ScreenInfo.astro';
+import Shot from '../../../../components/Shot.astro';
+import { Aside, Steps } from '@astrojs/starlight/components';
+
+<ScreenInfo where="Enroll → Step 6 · Checkout (/onboarding/checkout)" who="Store owners signing up" time="2–3 minutes" />
+
+## What this screen is for
+
+A last look at what you are buying (the plan, add-ons and any setup fee) before you pay. The payment itself happens in Razorpay's secure payment window.
+
+<Shot src="enroll/signup-08-review.png" alt="Step 6, Review and pay: an order summary with the plan, its price, add-ons, a setup fee and the total due today, and a Proceed to payment button." caption="Step 6 · Review and pay." />
+
+<ol class="cg-callouts">
+	<li>The plan and its billing cycle.</li>
+	<li>The plan's price. Each add-on with a price, and a one-time setup fee if there is one, follow on their own lines.</li>
+	<li><strong>Total due today</strong>.</li>
+	<li><strong>Proceed to payment</strong> opens the payment window.</li>
+</ol>
+
+## How to fill it in
+
+Nothing to type here: check the summary.
+
+<Steps>
+
+1. Check the plan, the cycle, the add-ons and the total.
+2. To change anything, select **Back** and go to that step. Your other choices are kept.
+3. Select **Proceed to payment →**. Razorpay's payment window opens: choose a payment method there and pay.
+4. After paying you come straight back to Enroll, and [your store is created](/enroll/sign-up/09-store-created/).
+
+</Steps>
+
+## Example record
+
+| Line | Example amount |
+|---|---|
+| Plan | Growth (Yearly) |
+| Plan price | the yearly price of Growth |
+| Each add-on | its price, if it has one |
+| One-time setup fee | if your plan has one |
+| **Total due today** | the sum of the lines above |
+
+The amounts depend on the plans and prices set by the Enroll team, so this guide doesn't quote them.
+
+## Where it is useful
+
+- **Avoiding surprises:** every charge is listed before you pay.
+- **Your records:** note the total before you pay, to match it with your payment.
+
+## Good to know
+
+<Aside type="caution">
+If the payment window doesn't open, check your internet connection and select **Pay now** again. If you paid but didn't come back to Enroll, don't pay again: sign in to Enroll, and if your store isn't shown, contact the Enroll team with the payment's details.
+</Aside>
+
+- A plan with a recurring charge is set up as a Razorpay **subscription**, renewed each month or year until you cancel it.
+
+## Related screens
+
+- Previous: [Choose your plan](/enroll/sign-up/07-plan/)
+- Next: [Store created](/enroll/sign-up/09-store-created/)

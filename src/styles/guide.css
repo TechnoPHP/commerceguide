@@ -1,0 +1,132 @@
+/* CommerceGuide look: teal accent, amber highlight, readable tables and screenshots. */
+:root {
+	--sl-color-accent-low: #0b3b37;
+	--sl-color-accent: #0f766e;
+	--sl-color-accent-high: #99f6e4;
+	--cg-amber: #f59e0b;
+	--cg-radius: 0.75rem;
+}
+:root[data-theme='light'] {
+	--sl-color-accent-low: #ccfbf1;
+	--sl-color-accent: #0f766e;
+	--sl-color-accent-high: #134e4a;
+}
+
+/* Screenshots: a frame, a caption, never wider than the column. */
+.cg-shot {
+	margin: 1.5rem 0;
+}
+.cg-shot img {
+	border: 1px solid var(--sl-color-gray-5);
+	border-radius: var(--cg-radius);
+	box-shadow: 0 6px 24px rgb(0 0 0 / 0.08);
+	max-width: 100%;
+	height: auto;
+}
+.cg-shot figcaption {
+	font-size: var(--sl-text-sm);
+	color: var(--sl-color-gray-3);
+	margin-top: 0.5rem;
+}
+
+/* The "who can use this screen" box at the top of every screen page. */
+.cg-info {
+	display: grid;
+	grid-template-columns: max-content 1fr;
+	gap: 0.35rem 1rem;
+	padding: 0.9rem 1.1rem;
+	border: 1px solid var(--sl-color-gray-5);
+	border-left: 4px solid var(--sl-color-accent);
+	border-radius: var(--cg-radius);
+	background: var(--sl-color-gray-7, var(--sl-color-black));
+	font-size: var(--sl-text-sm);
+}
+.cg-info dt {
+	font-weight: 600;
+	color: var(--sl-color-gray-2);
+}
+.cg-info dt,
+.cg-info dd {
+	margin: 0 !important;
+	line-height: 1.6;
+}
+
+/* Numbered callouts: the same numbers are drawn on the screenshot. */
+.cg-callouts {
+	list-style: none;
+	padding-left: 0;
+	counter-reset: cg;
+}
+.cg-callouts > li {
+	counter-increment: cg;
+	position: relative;
+	padding-left: 2.25rem;
+	margin: 0.5rem 0;
+}
+.cg-callouts > li::before {
+	content: counter(cg);
+	position: absolute;
+	left: 0;
+	top: 0.05rem;
+	width: 1.5rem;
+	height: 1.5rem;
+	border-radius: 50%;
+	background: var(--cg-amber);
+	color: #1f2937;
+	font-weight: 700;
+	font-size: 0.85rem;
+	display: grid;
+	place-items: center;
+}
+
+/* Field tables: keep the first column readable on phones. */
+.sl-markdown-content table td:first-child {
+	white-space: nowrap;
+	font-weight: 600;
+}
+
+/* Home page. */
+.cg-roles {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.6rem;
+	margin: 1rem 0 0;
+	padding: 0;
+	list-style: none;
+}
+.cg-roles li {
+	margin: 0 !important;
+}
+.cg-roles a {
+	display: inline-block;
+	padding: 0.45rem 0.9rem;
+	border: 1px solid var(--sl-color-gray-5);
+	border-radius: 999px;
+	text-decoration: none;
+	color: var(--sl-color-white);
+}
+.cg-roles a:hover,
+.cg-roles a:focus-visible {
+	border-color: var(--sl-color-accent);
+	background: var(--sl-color-accent-low);
+}
+
+/* Print: no navigation, full-width content, visible link targets. */
+@media print {
+	header,
+	nav,
+	.sidebar-pane,
+	.right-sidebar-container,
+	.pagination-links,
+	starlight-theme-select,
+	site-search {
+		display: none !important;
+	}
+	.main-frame {
+		padding: 0 !important;
+	}
+	.cg-shot img {
+		box-shadow: none;
+		break-inside: avoid;
+	}
+}

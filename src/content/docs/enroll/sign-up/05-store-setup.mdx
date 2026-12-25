@@ -1,0 +1,64 @@
+---
+title: Configure your store
+description: Step 3 — your store's name and email, the modules included, and the add-ons you choose.
+sidebar:
+  order: 5
+---
+
+import ScreenInfo from '../../../../components/ScreenInfo.astro';
+import Shot from '../../../../components/Shot.astro';
+import { Aside, Steps } from '@astrojs/starlight/components';
+
+<ScreenInfo where="Enroll → Step 3 · Store Setup (/onboarding/store-setup)" who="Store owners signing up" time="2 minutes" />
+
+## What this screen is for
+
+You name your store, give the email customers will see, and choose any **add-on modules** you want on top of the ones your plan includes.
+
+<Shot src="enroll/signup-05-store-setup.png" alt="Step 3, Configure your store: store name and store email, the included modules with their features, and add-on cards with a monthly price." caption="Step 3 · Configure your store." />
+
+<ol class="cg-callouts">
+	<li><strong>Store Name:</strong> shown on your storefront, e-mails and invoices.</li>
+	<li><strong>Store Email:</strong> where customers' replies and store notices go.</li>
+	<li><strong>Included modules:</strong> part of every plan, already ticked.</li>
+	<li><strong>Add-ons:</strong> optional, each with its price per month or year.</li>
+</ol>
+
+## How to fill it in
+
+| Field | What it is | Example | Required | Rules |
+|---|---|---|---|---|
+| Store Name | Your store's name, as customers see it | Demo Home & Living | Yes | You can change it later in the store's settings |
+| Store Email | The store's contact address | hello@demohome.example.com | Yes | A valid email; it can differ from your login email |
+| Add-ons | Extra modules, charged with your plan | Inventory and warehouses, Point of sale | No | Choose any number. Some need another add-on: **Warehouse bins** needs **Inventory and warehouses**. |
+
+<Steps>
+
+1. Type your store's name and its contact email.
+2. Look at **Included modules**: you don't need to choose these.
+3. Select any **Add-ons** you want. Select one again to remove it.
+4. Select **Continue →**.
+
+</Steps>
+
+## Example record
+
+> **Demo Home & Living**, hello@demohome.example.com. Add-ons: **Inventory and warehouses**, because it keeps stock at its shop and its warehouse, and **Point of sale**, to sell at the shop's counter.
+
+## Where it is useful
+
+- **Your store's identity:** the name and email appear on your storefront and on every e-mail to customers.
+- **Paying only for what you use:** add-ons can be chosen now or later, when you need them.
+
+## Good to know
+
+<Aside type="tip">
+Add-on prices are shown per month or per year, depending on the billing cycle. You choose the cycle at [Step 5](/enroll/sign-up/07-plan/), and the totals are on the [review screen](/enroll/sign-up/08-review-and-pay/).
+</Aside>
+
+- "Please provide a store name and email." means one of the two is empty.
+
+## Related screens
+
+- Previous: [Choose your website type](/enroll/sign-up/04-store-type/)
+- Next: [Set up your domain](/enroll/sign-up/06-domain/)

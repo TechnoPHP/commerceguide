@@ -1,0 +1,52 @@
+---
+title: Store created
+description: Step 7 — your payment is confirmed and your store is being set up.
+sidebar:
+  order: 9
+---
+
+import ScreenInfo from '../../../../components/ScreenInfo.astro';
+import Shot from '../../../../components/Shot.astro';
+import { Aside, Steps } from '@astrojs/starlight/components';
+
+<ScreenInfo where="Enroll → Step 7 · Store Created (/onboarding/confirmed)" who="Store owners who just paid" time="2–5 minutes of waiting" />
+
+## What this screen is for
+
+It confirms your payment and shows your store being set up. Setup usually takes **2 to 5 minutes**: each task turns from **Waiting** to **Done**, and the page refreshes by itself every 10 seconds.
+
+<Shot src="enroll/signup-09-created.png" alt="Step 7, Store Created: Payment Successful, the store's details, and the list of setup tasks each marked Waiting or Done." caption="Step 7 · Store created." />
+
+<ol class="cg-callouts">
+	<li><strong>Payment Successful</strong>: your payment arrived.</li>
+	<li><strong>Store Details</strong>: name, domain, plan, billing cycle and whether setup is complete.</li>
+	<li><strong>Provisioning</strong>: a progress bar and percentage.</li>
+	<li>Each setup task, <strong>Waiting</strong> or <strong>Done</strong>.</li>
+	<li><strong>Go to my dashboard</strong> appears when everything is done.</li>
+</ol>
+
+## What to do
+
+<Steps>
+
+1. Wait until every task shows **Done**. Leave the page open: it refreshes every 10 seconds.
+2. Select **Go to my dashboard →** to open your Enroll dashboard, where your new store is listed.
+3. From there, open your store and follow [Get started in 5 steps](/get-started/#3-add-your-products) to add products and open your store.
+
+</Steps>
+
+## Where it is useful
+
+- **Knowing when to start:** your store is ready as soon as every task shows Done.
+- **Proof of payment:** the page confirms that the payment arrived.
+
+## Good to know
+
+<Aside type="caution" title="We hit a snag">
+If setup can't finish by itself, the page says "We hit a snag finishing setup automatically — we're retrying in the background. Your payment is safe." You don't need to pay again. If a task still shows **Waiting** after 15 minutes, contact the Enroll team with your store's name.
+</Aside>
+
+## Related screens
+
+- Previous: [Review and pay](/enroll/sign-up/08-review-and-pay/)
+- [Get started in 5 steps](/get-started/)

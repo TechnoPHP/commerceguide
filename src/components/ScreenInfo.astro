@@ -1,0 +1,27 @@
+---
+/**
+ * The box at the top of every screen page: where the screen is, who uses it, and what it needs.
+ * Every value is optional; only the ones given are shown.
+ */
+interface Props {
+	/** Where to find it, for example "Catalog → Products" or "enroll.example.com/onboarding/register". */
+	where?: string;
+	/** Who uses it, for example "Store owners" or "Staff with the Orders role". */
+	who?: string;
+	/** The permission it needs, for example "orders.view". */
+	permission?: string;
+	/** The add-on module it needs, for example "Warehouse". */
+	module?: string;
+	/** How long it usually takes. */
+	time?: string;
+}
+const { where, who, permission, module, time } = Astro.props;
+---
+
+<dl class="cg-info" aria-label="About this screen">
+	{where && (<><dt>Where</dt><dd>{where}</dd></>)}
+	{who && (<><dt>Who uses it</dt><dd>{who}</dd></>)}
+	{permission && (<><dt>Permission</dt><dd><code>{permission}</code></dd></>)}
+	{module && (<><dt>Add-on needed</dt><dd>{module}</dd></>)}
+	{time && (<><dt>Takes about</dt><dd>{time}</dd></>)}
+</dl>

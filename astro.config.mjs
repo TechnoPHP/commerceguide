@@ -1,0 +1,47 @@
+// @ts-check
+import { defineConfig } from 'astro/config';
+import starlight from '@astrojs/starlight';
+
+// CommerceGuide: the user guides of Enroll and the eCommerce Store.
+// The site has no fixed domain (it is mapped to a subdomain later), so every link is relative to the site root.
+export default defineConfig({
+	integrations: [
+		starlight({
+			title: 'CommerceGuide',
+			description: 'How to sign up with Enroll and run your eCommerce Store: every screen, with examples.',
+			logo: { src: './src/assets/logo.svg' },
+			favicon: '/favicon.svg',
+			customCss: ['./src/styles/guide.css'],
+			lastUpdated: false,
+			pagination: true,
+			tableOfContents: { minHeadingLevel: 2, maxHeadingLevel: 3 },
+			sidebar: [
+				{
+					label: 'Start here',
+					items: [
+						{ label: 'Get started in 5 steps', slug: 'get-started' },
+						{ label: 'Guides by role', items: [{ autogenerate: { directory: 'roles' } }] },
+					],
+				},
+				{
+					label: 'Enroll',
+					items: [
+						{ label: 'About Enroll', slug: 'enroll' },
+						{ label: 'Sign up and open a store', items: [{ autogenerate: { directory: 'enroll/sign-up' } }] },
+					],
+				},
+				{
+					label: 'eCommerce Store',
+					items: [{ label: 'About the eCommerce Store', slug: 'store' }],
+				},
+				{
+					label: 'Help',
+					items: [
+						{ label: 'Glossary', slug: 'help/glossary' },
+						{ label: 'Questions and problems', slug: 'help/faq' },
+					],
+				},
+			],
+		}),
+	],
+});

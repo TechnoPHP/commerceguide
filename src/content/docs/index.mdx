@@ -1,0 +1,65 @@
+---
+title: CommerceGuide
+description: Step-by-step guides to Enroll and the eCommerce Store, with every screen explained.
+template: splash
+hero:
+  title: Set up and run your online store
+  tagline: Every screen of Enroll and the eCommerce Store explained, with examples you can copy.
+  actions:
+    - text: Get started in 5 steps
+      link: /get-started/
+      icon: right-arrow
+    - text: Sign up with Enroll
+      link: /enroll/sign-up/01-create-account/
+      icon: open-book
+      variant: minimal
+---
+
+import { Card, CardGrid, LinkCard } from '@astrojs/starlight/components';
+
+<CardGrid>
+	<Card title="Enroll" icon="rocket">
+		Sign up, tell us about your business, choose a store type, add-ons and a plan, connect a domain and pay. Your store is then created for you.
+
+		<LinkCard title="Open the Enroll guide" href="/enroll/" />
+	</Card>
+	<Card title="eCommerce Store" icon="laptop">
+		Products, stock and warehouses, orders and returns, customers and dealers, POS, marketing, reports and settings.
+
+		<LinkCard title="Open the eCommerce Store guide" href="/store/" />
+	</Card>
+</CardGrid>
+
+## I am a…
+
+<ul class="cg-roles">
+	<li><a href="/roles/store-owner/">Store owner</a></li>
+	<li><a href="/roles/store-staff/">Store staff</a></li>
+	<li><a href="/roles/cashier/">Cashier</a></li>
+	<li><a href="/roles/warehouse/">Warehouse worker</a></li>
+	<li><a href="/roles/dealer-buyer/">Dealer buyer</a></li>
+	<li><a href="/roles/shopper/">Shopper</a></li>
+</ul>
+
+## Get started in 5 steps
+
+<CardGrid>
+	<LinkCard title="1. Sign up" description="Create your Enroll account and verify your email." href="/enroll/sign-up/01-create-account/" />
+	<LinkCard title="2. Choose and pay" description="Store type, add-ons, domain and plan." href="/enroll/sign-up/04-store-type/" />
+	<LinkCard title="3. Add products" description="Your catalog, prices and stock." href="/get-started/#3-add-your-products" />
+	<LinkCard title="4. Shipping, tax and payments" description="How customers receive and pay." href="/get-started/#4-set-up-shipping-tax-and-payments" />
+	<LinkCard title="5. Go live" description="Check your storefront and open it." href="/get-started/#5-go-live" />
+</CardGrid>
+
+## Popular tasks
+
+<CardGrid>
+	<LinkCard title="Create your account" href="/enroll/sign-up/01-create-account/" />
+	<LinkCard title="Connect your own domain" href="/enroll/sign-up/06-domain/" />
+	<LinkCard title="Choose a plan" href="/enroll/sign-up/07-plan/" />
+	<LinkCard title="Words used in the guides" href="/help/glossary/" />
+</CardGrid>
+
+## Need help?
+
+Can't find a menu, didn't get an email, or something looks wrong? Start with [Questions and problems](/help/faq/).

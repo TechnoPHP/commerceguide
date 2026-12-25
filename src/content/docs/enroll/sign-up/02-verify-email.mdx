@@ -1,0 +1,58 @@
+---
+title: Verify your email
+description: Enter the 6-digit code Enroll sent to your email.
+sidebar:
+  order: 2
+---
+
+import ScreenInfo from '../../../../components/ScreenInfo.astro';
+import Shot from '../../../../components/Shot.astro';
+import { Aside, Steps } from '@astrojs/starlight/components';
+
+<ScreenInfo where="Enroll → after Create account (/onboarding/verify)" who="Anyone who just created an account" time="1 minute" />
+
+## What this screen is for
+
+It proves the email address is yours. Enroll only goes on with the sign-up once you enter the code it sent there.
+
+<Shot src="enroll/signup-02-verify.png" alt="The Verify your email screen with the email address shown and a box for the 6-digit verification code." caption="Verify your email." />
+
+<ol class="cg-callouts">
+	<li>The address the code was sent to. Check it is spelled correctly.</li>
+	<li>Type the 6-digit code from the email.</li>
+	<li><strong>Verify email</strong> checks the code and continues.</li>
+	<li><strong>Resend code</strong> sends a new code if the first didn't arrive.</li>
+</ol>
+
+## How to fill it in
+
+| Field | What it is | Example | Required | Rules |
+|---|---|---|---|---|
+| Verification code | The code in the email from Enroll | 482915 | Yes | 6 digits. Valid for 10 minutes; a new code replaces the old one. |
+
+<Steps>
+
+1. Open the email from Enroll with your verification code. Look in Spam or Promotions if it isn't in your inbox.
+2. Type the 6 digits. Your phone may offer to fill in the code for you.
+3. Select **Verify email →**. You'll see "Email verified!" and go on to [About your business](/enroll/sign-up/03-about-your-business/).
+
+</Steps>
+
+## Where it is useful
+
+- **Protecting your account:** nobody can open a store with your email address without access to it.
+- **Making sure Enroll can reach you:** messages about your account and your store go to this address.
+
+## Good to know
+
+<Aside type="tip">
+The code is valid for **10 minutes**. If it has expired, select **Resend code**. Only the newest code works.
+</Aside>
+
+- "Invalid verification code." means the code was mistyped, already used, or replaced by a newer one.
+- If the email address shown is wrong, start again from [Create your account](/enroll/sign-up/01-create-account/) with the right address.
+
+## Related screens
+
+- Previous: [Create your account](/enroll/sign-up/01-create-account/)
+- Next: [About your business](/enroll/sign-up/03-about-your-business/)

@@ -1,0 +1,32 @@
+---
+/**
+ * A screenshot taken by `npm run shots` (tools/shots/). The numbers on the picture match the
+ * numbered list under it (`<ol class="cg-callouts">`).
+ */
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+	/** Path under src/assets/shots/, for example "enroll/signup-01-account.png". */
+	src: string;
+	/** What the picture shows, for screen readers and when it can't load. */
+	alt: string;
+	caption?: string;
+}
+const { src, alt, caption } = Astro.props;
+const images = import.meta.glob<{ default: ImageMetadata }>('/src/assets/shots/**/*.{png,jpg}');
+const key = `/src/assets/shots/${src}`;
+const loader = images[key];
+const image = loader ? (await loader()).default : null;
+---
+
+<figure class="cg-shot">
+	{image ? (
+		<Image src={image} alt={alt} widths={[720, 1080, 1440]} sizes="(min-width: 72rem) 50rem, 100vw" />
+	) : (
+		<div role="img" aria-label={alt} style="padding:2rem;border:1px dashed var(--sl-color-gray-4);border-radius:0.75rem;text-align:center;">
+			Screenshot to be taken: <code>{src}</code>
+		</div>
+	)}
+	{caption && <figcaption>{caption}</figcaption>}
+</figure>
