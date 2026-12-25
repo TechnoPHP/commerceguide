@@ -244,3 +244,23 @@ The user: "for onboarding app, you do not need to create any content for the sup
 - No page left on the site linked to the team pages. Owner-facing lines that name "the Enroll team" (Support, a store made by the team) stay: they are about the owner's own use.
 - `npm run build`: complete. `npm run check:links`: 35 pages, 0 broken links. No `dist/enroll/team/` or `dist/roles/enroll-team/`. No "Shopify".
 - From now on: no new Enroll super admin or team pages. The staff screenshot script (`enroll-staff.mjs`) is kept. Its `--create-store`, `--review-only` and `--addons` modes still serve the owner pages' demo store, and its pictures feed only the hidden pages.
+
+## 2026-12-25 · B6, the close-out
+
+- **The "Open your store's admin" recipe** is back in Common tasks. B1 dropped it because Enroll had no button; CR-09 added one.
+- **The "Store owner" role page** now also lists Open your store's admin, Setup progress and Notifications.
+- **README:**
+  - the staff script and its options;
+  - the helper;
+  - that `OWNER_EMAIL` must name the demo store's owner;
+  - the two approved exceptions to "the tour only looks";
+  - the staff login through the helper;
+  - what `--create-store` leaves behind.
+- **PLAN.md:** Q3's second change, and CG-B marked done.
+- **The record:** [CG-B_RECORD.md](CG-B_RECORD.md).
+- **Checks:**
+  - `npm run build`: 35 pages.
+  - `check:links`: 0 broken.
+  - The `#open-your-stores-admin` anchor resolves.
+  - No "Shopify", and no "Screenshot to be taken".
+  - The dashboard, My Stores and A store pictures were viewed again.

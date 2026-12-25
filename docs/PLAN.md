@@ -3,7 +3,7 @@
 **Status:** planned 2026-12-25. Answers (2026-12-25), all four recommended:
 - Q1 (a) Astro Starlight;
 - Q2 (a) automatic screenshots with Playwright;
-- Q3 (a) a separate staff guide, not on the public site. **Changed at CG-B (2026-12-25): every page public, the staff pages included** (CG-B_PLAN.md Q1);
+- Q3 (a) a separate staff guide, not on the public site. **Changed at CG-B (2026-12-25): every page public, the staff pages included** (CG-B_PLAN.md Q1). **Changed again (2026-12-25): no super admin content for Enroll.** The staff pages are hidden drafts (CG-B_LOG.md);
 - Q4 (a) its own folder and git repository.
 
 Q7 answered by the user (2026-12-25): **English only for now.**
@@ -144,7 +144,7 @@ The guide is large (about 200 screens), so it is done in parts. Each part is app
 | Part | What |
 |---|---|
 | **CG-A** | The site, the home page, the page layout, search, the demo data script, the screenshot script, the glossary and "Get started"; Enroll's sign-up steps as the first complete example |
-| **CG-B** | The rest of Enroll (the store owner's account; the platform staff pages per Q3) |
+| **CG-B** | The rest of Enroll (the store owner's account; the platform staff pages per Q3, later hidden: no super admin content). **Done:** [CG-B_RECORD.md](CG-B_RECORD.md) |
 | **CG-C** | Store: catalog, inventory, sales, customers, settings |
 | **CG-D** | Store: purchasing, pricing, tax, marketing, promotions, content and design, reports |
 | **CG-E** | Store: B2B, dealers, contracts, approvals, warehouse, POS, integrations, automations, the assistant, stores |
