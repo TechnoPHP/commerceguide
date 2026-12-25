@@ -35,4 +35,16 @@ What the pictures will show:
 - A refunded order shows "partially refunded".
 - The local demo store also has one cancelled return (R-0001), left from a run before a fix. The pictures can use it as an example of a cancelled return.
 
-**Next:** C-2, getting the owner into the store's admin.
+### C-2 and C-3: getting the owner in (2026-12-26)
+
+- **Mapped address (C-3).** `tools/shots/store-lib.mjs` opens Chromium with a host-resolver rule for the demo store's host, so no hosts-file change is needed.
+- **Reading the links.** The helper reads the invitation or reset link from the store app's local mail folder. Links are never printed.
+- **Password.** Each run sets a new random password, never printed or saved.
+- **First run.** The owner accepted the invitation (valid 72 hours) and signed in. The admin's home page opened as "Asha Demo, Super Admin (Owner)".
+- **Later runs.** The invitation is used, so a later run goes through forgot password and the reset email. This was tested on the second run.
+- **Pictures** (`npm run shots:store-owner`, in `src/assets/shots/store/`): sign in, forgot password, accept the invitation (form and done), reset the password, the admin's home.
+- **Waiting for a screen.** Screens load their data after the page opens. `settled()` waits until no loading placeholder (`.adm-skeleton`) is left.
+
+**Found in the pictures: store-app CR-11.** The dashboard's sales cards say "USD" while the store sells in INR. A store that hasn't saved its Regional settings gets INR for prices and orders, but USD in reports, POS receipts and the Mailchimp sync. The plan is in the store app (`docs/IMPLEMENTATION/CR_11_PLAN.md`) and waits for approval. The dashboard picture is taken again after the fix.
+
+**Next:** C-4, the screenshot script for the admin's screens.
