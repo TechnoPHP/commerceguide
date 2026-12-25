@@ -51,6 +51,7 @@ export async function mark(page, selectors) {
 			try { el = document.querySelector(sel); } catch { el = null; } // a bad selector skips its marker only
 			if (!el) return;
 			const r = el.getBoundingClientRect();
+			if (!r.width && !r.height) return; // hidden (another tab): no marker
 			const m = document.createElement('div');
 			m.className = 'cg-mark';
 			m.textContent = String(i + 1);

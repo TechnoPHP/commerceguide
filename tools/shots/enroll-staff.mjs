@@ -2,6 +2,7 @@
 //
 //   npm run shots:enroll-staff -- --create-store     create the demo store, then the pictures
 //   npm run shots:enroll-staff                       the pictures only
+//   npm run shots:enroll-staff -- --explore          plain full-page pictures (no markers) in tools/shots/.explore
 //
 // - Signs in as the local guide staff account (guide.staff@example.com, super-admin). The helper
 //   enroll-helper.php gives it a NEW random password each run, passed only through a pipe: it is never
@@ -10,12 +11,17 @@
 //   with the guide's answers, then "Confirm & create store". No payment is taken. This provisions the store:
 //   one empty folder in the S3 bucket the local Enroll is set to (CG-B: a private test bucket), a store
 //   database on the local MySQL, and an attempt to add its address to the hosts file.
+// - The tour only opens screens and tabs: it never presses a save, delete, retry or run button. Every filled field
+//   on the Settings and Server Config tabs shows an example value in the picture, never the local value.
 import { chromium } from 'playwright';
 import { execFileSync } from 'node:child_process';
 import { join } from 'node:path';
-import { demo, localBase, outDir, shot as take, next, latestDemoOwner, ROOT } from './lib.mjs';
+import { mkdirSync } from 'node:fs';
+import { demo, exampleValues, mark, localBase, outDir, shot as take, next, latestDemoOwner, ROOT } from './lib.mjs';
 
-const OUT = outDir('enroll');
+const EXPLORE = process.argv.includes('--explore');
+const OUT = EXPLORE ? join(ROOT, 'tools', 'shots', '.explore') : outDir('enroll');
+if (EXPLORE) mkdirSync(OUT, { recursive: true });
 const BASE = localBase('ENROLL_URL', 'http://enrollnow.local');
 const ENROLL_ROOT = process.env.ENROLL_ROOT || join(ROOT, '..', 'onboardai-cake');
 const helper = (...args) => execFileSync('php', [join(ROOT, 'tools', 'shots', 'enroll-helper.php'), ENROLL_ROOT, ...args], { encoding: 'utf8' }).trim();
@@ -29,8 +35,19 @@ if (!owner) throw new Error('No demo owner found: run `npm run shots:enroll` fir
 const run = owner.match(/\+([a-z0-9]+)@/)?.[1] ?? 'demo';
 const runSubdomain = `demohome-${run}`;
 const swaps = [[owner, demo.email], [runSubdomain, demo.subdomain], [staff.email, 'guide.staff@example.com']];
-const shot = (page, name, marks = [], clip = null) => take(page, OUT, name, marks, { clip, swaps });
+const shot = (page, name, marks = [], clip = null) => take(page, OUT, name, EXPLORE ? [] : marks, { clip: EXPLORE ? null : clip, swaps });
 const open = (page, path) => page.goto(`${BASE}${path}`, { waitUntil: 'networkidle' });
+
+// Markers for the list and form screens (the default: the header's buttons and the first row).
+const MARKS = {
+	'staff-spinup.png': ['.data-table thead@corner', '.data-table tbody tr:first-child a:has(.fa-eye)@right'],
+	'staff-trashed.png': ['.admin-page-header@corner', '.empty-state, .data-table@corner'],
+	'staff-orphaned.png': ['.admin-page-header@corner', '.empty-state, .data-table@corner'],
+	'staff-reports.png': ['.page-actions a@corner', '.admin-content .card@corner', '.admin-content form select@right'],
+	'staff-report.png': ['.admin-content .card@corner', '.admin-content form button.btn-primary@right', 'a[href*="/download"]@corner', '.data-table thead@corner'],
+	'staff-costs.png': ['.page-actions a.btn-primary@corner', '.admin-content .card@corner'],
+	'staff-pages.png': ['.page-actions a.btn-primary@corner', '.data-table thead@corner', '.data-table tbody tr:first-child a:has(.fa-eye)@right'],
+};
 
 const browser = await chromium.launch();
 const page = await (await browser.newContext({ viewport: { width: 1440, height: 900 } })).newPage();
@@ -91,6 +108,118 @@ try {
 		await Promise.all([page.waitForURL('**/onboarding/confirmed', { timeout: 240000 }), page.locator('form[action*="confirm-store"] button.btn-primary').click()]);
 		await page.waitForLoadState('networkidle');
 		await shot(page, 'staff-create-done.png', ['.badge-primary', '.two-col .card', '.two-col .card:nth-child(2)', '.timeline']);
+	}
+
+	// ---- The read-only tour of the staff screens ----
+	const examples = {
+		redis_host: 'redis.example.internal', host: 'smtp.example.com', username: 'mailer@example.com',
+		from_address: 'hello@yourplatform.example', from_name: 'Your Platform', key_id: 'rzp_live_EXAMPLE', key: 'AKIAEXAMPLEKEY',
+		region: 'ap-south-1', bucket: 'example-store-files', url: 'https://cdn.yourplatform.example', zone_id: 'example-zone-id',
+		cname_target: 'stores.yourplatform.example', api_url: 'https://api.example.com', mcp_url: 'https://mcp.example.com',
+		account_id: 'example-account', db_write_host: 'db.example.internal', base_domain: 'yourplatform.example',
+		front_url: 'https://demohome.yourplatform.example', demo_url: 'https://demohome-demo.yourplatform.example',
+		database: 'store_demohome', DB_WRITE_HOST: 'db.example.internal', DB_READ_HOST_1: 'db-read.example.internal',
+		DB_READ_HOST_2: 'db-read-2.example.internal', APP_NAME: 'Demo Home & Living', APP_URL: 'https://demohome.yourplatform.example',
+		BUCKET_FOLDER: 'demohome',
+	};
+	// Lists that show people keep only the demo rows: other local test accounts never appear in the guide.
+	const demoRows = (table, keep) => page.evaluate(([sel, words]) => {
+		document.querySelectorAll(`${sel} tbody tr`).forEach((r) => { if (!words.some((w) => r.textContent.includes(w))) r.remove(); });
+	}, [table, keep]);
+	const demoOnly = [owner, 'Demo Home', staff.email];
+	// Every filled field in the open tab shows an example value (secrets stay as dots of an example text).
+	const exampleFields = (panel) => page.evaluate(([sel, ex]) => {
+		document.querySelectorAll(`${sel} input, ${sel} textarea`).forEach((i) => {
+			if (['hidden', 'checkbox', 'radio', 'submit', 'button', 'number', 'file'].includes(i.type) || !i.value) return;
+			const key = (i.name || '').replace(/^.*\[|\]$/g, '');
+			i.value = i.type === 'password' ? 'example-secret' : ex[i.name] ?? ex[key] ?? (i.type === 'email' ? 'name@example.com' : i.type === 'url' ? 'https://example.com' : 'example');
+		});
+	}, [panel, examples]);
+	const tab = async (name) => {
+		await page.click(`a.tab-link[data-tab="${name}"]`);
+		await page.waitForTimeout(300);
+	};
+	const header = '.admin-page-header';
+	const firstRow = '.data-table tbody tr:first-child';
+
+	await page.context().clearCookies();
+	await open(page, '/admin/login');
+	await shot(page, 'staff-login.png', ['input[name=email]', 'input[name=password]', 'form button.btn-primary']);
+	await page.fill('input[name=email]', staff.email);
+	await page.fill('input[name=password]', staff.password);
+	await next(page);
+
+	await open(page, '/admin/dashboard');
+	await demoRows('.data-table', ['Demo Home']);
+	await shot(page, 'staff-dashboard.png', ['.admin-nav-group@right', '.kpi-grid@corner', '.two-col .card@corner', 'a[href*="export"]@corner']);
+
+	// Stores, for the demo owner only (the list filter), then the demo store itself.
+	await open(page, `/admin/stores?user_id=${helper('owner-id', owner)}`);
+	await shot(page, 'staff-stores.png', ['.page-actions@corner', '.admin-content .card@corner', firstRow + '@corner', firstRow + ' a[href$="/edit"]@right']);
+	await Promise.all([page.waitForLoadState('networkidle'), page.locator(`${firstRow} a:has(.fa-eye)`).first().click()]);
+	await page.waitForLoadState('networkidle');
+	await shot(page, 'staff-store.png', [header + ' .page-actions@corner', '.kpi-grid@corner', '.details-list@corner', '.card.mb-3 .card-body@corner']);
+	await Promise.all([page.waitForLoadState('networkidle'), page.locator('a:has(.fa-pen)').first().click()]);
+	await page.waitForLoadState('networkidle');
+	for (const t of ['basic', 'plan', 'modules', 'domains', 'tenant', 'pipeline', 'store-admins', 'store-roles', 'store-jobs']) {
+		if (!(await page.locator(`a.tab-link[data-tab="${t}"]`).count())) continue;
+		await tab(t);
+		if (t === 'tenant') await exampleFields(".tab-panel.is-active");
+		const tabMark = `a.tab-link[data-tab="${t}"]@corner`;
+		const byText = async (text, id) => {
+			const el = page.locator('.tab-panel.is-active').getByText(text, { exact: true }).first();
+			if (await el.count()) await el.evaluate((e, v) => e.closest('a, button, th, td, h3, label, div')?.setAttribute('data-cg', v), id);
+		};
+		let marks = [tabMark, '.tab-panel.is-active form', '.tab-panel.is-active button.btn-primary@right'];
+		if (t === 'domains') {
+			await byText('Add live domain', 'a'); await byText('Edit domain', 'b'); await byText('Deactivate', 'c');
+			marks = [tabMark, '[data-cg="a"]@corner', '.tab-panel.is-active .badge@corner', '[data-cg="b"]', '[data-cg="c"]@corner'];
+		} else if (t === 'store-jobs') {
+			await byText('Run all jobs', 'a');
+			marks = [tabMark, '[data-cg="a"]@right', '.tab-panel.is-active .data-table thead@corner', '.tab-panel.is-active .data-table tbody tr:first-child button@corner'];
+		} else if (t === 'store-admins' || t === 'store-roles') {
+			marks = [tabMark, '.tab-panel.is-active table@corner', '.tab-panel.is-active form:last-of-type button.btn-primary@right'];
+		}
+		if (t === 'store-roles') {
+			// The permission list is very long: the picture shows the window only.
+			marks = [tabMark, '.tab-panel.is-active table@corner', '.tab-panel.is-active input[type=text]'];
+			await exampleValues(page, swaps); await mark(page, marks);
+			await page.screenshot({ path: join(OUT, 'staff-edit-store-roles.png') });
+			await page.evaluate(() => document.querySelectorAll('.cg-mark').forEach((n) => n.remove()));
+			console.log('saved staff-edit-store-roles.png');
+			continue;
+		}
+		await shot(page, `staff-edit-${t}.png`, marks);
+	}
+
+	for (const [path, name] of [
+		['/admin/spinup', 'staff-spinup.png'], ['/admin/stores/trashed', 'staff-trashed.png'], ['/admin/tenants/orphaned', 'staff-orphaned.png'],
+		['/admin/store-types', 'staff-store-types.png'], ['/admin/store-types/create', 'staff-store-type-form.png'],
+		['/admin/modules', 'staff-modules.png'], ['/admin/modules/create', 'staff-module-form.png'],
+		['/admin/features', 'staff-features.png'], ['/admin/plan-types', 'staff-plan-types.png'],
+		['/admin/plans', 'staff-plans.png'], ['/admin/plans/create', 'staff-plan-form.png'],
+		['/admin/reports', 'staff-reports.png'], ['/admin/reports/revenue?preset=this_year&grain=month', 'staff-report.png'],
+		['/admin/reports/costs', 'staff-costs.png'], ['/admin/reports/costs/add', 'staff-cost-form.png'],
+		['/admin/pages', 'staff-pages.png'], ['/admin/pages/create', 'staff-page-form.png'],
+		['/admin/tooltips', 'staff-tooltips.png'], ['/admin/questions', 'staff-questions.png'], ['/admin/questions/create', 'staff-question-form.png'],
+		['/admin/roles', 'staff-roles.png'], ['/admin/roles/create', 'staff-role-form.png'],
+		['/admin/users', 'staff-users.png'], ['/admin/users/create', 'staff-user-form.png'],
+	]) {
+		await open(page, path);
+		if (/spinup|trashed|users$/.test(path)) await demoRows('.data-table', demoOnly);
+		const isForm = /-form\.png$/.test(name);
+		const marks = MARKS[name] ?? (isForm
+			? ['.admin-content form label', '.admin-content form button.btn-primary@corner']
+			: ['.page-actions a.btn-primary@corner', '.data-table thead@corner', firstRow + ' a:has(.fa-pen)@corner']);
+		await shot(page, name, marks);
+	}
+
+	await open(page, '/admin/settings');
+	for (const t of ['profile', 'password', 'cache', 'mail', 'razorpay', 's3', 'cloudflare', 'sso', 'provisioning']) {
+		if (!(await page.locator(`a.tab-link[data-tab="${t}"]`).count())) continue;
+		await tab(t);
+		if (!['profile', 'password'].includes(t)) await exampleFields(".tab-panel.is-active");
+		await shot(page, `staff-settings-${t}.png`, [`a.tab-link[data-tab="${t}"]@corner`, `.tab-panel.is-active form`, `.tab-panel.is-active button.btn-primary@right`]);
 	}
 } finally {
 	await browser.close();

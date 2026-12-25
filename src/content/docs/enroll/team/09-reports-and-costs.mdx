@@ -1,0 +1,78 @@
+---
+title: Reports and costs
+description: "Revenue, profit and subscription reports, and the platform's costs."
+sidebar:
+  order: 9
+---
+
+import ScreenInfo from '../../../../components/ScreenInfo.astro';
+import Shot from '../../../../components/Shot.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+<ScreenInfo where="Control panel → Reports → Reports, Costs" who="Super admins" time="A few minutes" />
+
+## What this screen is for
+
+**Reports** shows the platform's money and growth: revenue, profit, subscriptions, plans and add-ons. **Costs** is where you enter what running the platform costs, so the profit reports can take it off.
+
+## The list of reports
+
+<Shot src="enroll/staff-reports.png" alt="Reports: the Costs button, the reports in groups, and the reports time zone." caption="Reports." />
+
+<ol class="cg-callouts">
+	<li><strong>Costs</strong> opens the costs list.</li>
+	<li>The reports, in groups. Select one to open it.</li>
+	<li><strong>Reports time zone</strong>: days and months in the reports follow this time zone.</li>
+</ol>
+
+| Group | Reports |
+|---|---|
+| Revenue | Revenue over time, Revenue by store |
+| Products | Revenue by plan, Revenue by add-on module |
+| Profit | Profit and loss, Profit by store, Profit by plan, Costs by category |
+| Subscriptions | MRR and ARR, Subscriptions, Cancellations |
+| Stores | Store growth |
+| Billing | Invoices, Refunds, Failed payments |
+
+## A report
+
+<Shot src="enroll/staff-report.png" alt="Revenue over time: date range, from and to, group by, plan and store type, Show, the CSV, Excel and PDF downloads, and the table by month." caption="Revenue over time, by month." />
+
+<ol class="cg-callouts">
+	<li>The filters: <strong>date range</strong> (or your own from and to dates), <strong>group by</strong> day, week or month, and plan and store type. Tick <em>Compare with the period before</em> to see the change.</li>
+	<li><strong>Show</strong> runs the report.</li>
+	<li>Download it as <strong>CSV</strong>, <strong>Excel</strong> or <strong>PDF</strong>.</li>
+	<li>The table, with a total row at the bottom.</li>
+</ol>
+
+**How it is calculated**, under the table, explains each column.
+
+## Costs
+
+<Shot src="enroll/staff-costs.png" alt="Platform costs: Add a cost, the month, and the costs list." caption="Platform costs." />
+
+<ol class="cg-callouts">
+	<li><strong>Add a cost</strong>.</li>
+	<li>The month's costs: category, description, store, whether it repeats, and the amount. The arrows move between months; <strong>Copy last month</strong> copies the month before.</li>
+</ol>
+
+<Shot src="enroll/staff-cost-form.png" alt="Add a cost: month, repeat until, category, description, amount, currency and an optional store." caption="Add a cost." />
+
+<ol class="cg-callouts">
+	<li>The <strong>month</strong>, <strong>repeat every month until</strong> (leave empty for this month only), category (for example *Hosting and servers*, *Storage*, *E-mail*, *AI services* or *Staff*), description, amount, currency and, if it belongs to one store, the store.</li>
+	<li>Save it.</li>
+</ol>
+
+## Example record
+
+> In December, the team adds a cost in *Hosting and servers*, ₹4,000, repeating every month. **Profit and loss** then takes ₹4,000 off each month from December.
+
+## Good to know
+
+<Aside>
+A store's own costs are taken off its profit in **Profit by store**. The **Billing** menu's **Transactions** and **Payment Logs** have no screen yet: use the **Invoices**, **Refunds** and **Failed payments** reports.
+</Aside>
+
+## Related screens
+
+- [The dashboard](/enroll/team/02-dashboard/)

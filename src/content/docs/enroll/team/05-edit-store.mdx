@@ -1,0 +1,134 @@
+---
+title: Edit a store
+description: "The nine tabs for changing a store: details, plan, modules, domains, server, pipeline, admins, roles and jobs."
+sidebar:
+  order: 5
+---
+
+import ScreenInfo from '../../../../components/ScreenInfo.astro';
+import Shot from '../../../../components/Shot.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+<ScreenInfo where="Control panel → All Stores → the pencil on a row (or Edit on the store)" who="The Enroll team; the last three tabs are for super admins" permission="stores.view to open, stores.manage to save" time="A few minutes" />
+
+## What this screen is for
+
+**Edit Store** changes one store. Each tab saves on its own with its own button; nothing on other tabs changes.
+
+<Aside type="caution">
+These tabs change a live store. A plan change starts a new subscription and invoice; the last three tabs act inside the store itself, and each change is recorded in the store's audit log under your name.
+</Aside>
+
+## Basic Info
+
+<Shot src="enroll/staff-edit-basic.png" alt="The Basic Info tab: store name, status, email, store type and owner, with Save basic info." caption="Basic Info." />
+
+<ol class="cg-callouts">
+	<li>The tabs. The open one is underlined.</li>
+	<li>The store's <strong>name</strong>, <strong>status</strong> (Pending, Provisioning, Active, Failed or Suspended), <strong>email</strong>, <strong>store type</strong> and <strong>owner</strong>.</li>
+	<li><strong>Save basic info</strong> saves this tab.</li>
+</ol>
+
+## Billing Plan
+
+<Shot src="enroll/staff-edit-plan.png" alt="The Billing Plan tab: the current subscription, a Monthly or Yearly switch, the plan cards, Activation mode with Generate invoice and Activate directly, and the Change plan button." caption="Billing Plan." />
+
+<ol class="cg-callouts">
+	<li>The tab, with the <strong>current subscription</strong> under its heading.</li>
+	<li><strong>Monthly</strong> or <strong>Yearly</strong>, then pick a plan card. Under them, <strong>Activation mode</strong>: <em>Generate invoice</em> (an open invoice the owner pays) or <em>Activate directly</em> (no payment; the plan starts now).</li>
+	<li><strong>Change plan &amp; generate invoice</strong> saves it.</li>
+</ol>
+
+Saving suspends the current subscription and creates a new invoice.
+
+## Modules
+
+<Shot src="enroll/staff-edit-modules.png" alt="The Modules tab: the list of modules with their features, and Save modules and features." caption="Modules." />
+
+<ol class="cg-callouts">
+	<li>The tab.</li>
+	<li>Tick the modules the store has. Features are grouped under their module and switch on with it.</li>
+	<li><strong>Save modules &amp; features</strong>.</li>
+</ol>
+
+## Domains
+
+<Shot src="enroll/staff-edit-domains.png" alt="The Domains tab: Add live domain, and the store's subdomain card with its badges and the Edit domain, Default and Deactivate buttons." caption="Domains." />
+
+<ol class="cg-callouts">
+	<li>The tab.</li>
+	<li><strong>Add live domain</strong> adds the owner's own address (enter it without https://).</li>
+	<li>Each domain's badges: <em>Subdomain</em> or live, <em>Default</em>, <em>Active</em>.</li>
+	<li><strong>Edit domain</strong> changes the address.</li>
+	<li><strong>Default</strong> makes it the store's main address; <strong>Deactivate</strong> stops it working.</li>
+</ol>
+
+## Server Config
+
+<Shot src="enroll/staff-edit-tenant.png" alt="The Server Config tab: the store ID, URLs, Database and Environment sections, the Front and Demo URLs, the status and Save tenant record." caption="Server Config (example values)." />
+
+<ol class="cg-callouts">
+	<li>The tab.</li>
+	<li>The store's record in the tenant registry: its <strong>URLs</strong>, <strong>Database</strong> and <strong>Environment</strong> sections. Tick <em>Also update the store's domain records</em> to copy the URLs to the Domains tab.</li>
+	<li><strong>Save tenant record</strong>.</li>
+</ol>
+
+When a store has no record yet, the tab shows **Create record manually** instead.
+
+## Pipeline
+
+<Shot src="enroll/staff-edit-pipeline.png" alt="The Pipeline tab: Run provisioning, the stages Store, CDN, Database, Deploy, SSL and Tenant Registry with their status, the progress bar and Update pipeline." caption="Pipeline." />
+
+<ol class="cg-callouts">
+	<li>The tab.</li>
+	<li><strong>Run provisioning</strong> runs the tenant record, CDN, database and DNS steps now. Steps already active are skipped.</li>
+	<li><strong>Update pipeline</strong> saves a status you set by hand for each stage.</li>
+</ol>
+
+The progress bar is worked out from the stages.
+
+## Store admins (super admins)
+
+<Shot src="enroll/staff-edit-store-admins.png" alt="The Store admins tab: the list of the store's admins with their role, status and buttons, and the Invite a store admin form." caption="Store admins." />
+
+<ol class="cg-callouts">
+	<li>The tab.</li>
+	<li>The people who sign in to the store's own admin: role, status, last sign-in, with <strong>Change role</strong>, <strong>Resend invitation</strong> and <strong>Disable</strong> or <strong>Enable</strong>.</li>
+	<li><strong>Invite a store admin</strong>: email, name and role, then <strong>Send invitation</strong>. They get an email from the store to set their password.</li>
+</ol>
+
+## Store roles (super admins)
+
+<Shot src="enroll/staff-edit-store-roles.png" alt="The Store roles tab: the roles table with Super Admin (Owner), and the Create a role form with its permission list." caption="Store roles (the top of the tab)." />
+
+<ol class="cg-callouts">
+	<li>The tab.</li>
+	<li>The store's roles. <strong>Super Admin (Owner)</strong> is built in and always has every permission.</li>
+	<li><strong>Create a role</strong>: a name, a description and its permissions (a long list, each with a line saying what it allows).</li>
+</ol>
+
+## Scheduled jobs (super admins)
+
+<Shot src="enroll/staff-edit-store-jobs.png" alt="The Scheduled jobs tab: Run all jobs, and the list of jobs with how often the server runs them, the last run, the last success and Run now." caption="Scheduled jobs." />
+
+<ol class="cg-callouts">
+	<li>The tab.</li>
+	<li><strong>Run all jobs</strong> runs the regular jobs in order.</li>
+	<li>Each job, how often the server runs it, its last run and last success.</li>
+	<li><strong>Run now</strong> runs one job for this store only.</li>
+</ol>
+
+<Aside type="caution">
+A job run here does exactly what the server's schedule does: it may send real emails and check real payments. The backup and the one-off order import only run from their own button.
+</Aside>
+
+## Where it is useful
+
+- **An owner can't pay online:** on Billing Plan, use *Generate invoice* and send them the payment link, or *Activate directly* when the team has agreed to waive it.
+- **A store's setup stopped:** on Pipeline, select **Run provisioning**.
+- **The owner lost access:** on Store admins, select **Resend invitation**.
+
+## Related screens
+
+- [A store](/enroll/team/04-store/)
+- [Provisioning](/enroll/team/07-provisioning/)

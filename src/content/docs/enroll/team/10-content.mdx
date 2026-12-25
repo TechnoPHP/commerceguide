@@ -1,0 +1,64 @@
+---
+title: Pages, tooltips and questions
+description: "The public pages, the help tips and the sign-up questions."
+sidebar:
+  order: 10
+---
+
+import ScreenInfo from '../../../../components/ScreenInfo.astro';
+import Shot from '../../../../components/Shot.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+<ScreenInfo where="Control panel → Content" who="The Enroll team" permission="questions.view (… .manage to change)" time="A few minutes" />
+
+## What this screen is for
+
+The **Content** menu holds the words visitors and owners read: the public pages, the small help tips next to fields, and the questions asked in Step 1 of sign-up.
+
+## Pages
+
+<Shot src="enroll/staff-pages.png" alt="CMS Pages: New page, and the list with title, slug, type and status, with view and edit buttons." caption="Pages." />
+
+<ol class="cg-callouts">
+	<li><strong>New page</strong>.</li>
+	<li>The list: title, slug (the end of its address, /pages/slug), type and status.</li>
+	<li>The eye opens the public page.</li>
+</ol>
+
+<Shot src="enroll/staff-page-form.png" alt="New page: the Basics, SEO and Advanced tabs with title, slug, page type, description, body, status and sort order." caption="A new page." />
+
+<ol class="cg-callouts">
+	<li>On <strong>Basics</strong>: title, slug, page type (<em>Landing</em>, <em>Content</em> or <em>Legal</em>), description, the body (HTML is allowed), status and sort order. <strong>SEO</strong> holds the meta title, description and keywords; <strong>Advanced</strong> holds custom CSS and JavaScript and the page-builder data.</li>
+	<li>Save it.</li>
+</ol>
+
+## Tooltips
+
+<Shot src="enroll/staff-tooltips.png" alt="Tooltips: New tooltip, and the list with page, element key, content, position and status." caption="Tooltips." />
+
+<ol class="cg-callouts">
+	<li><strong>New tooltip</strong>: the page, the element it belongs to, its text and its position (top, bottom, left or right).</li>
+	<li>The list.</li>
+	<li>The pencil edits a tooltip.</li>
+</ol>
+
+## Onboarding questions
+
+<Shot src="enroll/staff-questions.png" alt="Onboarding Questions: New question, and the questions by step with input key, type, sort order and status." caption="Onboarding questions." />
+
+<ol class="cg-callouts">
+	<li><strong>New question</strong>.</li>
+	<li>The questions, grouped by step: the question, its key, type, sort order and status.</li>
+	<li>The pencil edits a question.</li>
+</ol>
+
+<Shot src="enroll/staff-question-form.png" alt="New question: step, input key, question text, sub text, type, sort order and options." caption="A new question." />
+
+<ol class="cg-callouts">
+	<li>The <strong>step</strong>, <strong>input key</strong>, question and sub text, the <strong>type</strong> (option cards, multi-select, text or a dropdown), sort order and the options.</li>
+	<li>Save it.</li>
+</ol>
+
+## Related screens
+
+- [Sign up: about your business](/enroll/sign-up/03-about-your-business/)

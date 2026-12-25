@@ -125,3 +125,43 @@ Picture fixes on the way:
 10. **Billing shows "Demo Home &amp;amp; Living"**: `templates/User/User/billing.php` escapes the name twice (`Html->link(h(...))`).
 11. **Step 7 says 100%, while Setup progress says 83%** for the same store. Locally the SSL certificate stays Waiting; the two pages count it differently.
 12. **The owner's Step 7 for a staff-created store** shows "Payment received" and a Payment box (invoice, Razorpay, $0.00), not "Payment Successful" or "Admin Created".
+
+## 2026-12-25 · B2, the Enroll team's pages
+
+12 pages in `src/content/docs/enroll/team/`, with the sidebar group "The Enroll team", the Enroll index cards and a role page `roles/enroll-team.mdx`:
+
+| Page | Screens |
+|---|---|
+| 01 Sign in | `/admin/login` |
+| 02 Dashboard | Figure cards, charts, in-progress onboarding, latest onboardings |
+| 03 All stores | The list, filtered to the demo owner |
+| 04 A store | The store's own page |
+| 05 Edit a store | All 9 tabs: Basic Info, Billing Plan, Modules, Domains, Server Config, Pipeline, Store admins, Store roles, Scheduled jobs |
+| 06 Create a store for a client | The two pictures from B4 |
+| 07 Provisioning | Spinup Queue, Trashed, Orphaned Tenants |
+| 08 The catalogue | Store types, modules, features, plan types, plans, and the forms for a new store type, module and plan |
+| 09 Reports and costs | The list, Revenue over time (this year, by month), Costs and Add a cost |
+| 10 Content | Pages, Tooltips, Onboarding Questions and their forms |
+| 11 Roles and team accounts | Roles, Admin Users and their forms |
+| 12 Settings | All 9 tabs |
+
+Pictures: 46, taken by `npm run shots:enroll-staff` (the read-only tour, now in `tools/shots/enroll-staff.mjs`).
+
+- The tour only opens screens and tabs. It never presses a save, delete, retry, run or send button.
+- On Server Config and the platform Settings tabs, every filled field shows an example value before the picture. Saved secrets are never on the page; Enroll only says whether one is saved.
+- Lists that show people (dashboard, Spinup Queue, Trashed, Admin Users) keep only the demo rows: the guide staff account, the demo owner and *Demo Home & Living*. The local database has other test accounts.
+- `--explore` takes plain pictures into `tools/shots/.explore/` (ignored by git) for checking.
+- `mark()` now skips an element that isn't visible (a hidden tab), instead of putting its marker in the page's corner.
+
+Checks: the build passes (48 pages), the link check finds 0 broken links, the 3 `#anchors` exist, no page shows "Screenshot to be taken", and no team page mentions "Shopify".
+
+Transactions and Payment Logs are not given pages: they have no screen yet (finding 14). Page 09 says so.
+
+### More found in Enroll (not changed)
+
+13. **The dashboard shows "Demo Home &amp;amp; Living" too** (the same as 10): `templates/Admin/Admin/dashboard.php` line 192, `Html->link(h(...))`.
+14. **Transactions and Payment Logs are empty.** The menu shows both, but their templates are placeholders ("real UI is Phase 7").
+15. **The module icons show as empty boxes.** The modules use Font Awesome 4 names (`fa fa-exchange`); the control panel loads Font Awesome 6.
+16. **The store page shows "Tenant status 4"**, a raw number; the Pipeline tab shows it as "4 — Demo Mode".
+17. **"Create a store for a client" has no button or menu item.** It opens only from `/admin/stores/create-for/{user id}`, which also uses a raw id (CR-05). The admin store pages use the store's raw id too (`/admin/stores/{id}`).
+18. **The team's review step still says "Review & pay" and "Total due today $997.00"**, in dollars, above the note that no payment will be charged.

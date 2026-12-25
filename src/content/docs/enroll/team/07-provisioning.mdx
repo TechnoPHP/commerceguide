@@ -1,0 +1,53 @@
+---
+title: Provisioning
+description: "The Spinup Queue, trashed stores and orphan tenants."
+sidebar:
+  order: 7
+---
+
+import ScreenInfo from '../../../../components/ScreenInfo.astro';
+import Shot from '../../../../components/Shot.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+<ScreenInfo where="Control panel → Stores → Spinup Queue, Trashed, Orphaned Tenants" who="The Enroll team" permission="spinup.view, stores.view" time="A glance" />
+
+## What this screen is for
+
+When a store is created, Enroll **provisions** it: it makes the store's record, files folder, database and address. These three screens show how that went and what needs a hand.
+
+## Spinup Queue
+
+<Shot src="enroll/staff-spinup.png" alt="Spinup Queue: the row of Demo Home &amp; Living, Active, 100 percent, with a view button." caption="Spinup Queue." />
+
+<ol class="cg-callouts">
+	<li>Stores that are pending, provisioning, active or failed, with their owner, type and plan, status and progress.</li>
+	<li>The eye opens the store. A failed or stuck store also has <strong>Retry</strong>, which runs its setup again.</li>
+</ol>
+
+## Trashed
+
+<Shot src="enroll/staff-trashed.png" alt="Trashed Stores: no trashed stores." caption="Trashed stores." />
+
+<ol class="cg-callouts">
+	<li><strong>Trashed Stores</strong>: deleted stores, which are kept here.</li>
+	<li>The list. <strong>Restore</strong> on a row brings the store back.</li>
+</ol>
+
+## Orphaned Tenants
+
+<Shot src="enroll/staff-orphaned.png" alt="Orphan Tenants: no orphan tenants, every tenant record has a matching store." caption="Orphan tenants." />
+
+<ol class="cg-callouts">
+	<li><strong>Orphan Tenants</strong>: store records in the tenant registry that have no store in Enroll.</li>
+	<li>The list. <strong>Create store</strong> on a row makes the missing store from the record.</li>
+</ol>
+
+## Where it is useful
+
+- **A store is stuck at Provisioning:** retry it from the Spinup Queue, or use **Run provisioning** on [Edit store → Pipeline](/enroll/team/05-edit-store/#pipeline).
+- **A store was deleted by mistake:** restore it from Trashed.
+
+## Related screens
+
+- [The dashboard](/enroll/team/02-dashboard/)
+- [Edit a store](/enroll/team/05-edit-store/)

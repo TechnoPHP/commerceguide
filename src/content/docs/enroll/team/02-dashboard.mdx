@@ -1,0 +1,53 @@
+---
+title: The dashboard
+description: "The platform at a glance: money, stores, sign-ups and the newest onboardings."
+sidebar:
+  order: 2
+---
+
+import ScreenInfo from '../../../../components/ScreenInfo.astro';
+import Shot from '../../../../components/Shot.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+<ScreenInfo where="Control panel → Dashboard" who="The Enroll team" permission="dashboard.view" time="A glance" />
+
+## What this screen is for
+
+The dashboard is the first screen after you sign in. It shows how the platform is doing this month and which owners are still in the middle of setting up a store.
+
+<Shot src="enroll/staff-dashboard.png" alt="The dashboard: the menu on the left, figure cards at the top, an in-progress onboarding, charts of sign-ups and store status, the onboarding funnel and the latest onboardings." caption="The dashboard." />
+
+<ol class="cg-callouts">
+	<li><strong>The menu</strong>, in groups: Stores, Catalogue, Reports, Billing, Content and System. You only see the screens your role allows; <strong>Reports</strong> and <strong>Costs</strong> are for super admins.</li>
+	<li><strong>The figure cards</strong>: net revenue, MRR (monthly recurring revenue), profit and cancellations this month, then the number of stores by state.</li>
+	<li><strong>The charts</strong>: sign-ups and activations over 30 days, stores by status, the onboarding funnel (how far owners get through setup) and the most used store types.</li>
+	<li><strong>Latest onboardings</strong>, at the bottom, with <strong>Export CSV</strong> to download the list.</li>
+</ol>
+
+## The figure cards
+
+The four money cards show the change against last month; select one to open its report.
+
+| Card | What it counts |
+|---|---|
+| Net revenue this month | This month's net revenue, from the report *Revenue over time* |
+| MRR now | What the active subscriptions bring in each month (*MRR and ARR*) |
+| Profit this month | Net revenue less fees and the [costs](/enroll/team/09-reports-and-costs/) entered (*Profit and loss*) |
+| Cancellations this month | Subscriptions cancelled this month (*Cancellations*) |
+| Total, Active, Failed Stores | Stores in each state |
+| Signups This Month, In Onboarding | New accounts, and owners who started a store but haven't finished |
+| Pending Provisioning | Stores waiting for their setup to run |
+
+## Example record
+
+> The **In-progress onboarding** card shows *Asha Demo — Almost There*: Asha is at step 7 of 8. In **Latest onboardings**, *Demo Home & Living* shows *Furniture Store*, *Live* and **Provisioned**.
+
+## Where it is useful
+
+- **Every morning:** check **Failed Stores** and **Pending Provisioning**; if either is above 0, open the [Spinup Queue](/enroll/team/07-provisioning/).
+- **Helping owners finish:** the in-progress card and the funnel show where owners stop.
+
+## Related screens
+
+- [All stores](/enroll/team/03-stores/)
+- [Reports and costs](/enroll/team/09-reports-and-costs/)

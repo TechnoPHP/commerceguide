@@ -1,0 +1,67 @@
+---
+title: Roles and team accounts
+description: "Who can sign in to the control panel, and what each role may do."
+sidebar:
+  order: 11
+---
+
+import ScreenInfo from '../../../../components/ScreenInfo.astro';
+import Shot from '../../../../components/Shot.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+<ScreenInfo where="Control panel → System → Roles, Admin Users" who="The Enroll team" permission="roles.view, users.view (… .manage to change)" time="A few minutes" />
+
+## What this screen is for
+
+**Roles** decides what each kind of team member can do. **Admin Users** lists everyone who can sign in: the team and the store owners.
+
+## Roles
+
+<Shot src="enroll/staff-roles.png" alt="Roles: New role, and the list with role, users and permissions." caption="Roles." />
+
+<ol class="cg-callouts">
+	<li><strong>New role</strong>.</li>
+	<li>The roles, how many people have each, and their permissions.</li>
+	<li>The pencil edits a role.</li>
+</ol>
+
+<Shot src="enroll/staff-role-form.png" alt="New Role: name, display label, description and the permissions in groups: Billing, Catalogue, Dashboard, Stores and System." caption="A new role." />
+
+<ol class="cg-callouts">
+	<li>The <strong>name</strong> (a short code, for example <em>support-agent</em>), the display label, a description and its <strong>permissions</strong>, in groups: Billing, Catalogue, Dashboard, Stores and System.</li>
+	<li><strong>Create role</strong> saves it.</li>
+</ol>
+
+A *view* permission opens a screen; a *manage* permission also saves changes on it.
+
+## Admin Users
+
+<Shot src="enroll/staff-users.png" alt="Admin and Client Users: New user, and the list with name and email, role, stores and status." caption="Admin and client users." />
+
+<ol class="cg-callouts">
+	<li><strong>New user</strong>.</li>
+	<li>Everyone who can sign in: name and email, role, number of stores and status.</li>
+	<li>The pencil edits an account.</li>
+</ol>
+
+<Shot src="enroll/staff-user-form.png" alt="New user: first and last name, email, phone, role, status and password." caption="A new user." />
+
+<ol class="cg-callouts">
+	<li>First and last name, email, phone, <strong>role</strong> and <strong>status</strong> (<em>Active</em>, <em>Suspended</em> or <em>Unverified</em>).</li>
+	<li>Save it.</li>
+</ol>
+
+## Example record
+
+> **Guide Staff** (*guide.staff@example.com*) is a **Super Admin**; **Asha Demo** is a **Client** with **1** store.
+
+## Good to know
+
+<Aside>
+**Super Admin** is the only role that sees Reports, Costs, the platform settings and the store's admins, roles and jobs tabs, whatever permissions other roles have.
+</Aside>
+
+## Related screens
+
+- [Sign in to the control panel](/enroll/team/01-sign-in/)
+- [Settings](/enroll/team/12-settings/)

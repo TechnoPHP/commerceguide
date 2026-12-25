@@ -29,6 +29,7 @@ export default defineConfig({
 						{ label: 'About Enroll', slug: 'enroll' },
 						{ label: 'Sign up and open a store', items: [{ autogenerate: { directory: 'enroll/sign-up' } }] },
 						{ label: 'Your account and stores', items: [{ autogenerate: { directory: 'enroll/account' } }] },
+						{ label: 'The Enroll team', items: [{ autogenerate: { directory: 'enroll/team' } }] },
 					],
 				},
 				{

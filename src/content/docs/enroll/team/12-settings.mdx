@@ -1,0 +1,85 @@
+---
+title: Settings
+description: "Your profile and password, and for super admins the platform's settings."
+sidebar:
+  order: 12
+---
+
+import ScreenInfo from '../../../../components/ScreenInfo.astro';
+import Shot from '../../../../components/Shot.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+<ScreenInfo where="Control panel → System → Settings" who="Everyone on the team; the platform tabs are for super admins" time="A few minutes" />
+
+## What this screen is for
+
+Everyone on the team uses **Profile** and **Password**. A super admin also sees the platform's settings: cache, mail, payments, file storage, DNS, single sign-on and provisioning. Each tab saves on its own.
+
+<Aside type="caution">
+The platform tabs change how every store works. Saved secrets (passwords, keys, tokens) are never shown again: leave the field empty to keep the saved one. The pictures here show example values.
+</Aside>
+
+## Profile and Password
+
+<Shot src="enroll/staff-settings-profile.png" alt="The Profile tab: first and last name, email and phone, with a save button." caption="Profile." />
+
+<ol class="cg-callouts">
+	<li>The tab.</li>
+	<li>Your first and last name, email and phone.</li>
+	<li>Save it.</li>
+</ol>
+
+<Shot src="enroll/staff-settings-password.png" alt="The Password tab: current password and new password." caption="Password." />
+
+<ol class="cg-callouts">
+	<li>The tab.</li>
+	<li>Your <strong>current password</strong>, then the <strong>new password</strong>.</li>
+	<li>Save it.</li>
+</ol>
+
+## The platform tabs (super admins)
+
+| Tab | What it sets |
+|---|---|
+| Cache | Native file cache (the default) or Redis. If Redis can't be reached, Enroll goes back to the file cache by itself. |
+| Mail | Log only (the default) or SMTP: host, port, encryption, user, password, from address and name. It can send a test, and it is also used by stores that have no mail server of their own. |
+| Razorpay | The key ID, key secret and webhook secret used at checkout. |
+| AWS S3 | Where files are kept: access key, secret, region, bucket and an optional CDN address. |
+| Cloudflare | How store addresses (DNS records) are made: through the API or an MCP server. |
+| SSO | The secret for signing in between Enroll and the stores. Without it, every single sign-on attempt fails. |
+| Provisioning | The database hosts for new stores and the **base domain** used for every store's free subdomain. |
+
+<Shot src="enroll/staff-settings-mail.png" alt="The Mail tab: mail driver, SMTP settings, from address and name, a save button and the test." caption="Mail (example values)." />
+
+<ol class="cg-callouts">
+	<li>The tab.</li>
+	<li>The settings.</li>
+	<li>Save them.</li>
+</ol>
+
+<Shot src="enroll/staff-settings-s3.png" alt="The AWS S3 tab: access key ID, secret access key, region, bucket, CDN address and Save S3 settings." caption="AWS S3 (example values)." />
+
+<ol class="cg-callouts">
+	<li>The tab.</li>
+	<li>The settings. The secret's field stays empty: a line under it says whether one is saved.</li>
+	<li><strong>Save S3 settings</strong>.</li>
+</ol>
+
+<Shot src="enroll/staff-settings-provisioning.png" alt="The Provisioning tab: DB write host, two read hosts and the base domain." caption="Provisioning (example values)." />
+
+<ol class="cg-callouts">
+	<li>The tab.</li>
+	<li>The database hosts, then the <strong>base domain</strong>: a store called <em>demohome</em> gets <em>demohome.yourplatform.example</em>.</li>
+	<li><strong>Save provisioning settings</strong>.</li>
+</ol>
+
+The Cache, Razorpay, Cloudflare and SSO tabs work the same way:
+
+<Shot src="enroll/staff-settings-cache.png" alt="The Cache tab: cache driver and the Redis settings." caption="Cache." />
+<Shot src="enroll/staff-settings-razorpay.png" alt="The Razorpay tab: key ID, key secret and webhook secret." caption="Razorpay (example values)." />
+<Shot src="enroll/staff-settings-cloudflare.png" alt="The Cloudflare tab: DNS method, zone, CNAME target, API and MCP settings." caption="Cloudflare (example values)." />
+<Shot src="enroll/staff-settings-sso.png" alt="The SSO tab: SSO secret and Save SSO settings." caption="SSO." />
+
+## Related screens
+
+- [Roles and team accounts](/enroll/team/11-roles-and-users/)

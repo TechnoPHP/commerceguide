@@ -1,0 +1,39 @@
+---
+title: Sign in to the control panel
+description: "How the Enroll team signs in to the platform control panel."
+sidebar:
+  order: 1
+---
+
+import ScreenInfo from '../../../../components/ScreenInfo.astro';
+import Shot from '../../../../components/Shot.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+<ScreenInfo where="Enroll → /admin/login" who="The Enroll team: super admins, admins and staff" time="A minute" />
+
+## What this screen is for
+
+The Enroll team has its own sign-in, separate from the store owners' sign-in. It opens the **control panel**, where the team looks after every store on the platform.
+
+<Shot src="enroll/staff-login.png" alt="The admin sign-in: Email address, Password and a Sign in button." caption="Admin sign in." />
+
+<ol class="cg-callouts">
+	<li><strong>Email address</strong>: the address of your team account.</li>
+	<li><strong>Password</strong>: your own password.</li>
+	<li><strong>Sign in</strong> opens <a href="/enroll/team/02-dashboard/">the dashboard</a>.</li>
+</ol>
+
+## Who can sign in here
+
+Only accounts with a team role (Super Admin, Admin or another role made on [Roles](/enroll/team/11-roles-and-users/)) can sign in here. A store owner's account is turned away: owners use [the owner sign-in](/enroll/account/01-sign-in/).
+
+## Good to know
+
+<Aside>
+Your team account is made by a super admin on [Admin Users](/enroll/team/11-roles-and-users/). Change your password at any time on [Settings → Password](/enroll/team/12-settings/).
+</Aside>
+
+## Related screens
+
+- [The dashboard](/enroll/team/02-dashboard/)
+- [Roles and team accounts](/enroll/team/11-roles-and-users/)

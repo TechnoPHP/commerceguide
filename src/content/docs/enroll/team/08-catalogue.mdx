@@ -1,0 +1,103 @@
+---
+title: The catalogue
+description: "Store types, modules, features, plan types and plans: what owners can choose."
+sidebar:
+  order: 8
+---
+
+import ScreenInfo from '../../../../components/ScreenInfo.astro';
+import Shot from '../../../../components/Shot.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+<ScreenInfo where="Control panel → Catalogue" who="The Enroll team" permission="modules.view, features.view, plans.view (… .manage to change)" time="A few minutes" />
+
+## What this screen is for
+
+The catalogue holds everything an owner picks from during sign-up: the store types, the modules and features, and the plans with their prices. Each list has a **New** button at the top and edit and delete buttons on each row.
+
+## Store types
+
+<Shot src="enroll/staff-store-types.png" alt="Store Types: New store type, and the list with name, modules, created by and status." caption="Store types." />
+
+<ol class="cg-callouts">
+	<li><strong>New store type</strong>.</li>
+	<li>The list: name, modules, who created it and status.</li>
+	<li>The pencil edits a store type.</li>
+</ol>
+
+A store type bundles a base set of modules for new stores.
+
+<Shot src="enroll/staff-store-type-form.png" alt="New store type: name, icon class, description, demo tenant and the modules table with Base and Addon columns." caption="A new store type." />
+
+<ol class="cg-callouts">
+	<li>The name, icon, description and an optional <strong>demo tenant</strong> it links to. In the modules table, tick each module as <strong>Base</strong> (always included) or <strong>Addon</strong> (the owner can add it).</li>
+	<li>Save it.</li>
+</ol>
+
+## Modules
+
+<Shot src="enroll/staff-modules.png" alt="Modules: New module, and the list of modules with parent, type (Core or Addon), sort order and status." caption="Modules." />
+
+<ol class="cg-callouts">
+	<li><strong>New module</strong>.</li>
+	<li>The list: name and code, parent module, type (<em>Core</em>, <em>Addon</em> or <em>Premium</em>), sort order and status.</li>
+	<li>The pencil edits a module.</li>
+</ol>
+
+<Shot src="enroll/staff-module-form.png" alt="New module: name, parent, type, icon, prices per month and year, description, sort order, images, where it shows and version." caption="A new module." />
+
+<ol class="cg-callouts">
+	<li>The name, parent, type, icon, <strong>price per month</strong> and <strong>per year</strong>, description, sort order, images and version.</li>
+	<li>Save it.</li>
+</ol>
+
+## Features
+
+<Shot src="enroll/staff-features.png" alt="Features: New feature, and the list with name, module, price and status." caption="Features." />
+
+<ol class="cg-callouts">
+	<li><strong>New feature</strong>: a name, its module and a price label (for example <em>499/mo</em>).</li>
+	<li>The list: name, module, price and status.</li>
+	<li>The pencil edits a feature.</li>
+</ol>
+
+## Plan types and plans
+
+<Shot src="enroll/staff-plan-types.png" alt="Plan Types: New plan type, and the list with name, label, sort order and status." caption="Plan types." />
+
+<ol class="cg-callouts">
+	<li><strong>New plan type</strong>: groups that plans belong to (for example Retail or Wholesale).</li>
+	<li>The list.</li>
+	<li>The pencil edits a plan type.</li>
+</ol>
+
+<Shot src="enroll/staff-plans.png" alt="Plans: New plan, and the list with name, type, monthly and yearly prices, popular and status." caption="Plans." />
+
+<ol class="cg-callouts">
+	<li><strong>New plan</strong>.</li>
+	<li>The list: name, type, monthly and yearly price, whether it is marked popular, and status.</li>
+	<li>The pencil edits a plan.</li>
+</ol>
+
+<Shot src="enroll/staff-plan-form.png" alt="New Plan: name, plan type, prices, yearly discount, setup fee, transaction fees, product and store limits, sort order, features, Mark as popular and Active." caption="A new plan." />
+
+<ol class="cg-callouts">
+	<li>The <strong>name</strong> and <strong>plan type</strong>, prices per month and year (₹), yearly discount, setup fee, transaction fees, product and store limits, sort order, the feature bullet points shown on the plan card, <strong>Mark as popular</strong> and <strong>Active</strong>.</li>
+	<li><strong>Create plan</strong> saves it.</li>
+</ol>
+
+## Where it is useful
+
+- **A new price:** edit the plan; the next sign-ups see it.
+- **Offering an add-on:** make the module an *Addon* and tick it as Addon on the store types that offer it.
+
+## Good to know
+
+<Aside>
+A plan marked **popular** gets the ribbon on the sign-up plan cards. A plan that isn't **Active** isn't offered to owners.
+</Aside>
+
+## Related screens
+
+- [Sign up: choose a plan](/enroll/sign-up/07-plan/)
+- [Edit a store → Modules](/enroll/team/05-edit-store/#modules)

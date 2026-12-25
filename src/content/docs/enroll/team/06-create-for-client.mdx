@@ -1,0 +1,56 @@
+---
+title: Create a store for a client
+description: "Set up a store for an owner, without payment."
+sidebar:
+  order: 6
+---
+
+import ScreenInfo from '../../../../components/ScreenInfo.astro';
+import Shot from '../../../../components/Shot.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+<ScreenInfo where="Control panel → create a store for a client" who="The Enroll team" permission="stores.manage" time="About 5 minutes" />
+
+## What this screen is for
+
+When an owner needs help, the team can set up their store for them. You go through the same steps the owner would (see [Sign up and open a store](/enroll/sign-up/01-create-account/)), with a banner at the top saying **Admin-assisted setup**. No payment is taken.
+
+<Aside>
+Enroll has no menu item or button for this yet. Ask your technical team for the link for the owner's account.
+</Aside>
+
+## Step 6 · Review
+
+<Shot src="enroll/staff-create-review.png" alt="The review step of an admin-assisted setup: the order summary, a note that no payment will be charged, and Confirm and create store." caption="The review, as the team sees it." />
+
+<ol class="cg-callouts">
+	<li>The note: <em>You're creating this store on behalf of a client. No payment will be charged — the store will be marked admin created.</em></li>
+	<li>The <strong>order summary</strong>: plan, price, setup fee and total.</li>
+	<li><strong>Confirm &amp; create store</strong> creates the store and starts its setup.</li>
+</ol>
+
+## Step 7 · Store created
+
+<Shot src="enroll/staff-create-done.png" alt="Store Created: the Admin created — no charge badge, Store details, Created by admin, What happens next, and the setup progress." caption="Store created." />
+
+<ol class="cg-callouts">
+	<li><strong>Store Created!</strong> with the badge <em>Admin created — no charge</em>.</li>
+	<li><strong>Store details</strong>: name, domain, plan, billing and setup status.</li>
+	<li><strong>Created by admin</strong>: the reference, who created it, the client's email and when.</li>
+	<li><strong>What happens next</strong>, then the setup progress, which refreshes by itself.</li>
+</ol>
+
+## Example record
+
+> The team created **Demo Home & Living** for *asha.owner@example.com*: *Growth*, yearly. The page shows *Created by Guide Staff*, and the setup starts at once.
+
+## Good to know
+
+<Aside type="caution">
+The store still gets an **open invoice** for its first period, which the owner sees on [their store's billing](/enroll/account/06-store-billing/). If no payment is due, tell the owner, or use **Activate directly** on [Edit store → Billing Plan](/enroll/team/05-edit-store/#billing-plan).
+</Aside>
+
+## Related screens
+
+- [Provisioning](/enroll/team/07-provisioning/)
+- [Edit a store](/enroll/team/05-edit-store/)

@@ -1,0 +1,42 @@
+---
+title: A store
+description: "One store's figures, owner, subscription, modules and invoices."
+sidebar:
+  order: 4
+---
+
+import ScreenInfo from '../../../../components/ScreenInfo.astro';
+import Shot from '../../../../components/Shot.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+<ScreenInfo where="Control panel → All Stores → the eye on a row" who="The Enroll team" permission="stores.view" time="A glance" />
+
+## What this screen is for
+
+The store's own page shows everything about one store on a single screen, without changing anything.
+
+<Shot src="enroll/staff-store.png" alt="The store Demo Home &amp; Living: an Edit button, badges, four figure cards, the Owner and tenant card, Current subscription, Modules and features, Invoice history and Subscription history." caption="A store." />
+
+<ol class="cg-callouts">
+	<li><strong>Edit</strong> opens [Edit store](/enroll/team/05-edit-store/). The badges under the name show the status, type, plan and cycle, and domain.</li>
+	<li><strong>The figures</strong>: invoices, net collected, outstanding (unpaid) and refunded.</li>
+	<li><strong>Owner &amp; tenant</strong>: the owner, their email, the tenant status and how far the setup has got. Next to it, <strong>Current subscription</strong>: plan, status and renewal date.</li>
+	<li><strong>Modules &amp; features</strong>: what the store has switched on.</li>
+</ol>
+
+At the bottom, **Invoice history** lists the store's invoices with their status, and **Subscription history** lists its plan changes.
+
+## Example record
+
+> *Demo Home & Living* has **1** invoice, *INV-…* for **₹988.00**, **Open**, so **Outstanding** shows ₹988.00. The subscription is *Growth*, renewing on *Dec 25, 2027*.
+
+## Good to know
+
+<Aside>
+**Tenant status** shows a number (for example *4*) rather than a name. The same value appears as *4 — Demo Mode* on the [Pipeline and Server Config tabs](/enroll/team/05-edit-store/).
+</Aside>
+
+## Related screens
+
+- [All stores](/enroll/team/03-stores/)
+- [Edit a store](/enroll/team/05-edit-store/)

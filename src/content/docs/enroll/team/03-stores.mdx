@@ -1,0 +1,40 @@
+---
+title: All stores
+description: "The list of every active store, with a filter by owner."
+sidebar:
+  order: 3
+---
+
+import ScreenInfo from '../../../../components/ScreenInfo.astro';
+import Shot from '../../../../components/Shot.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+<ScreenInfo where="Control panel → Stores → All Stores" who="The Enroll team" permission="stores.view" time="A glance" />
+
+## What this screen is for
+
+**All Stores** lists every active store on the platform: its owner, type, plan, domain and status. From a row you open the store or edit it.
+
+<Shot src="enroll/staff-stores.png" alt="Stores: Spinup queue, Trashed and Orphan tenants buttons at the top, a Filter by owner list, and the row of Demo Home &amp; Living with view and edit buttons." caption="All Stores, filtered to one owner." />
+
+<ol class="cg-callouts">
+	<li><strong>Spinup queue</strong>, <strong>Trashed</strong> and <strong>Orphan tenants</strong> open the [provisioning screens](/enroll/team/07-provisioning/).</li>
+	<li><strong>Filter by owner</strong>: pick an owner to see only their stores; <strong>Clear filter</strong> shows all of them again.</li>
+	<li>A row for each store: name and store ID, owner, type, plan, domain and status.</li>
+	<li>The eye opens [the store](/enroll/team/04-store/); the pencil opens [Edit store](/enroll/team/05-edit-store/).</li>
+</ol>
+
+## Example record
+
+> Filtered to *Asha Demo (1 store)*, the list shows **Demo Home & Living**: *Furniture Store*, *Growth*, *demohome.yourplatform.example*, **Active**.
+
+## Where it is useful
+
+- **An owner calls for help:** filter by their name to find their store.
+- **Checking a domain:** the Domain column shows the address each store answers on.
+
+## Related screens
+
+- [A store](/enroll/team/04-store/)
+- [Edit a store](/enroll/team/05-edit-store/)
+- [Provisioning](/enroll/team/07-provisioning/)
