@@ -165,3 +165,6 @@ Transactions and Payment Logs are not given pages: they have no screen yet (find
 16. **The store page shows "Tenant status 4"**, a raw number; the Pipeline tab shows it as "4 — Demo Mode".
 17. **"Create a store for a client" has no button or menu item.** It opens only from `/admin/stores/create-for/{user id}`, which also uses a raw id (CR-05). The admin store pages use the store's raw id too (`/admin/stores/{id}`).
 18. **The team's review step still says "Review & pay" and "Total due today $997.00"**, in dollars, above the note that no payment will be charged.
+19. **Clicking an add-on card in Step 3 doesn't choose it.** `webroot/js/onboarding.js` toggles the card's checkbox, then the browser's own `<label>` click toggles it back. The card looks selected, but the add-on isn't sent. This is why the demo store has no add-ons, so the guide scripts are not at fault.
+
+Findings 1–19 go to the user as CR-09 (plan in `shopify/docs/IMPLEMENTATION/CR_09_PLAN.md`).
