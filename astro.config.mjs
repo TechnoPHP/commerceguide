@@ -36,6 +36,7 @@ export default defineConfig({
 					label: 'eCommerce Store',
 					items: [
 						{ label: 'About the eCommerce Store', slug: 'store' },
+						{ label: 'Common tasks', slug: 'store/common-tasks' },
 						{ label: 'Getting in', items: [{ autogenerate: { directory: 'store/getting-in' } }] },
 						{ label: 'Home', items: [{ autogenerate: { directory: 'store/home' } }] },
 						{ label: 'Catalog', items: [{ autogenerate: { directory: 'store/catalog' } }] },
