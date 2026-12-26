@@ -99,3 +99,12 @@ What the pictures will show:
 - **Still to do:** the account pictures (`account-password.png`, `account-two-step.png`) and the retakes after CR-13/CR-14, then a review of every retaken picture against its page.
 - **Retaken 2026-12-26 10:00** (after the sign-in limit cleared): all 38 store admin pictures, including the new `account-password.png` and `account-two-step.png`. Checked: General shows the seeded details (CR-13), one India zone (CR-13), History says "Settings changed" / "Languages changed" (CR-14), the dashboard says 3 of 9 done, and the Security marker sits next to its words. No marker was missing. The dashboard and History examples were updated to match.
 - **Known:** the audit log's date boxes show `mm/dd/yyyy`. Headless Chromium takes a date field's format from the Windows locale, not from `--lang`. To be looked at later; the page doesn't describe the format.
+
+### C-6: close-out checks (2026-12-26)
+
+- **Enroll's "Open store admin" (plan C-2's last step), checked with a one-off script.** The script signs in to the local Enroll as the demo owner and presses only "Open store admin". It prints where the browser lands, never the one-time link.
+  - The button shows, and the browser reaches the demo store.
+  - The store accepts the token (`/auth/sso` 200), but the owner ends up on "Sign in to the store admin": 5 runs out of 5.
+  - The session cookie came back `secure`, which the browser drops on `http://`. A password sign-in's cookie isn't `secure`.
+- **Found: store-app CR-16** (waiting for answers). The development `.env` loader skips the file when another Apache thread already put the values in the shared environment. PHP removes them when that other request ends, so `/auth/sso` lost `APP_ENV` and took itself for production. It's the same family as CR-12.
+- The guide's page [Open from Enroll](../src/content/docs/store/getting-in/04-open-from-enroll.mdx) describes the intended behaviour. It's checked again after CR-16, before the CG-C record.
