@@ -54,7 +54,7 @@ async function waitForLink(page, since) {
 		if (link) return link;
 		await new Promise((r) => setTimeout(r, 500));
 	}
-	throw new Error(`No ${page} email for the demo owner arrived in ${MAIL}.`);
+	throw new Error(`No ${page} email for the demo owner arrived in ${MAIL}. The store sends at most 3 reset emails an hour to one address (and stays silent after that): try again within the hour's limit.`);
 }
 
 /**
