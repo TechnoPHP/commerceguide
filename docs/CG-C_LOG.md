@@ -48,3 +48,26 @@ What the pictures will show:
 **Found in the pictures: store-app CR-11.** The dashboard's sales cards say "USD" while the store sells in INR. A store that hasn't saved its Regional settings gets INR for prices and orders, but USD in reports, POS receipts and the Mailchimp sync. The plan is in the store app (`docs/IMPLEMENTATION/CR_11_PLAN.md`) and waits for approval. The dashboard picture is taken again after the fix.
 
 **Next:** C-4, the screenshot script for the admin's screens.
+
+### C-4: the store admin pictures (2026-12-26)
+
+- **Script.** `tools/shots/store-admin.mjs` (`npm run shots:store`) takes 36 screens: home, catalog, inventory, sales, customers, settings, staff and roles.
+  - It signs in once per run, opens each screen by its address, and finds a record through its list.
+  - It presses nothing but links and tabs.
+  - `--only=<name start>` takes some of the screens. `--outline` takes no pictures: it prints each screen's headings, buttons, filters and columns, to choose the markers from.
+- **Found while taking them: store-app CR-12.** About one admin call in four came back as a PHP error page ("APP_NAME has already been defined"): Apache's threads raced over the local `config/.env`. The script now logs every API reply that fails or isn't JSON. After CR-12, the only failed replies left are two expected ones: the used invitation (400), and the Integrations hub (403), which the demo store doesn't have and the screens handle quietly.
+- **Numbered markers** (`lib.mjs` `mark()`):
+  - **Finding the element.** A marker finds its element by CSS, or by CSS plus the words it starts with (`button{Add product}`). A trailing `$` takes the last match, such as the bottom row of a list.
+  - **Placing the marker.** It tries the asked-for spot first, then the others in turn: left, right, after the words, before them, the corner, inside, below, above. It takes the first spot that covers no words, no form field and no other marker. If none is free, it searches outward for the nearest free place. So a marker never hides what the picture shows.
+  - **Missing markers.** The script names any marker that found nothing.
+- **The window.** The browser runs in English (India) and Asia/Kolkata (`--lang=en-IN`), the demo store's own settings, so dates read 25/12/2026.
+- **The picture.** The admin's sidebar is stretched down the full page. Very long pages keep only their top part: Plan and modules, and the Languages list of storefront texts.
+- **Picture review.** Every picture was looked at. Notes for the pages:
+  - The built-in "Featured" collection has no Delete.
+  - A customer's page lists their orders in the shopper's own words ("Processing"); the Orders list says "Open".
+  - The Customers list's Company column says "Retail" for a shopper without a dealer company.
+  - Checkout settings shows "Pay online" ticked while no payment gateway is set up.
+  - The audit log shows the pictures' own sign-ins (password reset, sign-in, customer viewed).
+- **Found: store-app CR-13** (waiting for answers): Shipping shows two "India" zones. The seed's shipping step was run again after the first run stopped part-way, and three more steps could do the same. Settings → General is empty in the demo store.
+- **Found: store-app CR-14** (waiting for answers): Settings → History shows `settings.languages_updated` as its code; the page has words for only 8 kinds of change.
+- **Taken again after CR-13:** `sales-shipping.png`, `settings-general.png`, and the dashboard (its setup list).

@@ -20,9 +20,13 @@ export const OWNER = process.env.STORE_OWNER || `asha.owner+${STORE_HOST.match(/
 export const storeSwaps = [[OWNER, demo.email], [STORE_HOST.split('.')[0], demo.subdomain]];
 
 /** A browser that reaches the demo store's host without a hosts-file entry. */
+/** The pictures' browser window: the store's language and time zone (English (India), Asia/Kolkata). */
+export const storeWindow = { viewport: { width: 1440, height: 900 }, locale: 'en-IN', timezoneId: 'Asia/Kolkata' };
+
 export async function storeBrowser() {
 	const host = new URL(STORE).hostname;
-	return chromium.launch({ args: [`--host-resolver-rules=MAP ${host} 127.0.0.1`] });
+	// --lang: date fields follow the browser's own language (dd/mm/yyyy), not the page's.
+	return chromium.launch({ args: [`--host-resolver-rules=MAP ${host} 127.0.0.1`, '--lang=en-IN'] });
 }
 
 /** A strong random password for this run only (never printed or saved). */

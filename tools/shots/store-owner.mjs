@@ -7,14 +7,14 @@
 //   a password reset afterwards; the new password is random, never printed or saved.
 // - Ends on the admin's home page, to show the sign-in worked.
 import { demo, outDir, shot as take } from './lib.mjs';
-import { STORE, storeSwaps, storeBrowser, signInOwner, settled } from './store-lib.mjs';
+import { STORE, storeSwaps, storeBrowser, storeWindow, signInOwner, settled } from './store-lib.mjs';
 
 const OUT = outDir('store');
 const shot = (page, name, marks = [], clip = '.card') => take(page, OUT, name, marks, { clip, swaps: storeSwaps });
 const example = 'An-example-password-1';
 
 const browser = await storeBrowser();
-const page = await (await browser.newContext({ viewport: { width: 1440, height: 900 } })).newPage();
+const page = await (await browser.newContext(storeWindow)).newPage();
 try {
 	await page.goto(`${STORE}/admin/login`, { waitUntil: 'networkidle' });
 	await page.locator('input[type=email]').fill(demo.email);
