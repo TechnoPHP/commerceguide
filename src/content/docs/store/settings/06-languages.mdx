@@ -1,0 +1,47 @@
+---
+title: Languages
+description: Offer your storefront in more languages, and change any of its text.
+sidebar:
+  order: 6
+---
+
+import ScreenInfo from '../../../../components/ScreenInfo.astro';
+import Shot from '../../../../components/Shot.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+<ScreenInfo where="Store → Settings → Languages" who="Store owners" permission="settings.view (settings.manage to change)" time="A few minutes; translating takes longer" />
+
+## What this screen is for
+
+Your store's default language is set in [Regional](/store/settings/02-regional/). **Languages** turns on more languages for the storefront. Each language gets its own addresses (such as `/es/products/…`) and a language switcher in the header. You translate your products, pages and menus in the **Translations** panel of each editor.
+
+<Shot src="store/settings-languages.png" alt="Settings, Languages tab: checkboxes for 21 languages with Hindi ticked and Spanish marked Built in; a Save button; and Storefront text with a language and search filter and a table of English texts, built-in translations and your text." caption="Languages." />
+
+<ol class="cg-callouts">
+	<li>Tick a language to offer it on your storefront.</li>
+	<li><strong>Built in</strong>: the store's own buttons and messages are already translated into this language.</li>
+	<li><strong>Save</strong> saves the languages.</li>
+	<li><strong>Storefront text</strong>: change any button, label or message of the storefront, in any language you offer.</li>
+	<li>Choose the <strong>Language</strong>, search for a text, or tick <strong>Only texts without a translation</strong>.</li>
+	<li><strong>Your text</strong>: type yours and select <strong>Save</strong> on its row. Leave it empty to use the built-in text.</li>
+</ol>
+
+## Example record
+
+> **Demo Home & Living** offers **Hindi** besides English. Hindi has no built-in storefront text, so shoppers see English for buttons and messages until the store writes its own.
+
+## Where it is useful
+
+- **Shoppers who prefer another language.**
+- **Your own wording:** change "Add to cart" to "Add to bag".
+
+## Good to know
+
+<Aside>
+For a language without built-in text, shoppers see English wherever you haven't written your own.
+</Aside>
+
+## Related screens
+
+- [Regional](/store/settings/02-regional/)
+- [A product](/store/catalog/02-product/)

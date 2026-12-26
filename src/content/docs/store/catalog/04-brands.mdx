@@ -1,0 +1,44 @@
+---
+title: Brands
+description: The brands you sell, each with its own page on the storefront.
+sidebar:
+  order: 4
+---
+
+import ScreenInfo from '../../../../components/ScreenInfo.astro';
+import Shot from '../../../../components/Shot.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+<ScreenInfo where="Catalog → Brands" who="Store owners and catalog staff" permission="catalog.view (catalog.manage to change)" time="A minute per brand" />
+
+## What this screen is for
+
+**Brands** lists the makers of what you sell. Each brand has its own page on the storefront, and shoppers can filter by brand.
+
+<Shot src="store/catalog-brands.png" alt="Brands: an Add brand button and a table of brands with their address, number of products, and Edit and Delete buttons." caption="Brands." />
+
+<ol class="cg-callouts">
+	<li><strong>Add brand</strong> opens a form for a new brand.</li>
+	<li><strong>Products</strong>: how many products have this brand.</li>
+	<li><strong>Edit</strong> changes the brand; <strong>Delete</strong> removes it.</li>
+</ol>
+
+## Example record
+
+> **Demo Home & Living** sells three brands: *Nest & Nook* (5 products) at */brands/nest-nook*, *Teakwood Studio* (6) and *Urban Loom* (9).
+
+## Where it is useful
+
+- **Shoppers who look for a maker** they trust.
+- **Reports by brand.**
+
+## Good to know
+
+<Aside>
+Deleting a brand keeps its products: they're left without a brand.
+</Aside>
+
+## Related screens
+
+- [A product](/store/catalog/02-product/) (choose its brand)
+- [Products](/store/catalog/01-products/) (filter by brand)

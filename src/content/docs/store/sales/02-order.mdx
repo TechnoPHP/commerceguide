@@ -1,0 +1,71 @@
+---
+title: An order
+description: "One order: ship it, record its payment, refund, adjust or cancel it, and print its invoice."
+sidebar:
+  order: 2
+---
+
+import ScreenInfo from '../../../../components/ScreenInfo.astro';
+import Shot from '../../../../components/Shot.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+<ScreenInfo where="Sales → Orders → an order" who="Store owners and order staff" permission="orders.view (and orders.fulfil, orders.payments, orders.refund for the buttons)" time="A minute or two" />
+
+## What this screen is for
+
+One order from start to finish: what was bought, the totals, the payments and shipments, the customer and the addresses, and a timeline of everything that happened. The buttons at the top are the steps the order can take **now**; you only see the ones your role allows.
+
+<Shot src="store/sales-order.png" alt="Order 2026-000008: Open, Unpaid and Not shipped badges; Ship or hand over, Record payment, Adjust, Edit details and Cancel order buttons; Invoice and Packing slip links; the items and totals; Payments, Shipments and Timeline; and the Customer, Delivery and Payment boxes." caption="An order." />
+
+<ol class="cg-callouts">
+	<li>The order's three statuses: the order, its payment and its shipping.</li>
+	<li><strong>Ship or hand over</strong>: record that items left, by courier or collected in store.</li>
+	<li><strong>Record payment</strong>: money received outside the website, such as cash on delivery or a bank transfer.</li>
+	<li><strong>Adjust</strong>: change the amount due, such as a goodwill credit or a fee. <strong>Edit details</strong> changes the customer's name, email and phone, the addresses and the tags, with a reason.</li>
+	<li><strong>Cancel order</strong>, with a reason.</li>
+	<li><strong>Invoice</strong> and <strong>Packing slip</strong> open the documents to print.</li>
+	<li><strong>Payments</strong>: each payment recorded. Once there is one, a <strong>Refund</strong> button appears at the top.</li>
+	<li><strong>Timeline</strong>: what happened and when. Add a note for your team, or tick <strong>Send to the customer</strong> to email it to them.</li>
+	<li><strong>Customer</strong>, <strong>Delivery</strong> and <strong>Payment</strong>: who ordered, where it goes and how they pay.</li>
+</ol>
+
+## Steps: a cash on delivery order
+
+1. Pack the items and select **Ship or hand over**. Choose the items, *Shipped* or *Collected in store*, the Location it ships from, and the carrier and tracking number if you have them. Tick **Email the customer** if you want to tell them.
+2. When the courier pays you, select **Record payment**. Choose **Cash**, check the amount and the date, and save.
+3. The order is now **Paid** and **Shipped**, so it becomes **Completed**.
+
+## Fields: record a payment
+
+| Field | What to enter | Example |
+|---|---|---|
+| Method | How the money came | Cash |
+| Amount | What you received; the balance due is shown under it | 8197.00 |
+| Received on | The day the money came | 26/12/2026 |
+| Reference | The bank's reference or receipt number | UTR 4521887 |
+
+## Example record
+
+> **2026-000008**: Rahul Verma ordered 2 *Metro Bar Stools* (3,999.00 each) with *Standard delivery* (199.00), **8,197.00 INR** in all, to pay by *Cash on delivery*. The 2 stools are reserved at the Bhiwandi warehouse. Nothing is paid or shipped yet.
+
+## Where it is useful
+
+- **Every order** you ship by hand, or collect payment for.
+- **A customer asks for a change:** **Edit details** before it ships, **Adjust** for a credit.
+- **A refund:** **Refund** on a paid order. For items coming back, use **Start a return** (see [Returns](/store/sales/05-returns/)).
+
+## Good to know
+
+<Aside type="caution">
+Addresses can't be changed once items have shipped. Changing an address doesn't recalculate the tax: add a tax correction with **Adjust** if needed.
+</Aside>
+
+- **Start a return** appears once something has been shipped.
+- A payment recorded by mistake can be **voided** (with a reason) in **Payments**.
+
+## Related screens
+
+- [Orders](/store/sales/01-orders/)
+- [Returns](/store/sales/05-returns/)
+- [Shipping](/store/sales/03-shipping/)
+- [A customer](/store/customers/02-customer/)

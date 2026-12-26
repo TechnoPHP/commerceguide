@@ -1,0 +1,63 @@
+---
+title: Locations
+description: Your offices, shops, warehouses and pick-up points, and which of them hold stock.
+sidebar:
+  order: 4
+---
+
+import ScreenInfo from '../../../../components/ScreenInfo.astro';
+import Shot from '../../../../components/Shot.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+<ScreenInfo where="Store → Settings → Locations" who="Store owners" permission="settings.view (settings.manage to change)" time="5 minutes for each Location" />
+
+## What this screen is for
+
+A **Location** is a place of your business: your registered office, a shop or branch, a warehouse, or a pick-up point. Here you say which ones keep stock, which ones online orders can use, where customers can collect orders, and which ones appear on your storefront.
+
+<Shot src="store/settings-locations.png" alt="Settings, Locations tab: an Add a location button and three Locations with badges: Main showroom (Shop / branch, Primary, Footer, Our stores, Pick-up, Stock · online #2), Bhiwandi warehouse (Warehouse, Stock · online #1) and Bengaluru store, each with Edit and Delete." caption="Locations." />
+
+<ol class="cg-callouts">
+	<li><strong>Add a location</strong>.</li>
+	<li>The <strong>type</strong>: <em>Registered office</em>, <em>Shop / branch</em>, <em>Warehouse</em>, <em>Pick-up point</em> or other.</li>
+	<li><strong>Primary</strong>: your main Location. There's always one, and it must stay active. <em>Footer</em> and <em>Our stores</em> show where it appears on the storefront.</li>
+	<li><strong>Pick-up</strong>: customers can collect orders here.</li>
+	<li><strong>Stock · online #1</strong>: stock is kept here and online orders can use it, this one first. <em>Stock</em> alone means stock is kept here, but online orders don't use it.</li>
+	<li><strong>Edit</strong> or <strong>Delete</strong> the Location.</li>
+</ol>
+
+## Fields
+
+| Field | What to enter | Example |
+|---|---|---|
+| Name of this location | What your team calls it | Bhiwandi warehouse |
+| Type | What kind of place it is | Warehouse |
+| Address | The street address | Unit 4, Example Logistics Park, Bhiwandi |
+| Stock is kept here | Tick it for places with stock | Ticked |
+| Online orders can use this stock | And its **priority** (1 = used first) | Ticked, 1 |
+| Customers can pick up orders here | For click and collect | Not ticked |
+| Show in the storefront footer / on the "Our stores" page | Where shoppers see it | Not ticked |
+| Opening hours, map pin | Shown on the storefront | — |
+
+## Example record
+
+> **Demo Home & Living** has three Locations. The **Main showroom** in Mumbai is its primary Location: shoppers see it in the footer and on "Our stores", can collect orders there, and online orders use its stock second. The **Bhiwandi warehouse** ships online orders first. The **Bengaluru store** is on "Our stores" and offers pick-up; it keeps its own stock, which online orders don't use.
+
+## Where it is useful
+
+- **Stock:** every Location that keeps stock has its own stock figures (see [Stock](/store/inventory/01-stock/)).
+- **Click and collect:** pick-up Locations are offered at checkout.
+- **Your storefront:** the footer and the "Our stores" page.
+
+## Good to know
+
+<Aside type="caution">
+A Location that has had stock can't be deleted, because its history must stay. Untick **Active** to stop using it.
+</Aside>
+
+- To copy a map pin, right-click the place in Google Maps and copy its coordinates.
+
+## Related screens
+
+- [Stock](/store/inventory/01-stock/)
+- [Shipping](/store/sales/03-shipping/)

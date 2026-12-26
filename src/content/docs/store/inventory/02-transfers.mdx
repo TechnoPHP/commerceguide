@@ -1,0 +1,55 @@
+---
+title: Transfers
+description: Move stock from one Location to another, such as from the warehouse to a shop.
+sidebar:
+  order: 2
+---
+
+import ScreenInfo from '../../../../components/ScreenInfo.astro';
+import Shot from '../../../../components/Shot.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+<ScreenInfo where="Catalog → Inventory → Transfers" who="Store owners and stock staff" permission="inventory.transfer" module="Inventory and warehouses" time="A few minutes" />
+
+## What this screen is for
+
+A **transfer** moves stock between two of your Locations. It keeps both sides right: the stock leaves the first Location when it's **sent**, and arrives at the other when it's **received**. In between, the other Location sees it as **incoming**.
+
+<Shot src="store/inventory-transfers.png" alt="Transfers: a New transfer form with From, To, Item, Quantity and Note, Add an item and Create transfer buttons, and the list of transfers with their status." caption="Transfers." />
+
+<ol class="cg-callouts">
+	<li><strong>New transfer</strong>: the form for a new one.</li>
+	<li><strong>From</strong> and <strong>To</strong>: the two Locations.</li>
+	<li><strong>Item</strong> and <strong>Quantity</strong>: each product to move, with how many are available at the first Location.</li>
+	<li><strong>Add an item</strong> adds another row.</li>
+	<li><strong>Create transfer</strong> saves it as a <em>Draft</em>. Nothing moves yet.</li>
+	<li><strong>Status</strong>: <em>Draft</em>, <em>On its way</em>, received or cancelled.</li>
+</ol>
+
+## Steps
+
+1. Choose **From** and **To**.
+2. Choose the first item and its quantity; select **Add an item** for more.
+3. Add a note, such as why, and select **Create transfer**.
+4. Open the transfer and select **Send** when the goods leave (see [A transfer](/store/inventory/03-transfer/)).
+5. At the other Location, open it and select **Receive** when they arrive.
+
+## Example record
+
+> **T-000001** at Demo Home & Living takes 2 *Aria 3-Seater Sofas — Charcoal* and 6 *Cane Dining Chairs — Natural* from the *Bhiwandi warehouse* to the *Bengaluru store* for a weekend sale. It's **On its way**. **T-000002**, 4 *Arc Floor Lamps* for the *Main showroom*, is still a **Draft**.
+
+## Where it is useful
+
+- **Refilling a shop** from the warehouse.
+- **Moving slow stock** to where it sells.
+
+## Good to know
+
+<Aside>
+Send a transfer only when the goods really leave: from then on they're no longer on hand at the first Location.
+</Aside>
+
+## Related screens
+
+- [A transfer](/store/inventory/03-transfer/)
+- [Stock levels](/store/inventory/01-stock/)

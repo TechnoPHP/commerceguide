@@ -1,0 +1,51 @@
+---
+title: Returns settings
+description: How long customers can return, the reasons they choose, who pays, and where returns go.
+sidebar:
+  order: 7
+---
+
+import ScreenInfo from '../../../../components/ScreenInfo.astro';
+import Shot from '../../../../components/Shot.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+<ScreenInfo where="Sales → Returns → Returns settings" who="Store owners" permission="returns.view (returns.manage to change)" time="5 minutes" />
+
+## What this screen is for
+
+Your **returns policy**, as the store applies it: how many days customers have, the reasons they can choose and whose fault each is, any restocking fee, who pays the return label, and where returned items go.
+
+<Shot src="store/sales-return-settings.png" alt="Returns settings: Who can return what, Reasons with whose fault each is, and Getting items back, with a Save returns settings button." caption="Returns settings." />
+
+<ol class="cg-callouts">
+	<li><strong>Return window</strong>: days after shipping in which customers can start a return. 0 means only staff can start one.</li>
+	<li><strong>Guests can return items</strong> with their order number and email.</li>
+	<li><strong>Restocking fee %</strong>, taken from the refund of customer's-choice returns only.</li>
+	<li>A <strong>reason</strong> customers can choose.</li>
+	<li><strong>At fault</strong>: <em>Customer's choice</em> or <em>Store's fault</em>. The store's fault means no restocking fee, and the store pays the label.</li>
+	<li><strong>Add a reason</strong> to the list.</li>
+	<li><strong>Who pays return labels</strong> for customer's-choice returns: the store, or the customer (taken from the refund).</li>
+	<li><strong>Returns come back to</strong>: the Location where inspected items go back into stock. Labels are addressed there.</li>
+	<li><strong>Save returns settings</strong>.</li>
+</ol>
+
+## Example record
+
+> **Demo Home & Living** gives **30 days** and lets guests return. Its reasons are *Changed my mind* and *Wrong size or fit* (customer's choice), and *Not as described*, *Damaged on arrival*, *Wrong item sent* and *Defective* (store's fault). There's no restocking fee, the store pays return labels, and returns come back to the first stock Location.
+
+## Where it is useful
+
+- **Opening the shop:** match the store to your written returns policy.
+- **A busy season:** lengthen the window over the festive season.
+
+## Good to know
+
+<Aside>
+Below the Location you can set the **return address** customers see, and **instructions** shown when a return is approved.
+</Aside>
+
+## Related screens
+
+- [Returns](/store/sales/05-returns/)
+- [A return](/store/sales/06-return/)
+- [Locations](/store/settings/04-locations/)

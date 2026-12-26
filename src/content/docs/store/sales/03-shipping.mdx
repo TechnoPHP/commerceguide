@@ -1,0 +1,57 @@
+---
+title: Shipping
+description: Where you deliver, what delivery costs, and the default box for parcels.
+sidebar:
+  order: 3
+---
+
+import ScreenInfo from '../../../../components/ScreenInfo.astro';
+import Shot from '../../../../components/Shot.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+<ScreenInfo where="Sales → Shipping" who="Store owners" permission="shipping.view (shipping.manage to change)" time="10 minutes to set up" />
+
+## What this screen is for
+
+**Shipping** sets what shoppers pay for delivery at checkout. You make **zones** (where you deliver, such as India or one state) and, in each zone, **methods** (such as Standard delivery, with its price and when it becomes free).
+
+<Shot src="store/sales-shipping.png" alt="Shipping: an Add zone button, the India zone with its Standard delivery method, a What would an address pay? test, and Shipping settings." caption="Shipping." />
+
+<ol class="cg-callouts">
+	<li><strong>Add zone</strong>: a new area you deliver to, by country, state or postal code.</li>
+	<li>A zone, with its countries, and <strong>Edit</strong> and <strong>Delete</strong>.</li>
+	<li>Its methods: <strong>price</strong>, <strong>free from</strong> (an order amount from which delivery is free) and <strong>delivery time</strong>.</li>
+	<li><strong>Add a method</strong> to the zone.</li>
+	<li><strong>What would an address pay?</strong> Type a country, state, postal code, order amount and weight, and select <strong>Show rates</strong> to see what checkout would offer.</li>
+	<li><strong>Shipping settings</strong>: your default box (its size and empty weight), the volumetric divisor, and which shipment updates are emailed to the customer.</li>
+</ol>
+
+## Steps: add a zone and a method
+
+1. Select **Add zone**, name it and choose its countries (and states or postal codes, if only part of a country).
+2. In the zone, select **Add a method**: its name, its price, the amount from which it's free and the delivery time shoppers see.
+3. Check it with **What would an address pay?**.
+
+## Example record
+
+> **Demo Home & Living** delivers to one zone, **India** (IN), with **Standard delivery**: 199.00, free from 10,000.00, *4–7 days*. Shoppers are emailed when a parcel is out for delivery, delivered, or delayed or failed.
+
+## Where it is useful
+
+- **Opening the shop:** without a zone that covers an address, checkout can't deliver there.
+- **A delivery offer:** lower the **free from** amount for a sale.
+
+## Good to know
+
+<Aside>
+The first zone **from the top** that matches the address is used. Put small zones (one city) above big ones (the whole country).
+</Aside>
+
+- **Collect in store** is offered at the Locations marked *Pickup available* in [Locations](/store/settings/04-locations/).
+- The **volumetric divisor** turns a parcel's size into a weight: when the result is more than the real weight, that weight counts (5000 for centimetres and kilograms; 0 switches it off).
+
+## Related screens
+
+- [Checkout settings](/store/sales/04-checkout-settings/)
+- [Locations](/store/settings/04-locations/)
+- [An order](/store/sales/02-order/)

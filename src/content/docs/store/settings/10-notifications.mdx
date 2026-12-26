@@ -1,0 +1,46 @@
+---
+title: Notifications
+description: Where store-admin emails go, text and WhatsApp messages, quiet hours and digests.
+sidebar:
+  order: 10
+---
+
+import ScreenInfo from '../../../../components/ScreenInfo.astro';
+import Shot from '../../../../components/Shot.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+<ScreenInfo where="Store → Settings → Notifications" who="Store owners" permission="notifications.view (notifications.manage to change)" time="2 minutes" />
+
+## What this screen is for
+
+**Notifications** sets how your store sends its messages: where emails for your team go, whether shoppers also get text and WhatsApp messages, when messages wait for the morning, and when staff digests are sent.
+
+<Shot src="store/settings-notifications.png" alt="Settings, Notifications tab: Store admin e-mail for new orders and digests; Send SMS and Send WhatsApp messages; Quiet hours from 09:00 PM until 09:00 AM; Send staff digests at; a Save button; and Held-back addresses, None." caption="Notifications." />
+
+<ol class="cg-callouts">
+	<li><strong>Store admin e-mail for new orders and digests</strong>. Empty: no store-admin emails are sent.</li>
+	<li><strong>Send SMS</strong>: needs MSG91 set up in <strong>Settings → Integrations</strong>, and approved message templates.</li>
+	<li><strong>Send WhatsApp messages</strong>: needs MSG91 and approved templates too.</li>
+	<li><strong>Quiet hours</strong>: text and WhatsApp messages wait until they end (in your store's time). Emails aren't held.</li>
+	<li><strong>Send staff digests at</strong>: the time for the low-stock and overdue-order emails. Empty: they're sent at once.</li>
+	<li><strong>Save</strong> saves the settings.</li>
+	<li><strong>Held-back addresses</strong>: emails and numbers that failed three times in a row get no more messages until you release them.</li>
+</ol>
+
+## Example record
+
+> **Demo Home & Living** hasn't set a store-admin email yet, so its team gets no store-admin emails. It sends no text or WhatsApp messages; quiet hours are **9:00 PM to 9:00 AM**.
+
+## Where it is useful
+
+- **Opening the shop:** set the store-admin email so you hear about every new order.
+- **A shopper says they get no emails:** check **Held-back addresses**.
+
+## Good to know
+
+- The messages themselves (order confirmation, shipping updates and others) are edited in the **Notifications** menu.
+
+## Related screens
+
+- [Checkout settings](/store/sales/04-checkout-settings/)
+- [Shipping](/store/sales/03-shipping/)

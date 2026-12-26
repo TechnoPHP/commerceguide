@@ -1,0 +1,49 @@
+---
+title: Security
+description: Who must use two-step login, and how long the audit log is kept.
+sidebar:
+  order: 7
+---
+
+import ScreenInfo from '../../../../components/ScreenInfo.astro';
+import Shot from '../../../../components/Shot.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+<ScreenInfo where="Store → Settings → Security" who="Store owners" permission="settings.view (settings.manage to change)" time="A minute" />
+
+## What this screen is for
+
+**Security** decides who on your team must use [two-step login](/store/getting-in/06-two-step-login/), and how long the [audit log](/store/settings/09-audit/) keeps its entries.
+
+<Shot src="store/settings-security.png" alt="Settings, Security tab: Two-step login with Optional for everyone, Required for all staff and Required for these roles; Audit log with Keep the audit log for 2 years; and a Save button." caption="Security settings." />
+
+<ol class="cg-callouts">
+	<li><strong>Optional for everyone</strong>: each person decides.</li>
+	<li><strong>Required for all staff</strong>.</li>
+	<li><strong>Required for these roles</strong>: then tick the roles.</li>
+	<li><strong>Keep the audit log for</strong> 1 to 7 years. Older entries are deleted every night.</li>
+	<li><strong>Save</strong> saves the settings.</li>
+</ol>
+
+## Example record
+
+> **Demo Home & Living** leaves two-step login **optional** and keeps its audit log for **2 years**, the store's starting values.
+
+## Where it is useful
+
+- **Protecting the store:** require two-step login at least for the roles that can refund, change prices or manage staff.
+- **Your records policy:** keep the audit log as long as your accountant or auditor asks.
+
+## Good to know
+
+<Aside type="caution">
+Staff who must use two-step login are asked to set it up at their next sign-in, and can do nothing else until they have. Tell your team before you switch it on.
+</Aside>
+
+- Someone who must use it can't turn it off for themselves.
+
+## Related screens
+
+- [Two-step login](/store/getting-in/06-two-step-login/)
+- [Audit log](/store/settings/09-audit/)
+- [Roles](/store/settings/12-roles/)

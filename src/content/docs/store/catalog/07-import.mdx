@@ -1,0 +1,57 @@
+---
+title: Import and export
+description: Add or change many products at once with a CSV file, and download your catalog.
+sidebar:
+  order: 7
+---
+
+import ScreenInfo from '../../../../components/ScreenInfo.astro';
+import Shot from '../../../../components/Shot.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+<ScreenInfo where="Catalog → Import / export" who="Store owners and catalog staff" permission="catalog.import_export" time="A few minutes, plus your spreadsheet work" />
+
+## What this screen is for
+
+With a **CSV file** (a spreadsheet saved as CSV) you can add many products at once, or change prices and details for many at once. **Export** gives you your catalog in the same format, so the easiest start is to export, change the file and import it back.
+
+<Shot src="store/catalog-import.png" alt="Import and export: a Choose a CSV file button, an Export box with a Download CSV button, and a Recent imports list." caption="Import and export." />
+
+<ol class="cg-callouts">
+	<li><strong>Choose a CSV file</strong> uploads your file. It's checked first: nothing changes until you choose to import.</li>
+	<li><strong>Download CSV</strong> downloads every product that isn't archived, one row per variant.</li>
+	<li><strong>Recent imports</strong>: your last imports and how they ended. Select one to see its details.</li>
+</ol>
+
+## Steps: change many prices at once
+
+1. Select **Download CSV** and open the file in your spreadsheet program.
+2. Change the prices you need. Keep the first row (the column names) as it is.
+3. Save as CSV.
+4. Select **Choose a CSV file** and choose your file.
+5. Read the check's result, then start the import.
+
+## Example record
+
+> **Demo Home & Living**'s catalog was imported from *demo-home-and-living.csv*: 20 products and 30 variants. **Recent imports** shows it as *done*.
+
+## Where it is useful
+
+- **Opening the shop** with many products.
+- **Price changes** across many products.
+- **A backup** of your catalog in a spreadsheet.
+
+## Good to know
+
+<Aside>
+Products are matched by their **handle** (the address), then by **SKU**: rows that match change that product, and the others are made as new products.
+</Aside>
+
+- Pictures can't be imported from a file: add them on each product.
+- A file can be up to **10 MB** and **20,000 rows**.
+- To export only some products, filter the list in [Products](/store/catalog/01-products/) and use its **Export CSV**.
+
+## Related screens
+
+- [Products](/store/catalog/01-products/)
+- [A product](/store/catalog/02-product/)

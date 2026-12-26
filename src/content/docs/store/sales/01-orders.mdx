@@ -1,0 +1,57 @@
+---
+title: Orders
+description: Every order, online and in store, with filters for what needs paying or shipping.
+sidebar:
+  order: 1
+---
+
+import ScreenInfo from '../../../../components/ScreenInfo.astro';
+import Shot from '../../../../components/Shot.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+<ScreenInfo where="Sales → Orders" who="Store owners and order staff" permission="orders.view" time="A glance" />
+
+## What this screen is for
+
+**Orders** lists every order your store has taken: online, at the counter and from marketplaces. Each order has three statuses: the order itself, its **payment** and its **shipping**. Filter by them to see what needs you.
+
+<Shot src="store/sales-orders.png" alt="Orders: an Export CSV button, a search box, filters for status, hold, payment, shipping, channel and dates, and the list of orders with their status, payment, shipping and total." caption="Orders." />
+
+<ol class="cg-callouts">
+	<li><strong>Export CSV</strong> downloads the list as you filtered it.</li>
+	<li><strong>Search</strong> by order number, the customer's email or name.</li>
+	<li><strong>Status</strong>: <em>Open</em>, <em>On hold</em>, <em>Completed</em> or <em>Cancelled</em>.</li>
+	<li><strong>Payment</strong>: such as <em>Unpaid</em>, <em>Paid</em> or <em>Partly refunded</em>. Next to it are filters for shipping and the channel (online, in store, a marketplace).</li>
+	<li><strong>From</strong> and <strong>To</strong>: when the orders were placed.</li>
+	<li><strong>Status</strong> of each order.</li>
+	<li><strong>Payment</strong> of each order, with how the shopper pays.</li>
+	<li><strong>Shipping</strong> of each order: <em>Not shipped</em>, <em>Partly shipped</em> or <em>Shipped</em>.</li>
+</ol>
+
+## Steps: today's orders to ship
+
+1. Choose **Not shipped** in the shipping filter and select **Search**.
+2. Open each order and select **Ship or hand over** (see [An order](/store/sales/02-order/)).
+
+## Example record
+
+> **Demo Home & Living** has 8 orders. **2026-000008**, by Rahul Verma for 8,197.00 INR, is **Open**, **Unpaid** (*Cash on delivery*) and **Not shipped**. **2026-000004**, by Priya Sharma, is **Completed** and **Partly refunded**: she returned two items.
+
+## Where it is useful
+
+- **Every day:** orders to ship and payments to chase.
+- **The end of the month:** filter by dates and **Export CSV** for your accounts.
+
+## Good to know
+
+<Aside>
+An order that is paid and fully shipped becomes **Completed** by itself. There's no separate "delivered" status.
+</Aside>
+
+- The line above the filters counts **cart reminders** in the last 30 days, and the orders they brought back (see [Checkout settings](/store/sales/04-checkout-settings/)).
+
+## Related screens
+
+- [An order](/store/sales/02-order/)
+- [Returns](/store/sales/05-returns/)
+- [Customers](/store/customers/01-customers/)

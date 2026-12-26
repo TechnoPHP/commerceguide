@@ -1,0 +1,54 @@
+---
+title: A count
+description: Enter what you counted, and post the differences to the stock.
+sidebar:
+  order: 5
+---
+
+import ScreenInfo from '../../../../components/ScreenInfo.astro';
+import Shot from '../../../../components/Shot.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+<ScreenInfo where="Catalog → Inventory → Counts → a count" who="Store owners and stock staff" permission="inventory.count" module="Inventory and warehouses" time="As long as the counting" />
+
+## What this screen is for
+
+The list of items to count at one Location. You enter what you find; the store shows the difference from what it expected.
+
+<Shot src="store/inventory-count.png" alt="Count at Main showroom: an Open badge, a table of items with Expected, Counted and Difference, and Save counts, Complete and post differences and Cancel count buttons." caption="A count." />
+
+<ol class="cg-callouts">
+	<li><strong>Expected</strong>: what the store thinks is there.</li>
+	<li><strong>Counted</strong>: type what you count.</li>
+	<li><strong>Difference</strong>: counted minus expected.</li>
+	<li><strong>Save counts</strong> keeps what you've entered, so you can carry on later.</li>
+	<li><strong>Complete and post differences</strong> corrects the stock for every difference.</li>
+	<li><strong>Cancel count</strong> stops it without changing anything.</li>
+</ol>
+
+## Steps
+
+1. Count each item on the shelf and type the number in **Counted**.
+2. Select **Save counts** from time to time.
+3. When everything is counted, select **Complete and post differences**.
+
+## Example record
+
+> At the **Main showroom**, the store expects 24 *Block-Print Cushion Covers — Indigo*, 18 in *Rust*, 9 *Brass Table Lamps* and 17 *Velvet Cushions — Emerald*. If the shelf has 23 Indigo covers, the difference is **−1**, and completing the count takes one off the stock.
+
+## Where it is useful
+
+- **The monthly count** of a shelf or a shop.
+
+## Good to know
+
+<Aside>
+The difference is posted against the stock **at the moment you complete** the count. Count when the shelf is quiet, and complete the count straight after, so no sale happens in between.
+</Aside>
+
+- Each correction appears in the product's history as a count.
+
+## Related screens
+
+- [Counts](/store/inventory/04-counts/)
+- [Stock levels](/store/inventory/01-stock/)

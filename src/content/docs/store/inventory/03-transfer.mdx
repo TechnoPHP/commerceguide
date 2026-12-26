@@ -1,0 +1,55 @@
+---
+title: A transfer
+description: Send a transfer when the goods leave, and receive it when they arrive.
+sidebar:
+  order: 3
+---
+
+import ScreenInfo from '../../../../components/ScreenInfo.astro';
+import Shot from '../../../../components/Shot.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+<ScreenInfo where="Catalog → Inventory → Transfers → a transfer" who="Store owners and stock staff" permission="inventory.transfer" module="Inventory and warehouses" time="A minute" />
+
+## What this screen is for
+
+One transfer: where it goes from and to, its items, and the buttons for its next step.
+
+<Shot src="store/inventory-transfer.png" alt="Transfer T-000002: a Draft badge, from Bhiwandi warehouse to Main showroom, its item with Sent and Received columns, and Send and Cancel transfer buttons." caption="A transfer, still a draft." />
+
+<ol class="cg-callouts">
+	<li>The status: <em>Draft</em> here.</li>
+	<li><strong>Sent</strong>: how many leave the first Location.</li>
+	<li><strong>Received</strong>: how many arrived.</li>
+	<li><strong>Send</strong>: the goods leave now. Their stock moves from on hand at the first Location to incoming at the other.</li>
+	<li><strong>Cancel transfer</strong> stops it. A transfer that was sent goes back to the first Location.</li>
+</ol>
+
+## Steps: receive a transfer
+
+1. When the goods arrive, open the transfer.
+2. In **Received**, each item shows the quantity sent. Change it if fewer arrived.
+3. If something didn't arrive, say why in **Reason if something didn't arrive**.
+4. Select **Receive**. The stock is now on hand at the second Location.
+
+## Example record
+
+> **T-000002** takes 4 *Arc Floor Lamps* (LMP-ARC-BLK) from the *Bhiwandi warehouse* to the *Main showroom*, with the note *Refill the showroom lamps*. It's a **Draft**: the lamps haven't left yet.
+
+## Where it is useful
+
+- **When the van leaves:** **Send**.
+- **When it arrives:** **Receive**, item by item.
+
+## Good to know
+
+<Aside>
+If fewer arrive than were sent, receive what arrived and give the reason: the store writes the shortfall off.
+</Aside>
+
+- Both Locations keep the movements in their history, with the transfer's number.
+
+## Related screens
+
+- [Transfers](/store/inventory/02-transfers/)
+- [Stock levels](/store/inventory/01-stock/)

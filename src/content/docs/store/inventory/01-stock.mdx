@@ -1,0 +1,60 @@
+---
+title: Stock levels
+description: How much of each product you have, at each Location, and how to correct it.
+sidebar:
+  order: 1
+---
+
+import ScreenInfo from '../../../../components/ScreenInfo.astro';
+import Shot from '../../../../components/Shot.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+<ScreenInfo where="Catalog → Inventory" who="Store owners and stock staff" permission="inventory.view (inventory.adjust to change stock)" module="Inventory and warehouses" time="A glance" />
+
+## What this screen is for
+
+**Inventory** shows the stock of every product that tracks stock, added up across your Locations or for one Location. Open a product to see its stock at each Location and its history, and to correct it.
+
+<Shot src="store/inventory-stock.png" alt="Inventory: Transfers, Counts and Export CSV buttons, a search box, Location and stock filters, and a table with On hand, Reserved, Available, Incoming and Damaged for each product." caption="Stock levels." />
+
+<ol class="cg-callouts">
+	<li><strong>Transfers</strong>: move stock between Locations (see <a href="/store/inventory/02-transfers/">Transfers</a>).</li>
+	<li><strong>Counts</strong>: count the shelves and correct the differences (see <a href="/store/inventory/04-counts/">Counts</a>).</li>
+	<li><strong>Search</strong> by product or SKU.</li>
+	<li>Show <strong>every Location</strong> or one, and <strong>any stock</strong>, low stock, out of stock or in stock.</li>
+	<li><strong>On hand</strong>: what is on the shelves.</li>
+	<li><strong>Reserved</strong>: held for orders that aren't shipped yet.</li>
+	<li><strong>Available</strong>: what you can still sell (on hand minus reserved). A <strong>0</strong> shows in red.</li>
+	<li><strong>Incoming</strong>: on its way to you, for example in a transfer. <strong>Damaged</strong>: set aside, not for sale.</li>
+</ol>
+
+## Steps: correct a product's stock
+
+1. Select the product's name. Its stock at each Location and its history open.
+2. Under **Adjust**, choose the **Location**, what you change (*On hand* or *Damaged*), the amount to add (+) or remove (−) and a **Reason**: *Received*, *Correction*, *Damaged*, *Lost or stolen*, *Found*, *Returned* or *Other*.
+3. Add a note if it helps, and select **Save adjustment**.
+
+## Example record
+
+> At **Demo Home & Living** the *Arc Floor Lamp* has **16** on hand and **1** reserved for an order, so **15** are available. The *Aria 3-Seater Sofa — Charcoal* shows **2** incoming: they're in a transfer on its way to the Bengaluru store. The *Ceramic Planter Set* has **0** available, in red.
+
+## Where it is useful
+
+- **Before a sale:** check what's available.
+- **Something broke or went missing:** adjust it with the right reason, so the history says why.
+- **Low stock:** filter by *Low stock* to see what to reorder.
+
+## Good to know
+
+<Aside>
+Every change has a reason and stays in the product's **History**, with who made it and when.
+</Aside>
+
+- Only products that track stock are listed. A product tracks stock when its variants have a stock quantity (see [A product](/store/catalog/02-product/)).
+- **Export CSV** downloads the list as you filtered it.
+
+## Related screens
+
+- [Transfers](/store/inventory/02-transfers/)
+- [Counts](/store/inventory/04-counts/)
+- [Locations](/store/settings/04-locations/)

@@ -1,0 +1,45 @@
+---
+title: System status
+description: Whether your store and the services behind it are working, for when something seems wrong.
+sidebar:
+  order: 3
+---
+
+import ScreenInfo from '../../../../components/ScreenInfo.astro';
+import Shot from '../../../../components/Shot.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+<ScreenInfo where="Store → System status" who="Store owners and staff" time="A glance" />
+
+## What this screen is for
+
+When something in the admin seems slow or broken, **System status** shows whether the problem is on the platform's side. It checks the services your store depends on.
+
+<Shot src="store/home-system.png" alt="System status: a Refresh button, the store's name, status and address, a message that all services are operational, and a table of services." caption="System status." />
+
+<ol class="cg-callouts">
+	<li><strong>Refresh</strong> checks everything again.</li>
+	<li><strong>Store</strong>: your store's name, its status and its address.</li>
+	<li><strong>Service</strong>: each service the store depends on, with its response time.</li>
+	<li>The service's status: <strong>Operational</strong> when it works.</li>
+</ol>
+
+## Example record
+
+> On Demo Home & Living, the store is **Active** at *demohome.yourplatform.example*, and both the platform database and the store database are **Operational**.
+
+## Where it is useful
+
+- **Something looks wrong:** check here before anything else.
+- **Asking for help:** give the **Reference** under the table to support, so they can find your check.
+
+## Good to know
+
+<Aside>
+If a service is not operational, there's nothing to fix on your side. Wait a few minutes and select **Refresh**, or contact support with the **Reference**.
+</Aside>
+
+## Related screens
+
+- [Plan and modules](/store/home/02-modules/)
+- [Questions and problems](/help/faq/)

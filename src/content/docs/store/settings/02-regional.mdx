@@ -1,0 +1,48 @@
+---
+title: Regional
+description: Language and formats, time zone, the store's currency, and units.
+sidebar:
+  order: 2
+---
+
+import ScreenInfo from '../../../../components/ScreenInfo.astro';
+import Shot from '../../../../components/Shot.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+<ScreenInfo where="Store → Settings → Regional" who="Store owners" permission="settings.view (settings.manage to change)" time="2 minutes" />
+
+## What this screen is for
+
+**Regional** sets how your store counts and writes things: the language and number and date format, your time zone, the currency your prices are kept in, and the units for product weights and sizes.
+
+<Shot src="store/settings-regional.png" alt="Settings, Regional tab: Language and format, Time zone, Default currency, Weight unit and Dimension unit, with a Save button." caption="Regional settings." />
+
+<ol class="cg-callouts">
+	<li><strong>Language and format</strong>: the store's default language, and how numbers and dates are written.</li>
+	<li><strong>Time zone</strong>: what "today" means in reports and on the dashboard, and the times in emails.</li>
+	<li><strong>Default currency</strong>: the currency your prices, orders and reports are in.</li>
+	<li><strong>Weight unit</strong>: kilograms, grams, pounds or ounces, for product weights and shipping.</li>
+	<li><strong>Dimension unit</strong>: centimetres, metres or inches, for product sizes and boxes.</li>
+	<li><strong>Save</strong> saves the settings.</li>
+</ol>
+
+## Example record
+
+> **Demo Home & Living** writes English in the Indian format, works in the **Asia/Kolkata** time zone, keeps its prices in **INR**, and measures in **kilograms** and **centimetres**.
+
+## Where it is useful
+
+- **Opening the shop:** set these before adding products and prices.
+
+## Good to know
+
+<Aside type="caution">
+Choose the **Default currency** before your first prices. Changing it later doesn't convert the prices you already entered.
+</Aside>
+
+- To offer shoppers other currencies as well, use [Currencies](/store/settings/05-currencies/). For more storefront languages, use [Languages](/store/settings/06-languages/).
+
+## Related screens
+
+- [Currencies](/store/settings/05-currencies/)
+- [Languages](/store/settings/06-languages/)

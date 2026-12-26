@@ -1,0 +1,54 @@
+---
+title: Roles
+description: Decide what each kind of store admin may see and do.
+sidebar:
+  order: 12
+---
+
+import ScreenInfo from '../../../../components/ScreenInfo.astro';
+import Shot from '../../../../components/Shot.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+<ScreenInfo where="Team → Roles" who="The store owner" permission="roles.view (Super Admin (Owner) only)" time="5 minutes for each role" />
+
+## What this screen is for
+
+A **role** is a set of permissions for one kind of job, such as *Order staff* or *Catalog editor*. Create a role, choose what it may do, then give it to people on [Store admins](/store/settings/11-staff/).
+
+<Shot src="store/settings-roles.png" alt="Roles: a Create a role button, a note that only the Super Admin (Owner) role exists, and the list with Super Admin (Owner), Owner badge, Everything, 1 admin." caption="Roles." />
+
+<ol class="cg-callouts">
+	<li><strong>Create a role</strong>: its name, a description and its permissions.</li>
+	<li><strong>Permissions</strong>: how much the role may do.</li>
+	<li><strong>Admins</strong>: how many people have it.</li>
+	<li><strong>Owner</strong>: the Super Admin (Owner) role. It always has every permission and can't be changed.</li>
+</ol>
+
+## Steps: a role for order staff
+
+1. Select **Create a role** and name it, such as *Order staff*.
+2. Tick what they need, such as viewing orders, shipping them and recording payments.
+3. Select **Save role**. Then give it to people on [Store admins](/store/settings/11-staff/).
+
+## Example record
+
+> **Demo Home & Living** has only the **Super Admin (Owner)** role so far, with **Everything** and **1** admin. Asha's next step is a role for the staff she'll invite.
+
+## Where it is useful
+
+- **A growing team:** each person sees only what their job needs.
+- **Safer refunds:** keep refunds to the few roles that need them.
+
+## Good to know
+
+<Aside>
+Some permissions are marked **Super Admin only**: managing store admins, roles and the audit log. No other role can have them.
+</Aside>
+
+- A role that people still have can't be deleted. Give them another role first.
+- The permission each screen needs is shown at the top of its page in this guide.
+
+## Related screens
+
+- [Store admins](/store/settings/11-staff/)
+- [Security](/store/settings/07-security/)

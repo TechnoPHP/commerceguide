@@ -1,0 +1,56 @@
+---
+title: Products
+description: Every product in your catalog, with search and filters, and the way to add, import and export products.
+sidebar:
+  order: 1
+---
+
+import ScreenInfo from '../../../../components/ScreenInfo.astro';
+import Shot from '../../../../components/Shot.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+<ScreenInfo where="Catalog → Products" who="Store owners and catalog staff" permission="catalog.view" time="A glance" />
+
+## What this screen is for
+
+**Products** lists everything you sell: each product with its picture, status, price, number of variants, SKU and brand. From here you add a product, open one to edit it, or bring many in at once from a spreadsheet.
+
+<Shot src="store/catalog-products.png" alt="Products: Export CSV, Import CSV and Add product buttons, a search box and filters, and the list of products with their status, price, variants, SKU and brand." caption="Products." />
+
+<ol class="cg-callouts">
+	<li><strong>Add product</strong> asks for a name, makes the product as a draft and opens it in the <a href="/store/catalog/02-product/">product editor</a>.</li>
+	<li><strong>Import CSV</strong> and <strong>Export CSV</strong>: many products at once, from or to a spreadsheet (see <a href="/store/catalog/07-import/">Import and export</a>).</li>
+	<li><strong>Search</strong> by name, SKU or barcode.</li>
+	<li>The filters: status, category, brand and collection, and the order of the list.</li>
+	<li><strong>Status</strong>: <em>active</em> products are on sale; a <em>draft</em> isn't on the storefront yet.</li>
+	<li>A <strong>draft</strong>. <strong>Sale</strong> next to a price means a variant has a compare-at price (a crossed-out "was" price).</li>
+</ol>
+
+## Steps: find a product
+
+1. Type part of its name, SKU or barcode in the search box and select **Search**.
+2. Or choose a status, category, brand or collection.
+3. Select the product's name to open it.
+
+## Example record
+
+> **Demo Home & Living** has 20 products. The *Ceramic Planter Set* is a **draft**: it's being photographed and isn't on sale yet. The *Aria 3-Seater Sofa* is **active**, has **2** variants (Charcoal and Sand), costs **42,999.00** and shows **Sale**, because its compare-at price is 49,999.00.
+
+## Where it is useful
+
+- **Daily:** find a product to change its price or stock.
+- **Tidying the catalog:** filter by **Draft** to see what isn't on sale yet.
+
+## Good to know
+
+<Aside>
+The list leaves out **archived** products unless you choose *Archived* in the status filter.
+</Aside>
+
+- A product with variants shows its price range, for example *8,999.00 – 12,999.00*.
+
+## Related screens
+
+- [A product](/store/catalog/02-product/)
+- [Import and export](/store/catalog/07-import/)
+- [Categories](/store/catalog/03-categories/)

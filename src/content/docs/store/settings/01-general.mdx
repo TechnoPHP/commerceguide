@@ -1,0 +1,52 @@
+---
+title: General
+description: Your business name and the contact details shoppers and your team use.
+sidebar:
+  order: 1
+---
+
+import ScreenInfo from '../../../../components/ScreenInfo.astro';
+import Shot from '../../../../components/Shot.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+<ScreenInfo where="Store → Settings → General" who="Store owners" permission="settings.view (settings.manage to change)" time="2 minutes" />
+
+## What this screen is for
+
+**General** holds your business's name and contact details. The store uses them where it presents your business: the business name is on invoices, packing slips, till receipts and purchase orders.
+
+<Shot src="store/settings-general.png" alt="Settings, General tab: Business name, Legal name, Contact email and phone, Support email and phone, Website, and a Save button." caption="General settings." />
+
+<ol class="cg-callouts">
+	<li><strong>Business name</strong>: the name shoppers know you by.</li>
+	<li><strong>Legal name</strong>: your registered company name.</li>
+	<li><strong>Contact email</strong> (with <strong>Contact phone</strong> under it): how people reach the business. Messages sent with your storefront's forms go to the contact email.</li>
+	<li><strong>Support email</strong> (with <strong>Support phone</strong>): where shoppers get help with orders; the shop's assistant gives shoppers this address. Then your <strong>Website</strong>.</li>
+	<li><strong>Save</strong> saves the details.</li>
+</ol>
+
+## Example record
+
+| Field | Example |
+|---|---|
+| Business name | Demo Home & Living |
+| Legal name | Demo Home & Living (example) |
+| Contact email | hello@example.com |
+| Contact phone | +91 98765 00010 |
+| Support email | support@example.com |
+| Support phone | +91 98765 00011 |
+| Website | https://demohome.example.com |
+
+## Where it is useful
+
+- **Opening the shop:** fill it in before your first order.
+- **A new support address:** change it here once, not in every email.
+
+## Good to know
+
+- Each change is listed in [History](/store/settings/08-history/).
+
+## Related screens
+
+- [Regional](/store/settings/02-regional/)
+- [Locations](/store/settings/04-locations/)

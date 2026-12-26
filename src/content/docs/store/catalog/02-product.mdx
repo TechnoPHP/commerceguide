@@ -1,0 +1,78 @@
+---
+title: A product
+description: "The product editor: name, pictures, variants and prices, status and where the product appears."
+sidebar:
+  order: 2
+---
+
+import ScreenInfo from '../../../../components/ScreenInfo.astro';
+import Shot from '../../../../components/Shot.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+<ScreenInfo where="Catalog → Products → a product (or Add product)" who="Store owners and catalog staff" permission="catalog.view (catalog.manage to change it)" time="5 to 15 minutes for a new product" />
+
+## What this screen is for
+
+The **product editor** holds everything about one product: what shoppers read, its pictures, the variants you sell and their prices, and where it appears on the storefront. The left column is the product; the right column is its status and how it's organised.
+
+<Shot src="store/catalog-product.png" alt="The product editor for the Aria 3-Seater Sofa: General, Images, Prices and variants, Pricing, Prices in other currencies and more on the left; Status, Organisation and Tax on the right; Save at the top right." caption="The product editor." />
+
+<ol class="cg-callouts">
+	<li><strong>Save</strong> saves your changes. Next to it: <strong>View in store</strong> (<strong>Preview</strong> for a draft), <strong>Duplicate</strong> and <strong>Archive</strong>.</li>
+	<li><strong>General</strong>: the <strong>name</strong>, the <strong>address</strong> (the end of the product's web address), a <strong>short description</strong> and the full <strong>description</strong>.</li>
+	<li><strong>Images</strong>: drag pictures in or select <strong>Upload from computer</strong> (JPEG, PNG or WebP).</li>
+	<li><strong>Prices and variants</strong>: the options (such as Colour) and, for each variant, its <strong>price</strong>, <strong>compare-at</strong> price, <strong>cost</strong>, SKU, barcode, weight, size and stock.</li>
+	<li><strong>SKU</strong>: your own code for each variant, used in stock, orders and imports.</li>
+	<li><strong>Prices in other currencies</strong>: the converted price in each currency you offer, or a fixed price you type.</li>
+	<li><strong>Search engines</strong>: the title and description Google shows. Leave them empty to use the product's name.</li>
+	<li><strong>Status</strong>: <em>Draft</em> or <em>Active</em>, whether it's listed or hidden, what happens when it's out of stock, and whether it can be shipped and returned.</li>
+</ol>
+
+Further down the left column are **Pricing** (markups and term prices), **Translations**, **Packages** (the boxes one unit ships in), **Questions**, **Specifications** and **Related products** (related, upsells and cross-sells). On the right, **Organisation** has the brand, categories, collections, tags and filters, and **Tax** the tax category.
+
+## Steps: add a product
+
+1. In **Products**, select **Add product**, enter the **Name** and select **Create**. The product is made as a draft, with an **Address** made from its name, and the editor opens.
+2. Add a short description and pictures.
+3. Under **Prices and variants**, enter the price. If it comes in colours or sizes, select **Add an option**, choose the option and tick its values: a row appears for each variant.
+4. Choose the **brand** and **categories** on the right.
+5. Leave **Status** on *Draft* while you work on it; set it to *Active* when it's ready to sell.
+6. Select **Save**.
+
+## Fields
+
+| Field | What to enter | Example |
+|---|---|---|
+| Name | What shoppers see | Aria 3-Seater Sofa |
+| Address | Lower-case words with dashes; changing it later keeps the old address working | aria-3-seater-sofa |
+| Price | What the shopper pays | 42999.00 |
+| Compare-at | The higher "was" price, shown crossed out | 49999.00 |
+| Cost | What it costs you; never shown to shoppers | 26000.00 |
+| SKU | Your code for the variant | SOF-ARIA-CHR |
+| When out of stock | *Stop selling*, or *Keep selling (backorders)* | Stop selling |
+
+## Example record
+
+> The **Aria 3-Seater Sofa** by *Nest & Nook* is in *Living Room › Sofas* and *New arrivals*. It comes in two colours: **Charcoal** (SOF-ARIA-CHR) and **Sand** (SOF-ARIA-SND), each at 42,999.00 with a compare-at price of 49,999.00 and a cost of 26,000.00. It's **Active**, *Listed in the store and search*, and *Stop selling* when out of stock.
+
+## Where it is useful
+
+- **A new product** in your shop.
+- **A price change** or a sale: change the price, or add a compare-at price.
+- **A product you no longer sell:** **Archive** takes it off the storefront and keeps its orders' history.
+
+## Good to know
+
+<Aside>
+**Duplicate** makes a copy to start a similar product from. The copy is a draft, so nothing goes on sale by mistake.
+</Aside>
+
+- An archived product can be restored later.
+- **Stock** in the variants table is the stock on hand. Leave it empty to not track stock for that variant. Once a variant has stock at several Locations, the field is read-only: change it in [Stock levels](/store/inventory/01-stock/).
+
+## Related screens
+
+- [Products](/store/catalog/01-products/)
+- [Categories](/store/catalog/03-categories/)
+- [Attributes](/store/catalog/05-attributes/)
+- [Stock levels](/store/inventory/01-stock/)

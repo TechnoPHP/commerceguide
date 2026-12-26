@@ -1,0 +1,46 @@
+---
+title: Collections
+description: Groups of products you choose, or that rules pick, for storefront pages and widgets.
+sidebar:
+  order: 6
+---
+
+import ScreenInfo from '../../../../components/ScreenInfo.astro';
+import Shot from '../../../../components/Shot.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+<ScreenInfo where="Catalog → Collections" who="Store owners and catalog staff" permission="catalog.view (catalog.manage to change)" time="A few minutes" />
+
+## What this screen is for
+
+A **collection** is a group of products for a purpose, such as *New arrivals* or *Diwali gifts*. Unlike categories, a product can be in any number of collections, and they don't form a tree. Each collection has a page on the storefront, at */collections/* and its address, and can feed product widgets on your pages.
+
+<Shot src="store/catalog-collections.png" alt="Collections: an Add collection button and a table of Featured and New arrivals, with their kind, number of products, and Edit and Delete buttons." caption="Collections." />
+
+<ol class="cg-callouts">
+	<li><strong>Add collection</strong> opens a form for a new collection.</li>
+	<li><strong>Kind</strong>: <em>Hand-picked</em> (you choose the products) or <em>Automatic</em> (rules choose them, such as "on sale" or "brand is Urban Loom").</li>
+	<li><strong>Featured</strong>: the built-in collection that feeds the featured-products widgets.</li>
+	<li><strong>Edit</strong> changes the collection and its products.</li>
+</ol>
+
+## Example record
+
+> **New arrivals** at *Demo Home & Living* is **Hand-picked** with 4 products: the Luna L-Shaped Sofa, the Cloud Memory Foam Mattress, the Brass Table Lamp and the Aria 3-Seater Sofa. **Featured** is still empty.
+
+## Where it is useful
+
+- **Seasonal pages:** a *Diwali gifts* collection with its own address.
+- **The home page:** fill **Featured** to show those products in the featured-products widgets.
+- **Automatic collections** that keep themselves up to date, such as everything on sale.
+
+## Good to know
+
+<Aside>
+**Featured** is built in: it has no **Delete**, and it's always hand-picked.
+</Aside>
+
+## Related screens
+
+- [Categories](/store/catalog/03-categories/)
+- [A product](/store/catalog/02-product/) (its collections, under Organisation)

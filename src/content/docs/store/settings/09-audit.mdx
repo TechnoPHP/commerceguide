@@ -1,0 +1,54 @@
+---
+title: Audit log
+description: "A record of who did what in your store admin: sign-ins, views and changes."
+sidebar:
+  order: 9
+---
+
+import ScreenInfo from '../../../../components/ScreenInfo.astro';
+import Shot from '../../../../components/Shot.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+<ScreenInfo where="Store → Settings → Audit log" who="The store owner" permission="audit.view (Super Admin (Owner) only)" time="A few minutes" />
+
+## What this screen is for
+
+The **audit log** records actions in your store admin: who signed in, who viewed or searched customers, who changed orders and settings, and when. It helps you answer "who did this?" and shows an auditor that you keep track.
+
+<Shot src="store/settings-audit.png" alt="Settings, Audit log tab: From and To dates, Action starts with, By, Search and Export CSV; and a table of entries with When, Who, Action, Target and Details." caption="The audit log." />
+
+<ol class="cg-callouts">
+	<li><strong>From</strong> and <strong>To</strong>: the dates to look at.</li>
+	<li><strong>Action starts with</strong>: the start of an action's name, such as <code>order.</code> for everything about orders, or <code>staff.login</code> for sign-ins.</li>
+	<li><strong>By</strong>: one person, or anyone.</li>
+	<li><strong>Export CSV</strong> downloads the entries as you filtered them.</li>
+	<li><strong>Action</strong>: what was done, such as <code>staff.login.succeeded</code> or <code>customer.viewed</code>.</li>
+	<li><strong>Details</strong>: more about the entry.</li>
+</ol>
+
+## Steps: who looked at a customer?
+
+1. Type `customer.viewed` in **Action starts with**.
+2. Choose the dates and select **Search**.
+
+## Example record
+
+> On **Demo Home & Living**, Asha Demo's entries include `staff.login.succeeded` (she signed in), `customer.searched` (she searched the customer list) and `customer.viewed` (she opened a customer).
+
+## Where it is useful
+
+- **Checking access:** who opened customer records.
+- **An audit or a dispute:** export the entries for the dates asked.
+
+## Good to know
+
+<Aside>
+Searches are recorded without what was searched for, so the log doesn't hold your customers' details.
+</Aside>
+
+- Entries are kept for as long as [Security](/store/settings/07-security/) says, 2 years at first.
+
+## Related screens
+
+- [History](/store/settings/08-history/)
+- [Security](/store/settings/07-security/)

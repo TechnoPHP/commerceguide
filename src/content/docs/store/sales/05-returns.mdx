@@ -1,0 +1,52 @@
+---
+title: Returns
+description: Customers' returns, from the request to the refund.
+sidebar:
+  order: 5
+---
+
+import ScreenInfo from '../../../../components/ScreenInfo.astro';
+import Shot from '../../../../components/Shot.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+<ScreenInfo where="Sales → Returns" who="Store owners and order staff" permission="returns.view" time="A glance" />
+
+## What this screen is for
+
+**Returns** lists your customers' returns (also called RMAs). A return starts with a request: from the customer in their account, or from you on the order. It then goes through approval, the way back, inspection and the refund.
+
+<Shot src="store/sales-returns.png" alt="Returns: a Returns settings button, a search box and status filter, and a list with return RMA-000003 for order 2026-000001, Requested." caption="Returns." />
+
+<ol class="cg-callouts">
+	<li><strong>Returns settings</strong>: the return window, reasons and more (see <a href="/store/sales/07-return-settings/">Returns settings</a>).</li>
+	<li><strong>Search</strong> by return or order number, email or name.</li>
+	<li>The status filter: <em>Open</em> returns are shown first; choose <em>Every status</em> to see all.</li>
+	<li><strong>Status</strong>: <em>Requested</em>, <em>Approved</em>, <em>On its way</em>, <em>Received</em>, <em>Inspected</em>, <em>Completed</em>, <em>Rejected</em> or <em>Cancelled</em>.</li>
+	<li>A return waiting for you: <em>Requested</em>.</li>
+</ol>
+
+## Steps: start a return for a customer
+
+1. Open the order (see [An order](/store/sales/02-order/)).
+2. Select **Start a return**, choose the items and the reason, and save.
+
+## Example record
+
+> **RMA-000003**: Priya Sharma asked to return 2 *Block-Print Cushion Covers — Indigo* from order **2026-000001**, because *the colour is darker than in the pictures*. It's **Requested**.
+
+## Where it is useful
+
+- **Every day:** answer new requests.
+- **Checking a customer's history:** search by their email.
+
+## Good to know
+
+<Aside>
+A return you start yourself is approved straight away. A customer's request waits for you to approve or reject it.
+</Aside>
+
+## Related screens
+
+- [A return](/store/sales/06-return/)
+- [Returns settings](/store/sales/07-return-settings/)
+- [An order](/store/sales/02-order/)

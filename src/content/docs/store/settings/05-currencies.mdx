@@ -1,0 +1,49 @@
+---
+title: Currencies
+description: Let shoppers see prices and pay in other currencies, with automatic or fixed rates.
+sidebar:
+  order: 5
+---
+
+import ScreenInfo from '../../../../components/ScreenInfo.astro';
+import Shot from '../../../../components/Shot.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+<ScreenInfo where="Store → Settings → Currencies" who="Store owners" permission="settings.view (settings.manage to change)" time="5 minutes" />
+
+## What this screen is for
+
+Your prices are kept in your store's currency (see [Regional](/store/settings/02-regional/)). **Currencies** adds others that shoppers can choose. A product's price is converted with the rate, unless you set a fixed price for it in that currency.
+
+<Shot src="store/settings-currencies.png" alt="Settings, Currencies tab: a table with USD, offered, a manual rate of 0.012, markup 0, rounding None, status Offered; an Add a currency picker; and a Save button." caption="Currencies." />
+
+<ol class="cg-callouts">
+	<li><strong>Offered</strong>: shoppers can choose this currency. Untick it to hide it for now.</li>
+	<li><strong>Rate</strong>: <em>Automatic (ECB, daily)</em> takes the European Central Bank's rate every day. <em>Manual</em> uses the rate you type: how much of this currency one unit of yours buys.</li>
+	<li><strong>Markup %</strong>, added on top of an automatic rate, for example to cover card fees.</li>
+	<li><strong>Rounding</strong>: <em>None (the currency's decimals)</em>, <em>End in .99</em>, <em>End in .95</em> or <em>Whole numbers</em>.</li>
+	<li><strong>Add a currency</strong>: choose one and select <strong>Add</strong>.</li>
+	<li><strong>Save</strong> saves the table. Until you do, a new currency says <em>Not saved yet</em>.</li>
+</ol>
+
+## Example record
+
+> **Demo Home & Living** keeps prices in INR and also offers **USD** at a manual rate of **0.012** (1 INR = 0.012 USD), with no rounding.
+
+## Where it is useful
+
+- **Shoppers abroad** see prices they understand.
+- **Price points:** rounding to *.99* keeps prices looking tidy.
+
+## Good to know
+
+<Aside type="caution">
+Shoppers can pay in another currency **online only**. Cash on delivery, bank transfer and the other ways to pay stay in your store's currency.
+</Aside>
+
+- An automatic currency is hidden from shoppers until its first rate arrives, and again if its rate is more than 7 days old.
+
+## Related screens
+
+- [Regional](/store/settings/02-regional/)
+- [Checkout settings](/store/sales/04-checkout-settings/)

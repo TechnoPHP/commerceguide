@@ -1,0 +1,53 @@
+---
+title: Categories
+description: The tree of categories shoppers browse, and the order they appear in the storefront's menu.
+sidebar:
+  order: 3
+---
+
+import ScreenInfo from '../../../../components/ScreenInfo.astro';
+import Shot from '../../../../components/Shot.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+<ScreenInfo where="Catalog → Categories" who="Store owners and catalog staff" permission="catalog.view (catalog.manage to change)" time="A few minutes" />
+
+## What this screen is for
+
+**Categories** group your products the way shoppers look for them, such as *Living Room › Sofas*. They form a tree: a category can have sub-categories, and a category includes the products of its sub-categories on the storefront.
+
+<Shot src="store/catalog-categories.png" alt="Categories: an Add category button and the category tree, each row with its products, an In menu badge, and arrow, Edit and Delete buttons." caption="Categories." />
+
+<ol class="cg-callouts">
+	<li><strong>Add category</strong> opens a form for a new category.</li>
+	<li><strong>In menu</strong>: the category appears in the storefront's main menu.</li>
+	<li>The up and down arrows move a category (with its sub-categories) up or down.</li>
+	<li>The right arrow makes a category a sub-category of the one above it; the left arrow moves it one level up.</li>
+	<li><strong>Edit</strong> changes the category's name, address, picture and whether it's in the menu. <strong>Delete</strong> removes it.</li>
+</ol>
+
+## Steps: arrange the tree
+
+1. Use the arrows to move categories and to nest them.
+2. Select **Save order**. (**Undo changes** puts everything back.)
+
+Until you save the order, **Add category**, **Edit** and **Delete** wait.
+
+## Example record
+
+> **Demo Home & Living** has four top categories, *Living Room*, *Bedroom*, *Dining* and *Decor*, each with sub-categories. *Living Room › Sofas* has 2 products; *Living Room* itself shows *0 products* because its products are in its sub-categories. Every category is **In menu**.
+
+## Where it is useful
+
+- **Setting up the shop:** build the tree before adding products.
+- **A new range:** add a category and move it where it belongs in the menu.
+
+## Good to know
+
+<Aside>
+The menu follows the order on this screen, at every level. Put your most important categories first.
+</Aside>
+
+## Related screens
+
+- [A product](/store/catalog/02-product/) (choose its categories)
+- [Collections](/store/catalog/06-collections/)

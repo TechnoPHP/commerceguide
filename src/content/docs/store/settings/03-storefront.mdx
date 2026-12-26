@@ -1,0 +1,53 @@
+---
+title: Storefront
+description: Open your online shop, or close it for maintenance with a message.
+sidebar:
+  order: 3
+---
+
+import ScreenInfo from '../../../../components/ScreenInfo.astro';
+import Shot from '../../../../components/Shot.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+<ScreenInfo where="Store → Settings → Storefront" who="Store owners" permission="settings.view (settings.manage to change)" time="A minute" />
+
+## What this screen is for
+
+**Storefront** opens or closes your online shop. While it's in **Maintenance**, shoppers see your message instead of the shop.
+
+<Shot src="store/settings-storefront.png" alt="Settings, Storefront tab: Storefront status (Open or Maintenance), Maintenance message, and a Save button." caption="Storefront settings." />
+
+<ol class="cg-callouts">
+	<li><strong>Storefront status</strong>: <em>Open</em> or <em>Maintenance</em>.</li>
+	<li><strong>Maintenance message</strong>: what shoppers read while the shop is closed, up to 500 characters.</li>
+	<li><strong>Save</strong> saves the settings.</li>
+</ol>
+
+## Steps: close the shop for a few hours
+
+1. Choose **Maintenance** and write your message, such as "We're updating our store and will be back shortly."
+2. Select **Save**.
+3. When you're done, choose **Open** and save again.
+
+## Example record
+
+> **Demo Home & Living** is **Open**. Its maintenance message is the one the store starts with: *We're updating our store and will be back shortly.*
+
+## Where it is useful
+
+- **Before launch:** keep the shop in maintenance while you add products.
+- **A big change:** close it while you change prices or the design.
+
+## Good to know
+
+<Aside>
+While signed in to the store admin, you can still see the shop in maintenance, with a bar telling you it's closed. Shoppers only see the message.
+</Aside>
+
+- In maintenance, search engines are asked not to read any page of the shop.
+- The top left of the store admin shows *Storefront open* or that it's in maintenance.
+
+## Related screens
+
+- [General](/store/settings/01-general/)
+- [The dashboard](/store/home/01-dashboard/)

@@ -1,0 +1,57 @@
+---
+title: Store admins
+description: Invite your team to the store admin, give each person a role, and disable access.
+sidebar:
+  order: 11
+---
+
+import ScreenInfo from '../../../../components/ScreenInfo.astro';
+import Shot from '../../../../components/Shot.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+<ScreenInfo where="Team → Store admins" who="The store owner" permission="staff.view (Super Admin (Owner) only)" time="A minute for each person" />
+
+## What this screen is for
+
+**Store admins** are the people who can sign in to your store admin. Invite each person by email and give them a **role**, which decides what they can see and do.
+
+<Shot src="store/settings-staff.png" alt="Store admins: an Invite a store admin button, a search box, status and role filters, and the list with Asha Demo, Super Admin (Owner), active (you)." caption="Store admins." />
+
+<ol class="cg-callouts">
+	<li><strong>Invite a store admin</strong>: their name, email and role. They get an email to set their password.</li>
+	<li><strong>Search</strong> by name or email.</li>
+	<li><strong>Status</strong>: <em>Active</em>, <em>Invited</em> or <em>Disabled</em>.</li>
+	<li><strong>Role</strong>: show only one role.</li>
+	<li><strong>Role</strong> of each person. Change it in the row; it applies at once.</li>
+	<li><strong>Status</strong> of each person. <em>(you)</em> marks your own account.</li>
+</ol>
+
+## Steps: invite someone
+
+1. Select **Invite a store admin**.
+2. Type their **Name** and **Email**, and choose a role.
+3. Select **Send invitation**. The invitation is valid for 72 hours (see [Accept an invitation](/store/getting-in/03-accept-invitation/)).
+
+## Example record
+
+> **Demo Home & Living** has one store admin, **Asha Demo**, the owner, with the **Super Admin (Owner)** role.
+
+## Where it is useful
+
+- **A new team member:** invite them with the role for their job.
+- **Someone leaves:** **Disable** their account the same day.
+
+## Good to know
+
+<Aside type="caution">
+Make the roles first (see [Roles](/store/settings/12-roles/)). Until there is one, you can only invite people as Super Admin (Owner), with every permission.
+</Aside>
+
+- An invited person who hasn't accepted yet has **Resend invitation** in their row.
+- You can't change your own role, or disable yourself.
+
+## Related screens
+
+- [Roles](/store/settings/12-roles/)
+- [Accept an invitation](/store/getting-in/03-accept-invitation/)
+- [Security](/store/settings/07-security/)

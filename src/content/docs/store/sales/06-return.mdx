@@ -1,0 +1,58 @@
+---
+title: A return
+description: Approve or reject a return, receive and inspect the items, and refund.
+sidebar:
+  order: 6
+---
+
+import ScreenInfo from '../../../../components/ScreenInfo.astro';
+import Shot from '../../../../components/Shot.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+<ScreenInfo where="Sales → Returns → a return" who="Store owners and order staff" permission="returns.view (returns.manage to act; orders.refund to refund)" time="A few minutes over several days" />
+
+## What this screen is for
+
+One return and its next step. The buttons change as it moves on: **approve** or **reject** the request, follow the items on their **way back**, **inspect** them, then **refund and complete**.
+
+<Shot src="store/sales-return.png" alt="Return RMA-000003: a Requested badge; Approve, Reject and Cancel return buttons; the item with its quantity, reason, unit value and inspection; and Shipping back and History boxes." caption="A return waiting for approval." />
+
+<ol class="cg-callouts">
+	<li>The status: <em>Requested</em>.</li>
+	<li><strong>Approve</strong>: you accept the return. The customer gets your return instructions.</li>
+	<li><strong>Reject</strong>, with a reason the customer sees. <strong>Cancel return</strong> stops it.</li>
+	<li><strong>Reason</strong>: why the customer returns it, and whose fault it is: the customer's choice or the store's fault.</li>
+	<li><strong>Inspection</strong>: what you found when the items came back.</li>
+	<li><strong>Shipping back</strong>: how the items come back. You can buy a return label, or add the customer's own tracking.</li>
+	<li><strong>History</strong>: each step and when.</li>
+</ol>
+
+## Steps
+
+1. **Approve** the request (or **Reject** it).
+2. When the parcel arrives, select **Mark received**.
+3. For each unit, say what happens: *Back to stock*, *Damaged stock*, *Quarantine (check later)*, dispose of it, or send it back to the customer. Select **Save inspection**. Stock changes only now.
+4. Select **Refund and complete**, and refund from the order's payment.
+
+## Example record
+
+> **RMA-000003**: Priya Sharma returns 2 *Block-Print Cushion Covers — Indigo* (899.00 each) from order 2026-000001. Her reason is *Not as described*, the **store's fault**, so there's no restocking fee and the store pays the label. Shipping back isn't decided yet.
+
+## Where it is useful
+
+- **Every return**, from request to refund.
+- **Stock that comes back:** inspection puts good units back on sale and keeps damaged ones apart.
+
+## Good to know
+
+<Aside>
+Units you send back to the customer aren't refunded.
+</Aside>
+
+- Only someone who can refund orders can complete an inspected return.
+
+## Related screens
+
+- [Returns](/store/sales/05-returns/)
+- [Returns settings](/store/sales/07-return-settings/)
+- [An order](/store/sales/02-order/)

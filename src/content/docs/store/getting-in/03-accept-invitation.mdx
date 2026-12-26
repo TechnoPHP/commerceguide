@@ -1,0 +1,60 @@
+---
+title: Accept your invitation
+description: "Your first visit to the store admin, from the invitation email: choose your password."
+sidebar:
+  order: 3
+---
+
+import ScreenInfo from '../../../../components/ScreenInfo.astro';
+import Shot from '../../../../components/Shot.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+<ScreenInfo where="The link in your invitation email" who="Store owners and new staff" time="A minute" />
+
+## What this screen is for
+
+Nobody chooses a store admin password for you. When your store is created, you (the owner) get an **invitation email**. Staff get one when you [invite them](/store/settings/11-staff/). Its link opens this screen, where you choose your password.
+
+<Shot src="store/store-accept-invitation.png" alt="Set up your store admin account: Your name (optional), New password and Repeat the new password fields, and a Save password button." caption="Set up your store admin account." />
+
+<ol class="cg-callouts">
+	<li><strong>Your name</strong> (optional): the name the admin shows for you, at the top right and in Store admins.</li>
+	<li><strong>New password</strong>: at least 12 characters. A few unrelated words make a strong one. Type it again in <strong>Repeat the new password</strong>.</li>
+	<li><strong>Save password</strong> sets up your account.</li>
+</ol>
+
+<Shot src="store/store-accept-invitation-done.png" alt="Your account is ready. You can sign in now. A Sign in button under it." caption="Your account is ready." />
+
+<ol class="cg-callouts">
+	<li>The message that your account is ready.</li>
+	<li><strong>Sign in</strong> opens the <a href="/store/getting-in/01-sign-in/">sign-in screen</a>.</li>
+</ol>
+
+## Steps
+
+1. Open the invitation email from your store and select its link.
+2. Enter your name if you like, and a new password twice.
+3. Select **Save password**.
+4. Select **Sign in** and sign in with your email and the new password.
+
+## Example record
+
+> When Demo Home & Living was created, Asha got an invitation for `asha.owner@example.com`. She entered *Asha Demo* and a password, and her account became **active** with the role *Super Admin (Owner)*.
+
+## Where it is useful
+
+- **The store's first day:** the owner's way in.
+- **A new member of staff:** each person accepts their own invitation, so nobody shares a password.
+
+## Good to know
+
+<Aside type="caution">
+An invitation link works **once** and for **72 hours**. If it has run out, ask the store's owner to select **Resend invitation** next to your name in [Store admins](/store/settings/11-staff/). If you're the owner, use [Forgot your password](/store/getting-in/02-forgot-password/).
+</Aside>
+
+- Until you accept it, Store admins shows you as **invited**.
+
+## Related screens
+
+- [Sign in](/store/getting-in/01-sign-in/)
+- [Store admins](/store/settings/11-staff/)

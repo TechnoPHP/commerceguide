@@ -34,7 +34,16 @@ export default defineConfig({
 				},
 				{
 					label: 'eCommerce Store',
-					items: [{ label: 'About the eCommerce Store', slug: 'store' }],
+					items: [
+						{ label: 'About the eCommerce Store', slug: 'store' },
+						{ label: 'Getting in', items: [{ autogenerate: { directory: 'store/getting-in' } }] },
+						{ label: 'Home', items: [{ autogenerate: { directory: 'store/home' } }] },
+						{ label: 'Catalog', items: [{ autogenerate: { directory: 'store/catalog' } }] },
+						{ label: 'Inventory', items: [{ autogenerate: { directory: 'store/inventory' } }] },
+						{ label: 'Sales', items: [{ autogenerate: { directory: 'store/sales' } }] },
+						{ label: 'Customers', items: [{ autogenerate: { directory: 'store/customers' } }] },
+						{ label: 'Settings and team', items: [{ autogenerate: { directory: 'store/settings' } }] },
+					],
 				},
 				{
 					label: 'Help',

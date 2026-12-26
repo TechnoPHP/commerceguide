@@ -1,0 +1,46 @@
+---
+title: Attributes
+description: The options products come in, such as colour and size, and the storefront's filters.
+sidebar:
+  order: 5
+---
+
+import ScreenInfo from '../../../../components/ScreenInfo.astro';
+import Shot from '../../../../components/Shot.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+<ScreenInfo where="Catalog → Attributes" who="Store owners and catalog staff" permission="catalog.view (catalog.manage to change)" time="A few minutes" />
+
+## What this screen is for
+
+An **attribute** is a property with a list of values, such as *Colour: Charcoal, Sand, Teal*. Attributes do two jobs: they make **variants** (a sofa in two colours is two variants), and they become **filters** on the storefront.
+
+<Shot src="store/catalog-attributes.png" alt="Attributes: an Add attribute button and a table of Colour, Finish and Size with their values, their use, and Edit and Delete buttons." caption="Attributes." />
+
+<ol class="cg-callouts">
+	<li><strong>Add attribute</strong> opens a form for a new attribute and its values.</li>
+	<li><strong>Values</strong>: the choices, such as the colours.</li>
+	<li><strong>Use</strong>: <em>Variants</em> (products can come in these values), <em>Storefront filter</em> (shoppers can filter by it), or both.</li>
+	<li><strong>Edit</strong> changes the attribute and its values; <strong>Delete</strong> removes it.</li>
+</ol>
+
+## Example record
+
+> **Demo Home & Living** has *Colour* (Charcoal, Sand, Teal, Grey, Indigo, Rust, Mustard, Emerald, Blush), *Finish* (Natural, Walnut) and *Size* (King, Queen, Single, 5 × 7 ft, 6 × 9 ft), each used for **Variants** and as a **Storefront filter**.
+
+## Where it is useful
+
+- **Products in several colours or sizes:** make the attribute first, then pick it in the product's **Prices and variants**.
+- **Filters** that help shoppers narrow a long list.
+
+## Good to know
+
+<Aside type="caution">
+Deleting an attribute deletes its values too. While products use it for their variants, the store refuses to delete it and says how many products use it: change those products first.
+</Aside>
+
+- A colour value can have a colour swatch.
+
+## Related screens
+
+- [A product](/store/catalog/02-product/)

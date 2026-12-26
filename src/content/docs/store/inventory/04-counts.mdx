@@ -1,0 +1,50 @@
+---
+title: Counts
+description: Count the stock at a Location and correct what the store thinks you have.
+sidebar:
+  order: 4
+---
+
+import ScreenInfo from '../../../../components/ScreenInfo.astro';
+import Shot from '../../../../components/Shot.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+<ScreenInfo where="Catalog → Inventory → Counts" who="Store owners and stock staff" permission="inventory.count" module="Inventory and warehouses" time="A minute to start; the counting takes longer" />
+
+## What this screen is for
+
+Stock drifts: things break, go missing or are miscounted. A **count** checks one Location: you count what's there, and the store corrects its stock to match.
+
+<Shot src="store/inventory-counts.png" alt="Counts: a Location to count list and a Start a count button, and a table of counts with when they started, their Location, how many items are counted and their status." caption="Counts." />
+
+<ol class="cg-callouts">
+	<li><strong>Location to count</strong>: where you count.</li>
+	<li><strong>Start a count</strong> starts it, for every product that tracks stock there.</li>
+	<li><strong>Counted</strong>: how many items have a count so far, such as <em>0 of 4</em>.</li>
+	<li><strong>Status</strong>: <em>Open</em> while you count; then completed or cancelled.</li>
+</ol>
+
+## Steps
+
+1. Choose the **Location** and select **Start a count**.
+2. Open the count from the list, and enter what you count (see [A count](/store/inventory/05-count/)).
+
+## Example record
+
+> On 25/12/2026, Demo Home & Living started a count at the **Main showroom** for the decor shelf: 4 items, none counted yet. It's **Open**.
+
+## Where it is useful
+
+- **Every month**, shelf by shelf.
+- **After a busy sale**, when the numbers look wrong.
+
+## Good to know
+
+<Aside>
+A count changes nothing until you complete it. Cancelling a count changes nothing either.
+</Aside>
+
+## Related screens
+
+- [A count](/store/inventory/05-count/)
+- [Stock levels](/store/inventory/01-stock/)

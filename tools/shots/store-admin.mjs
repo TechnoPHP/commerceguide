@@ -62,6 +62,10 @@ const uuid = '[0-9a-f-]{32,36}$';
 const m = (...marks) => ({ marks });
 
 const screens = [
+	// Your own account: only opened, never saved ("Set up two-step login" and "Change password" stay unpressed).
+	['account-password', `${A}/account/password`, m('main label{Current password}', 'main label{New password}', 'main button{Change password}')],
+	['account-two-step', `${A}/account/two-step`, m('main button{Set up two-step login}')],
+
 	['home-dashboard', `${A}`, m('main a.btn{View store}', 'main h2{Set up your store}', 'main .adm-stat', 'main h2{Net sales}', 'main h2{Waiting for you}', 'main h2{Top products}', 'main h2{Recent orders}')],
 	['home-modules', `${A}/modules`, { ...m('main h2{Catalog}', 'main .badge{In your plan}@right', 'main .badge{Available as an add-on}@right'), maxHeight: 1500 }],
 	['home-system', `${A}/system`, m('main button{Refresh}', 'main h2{Store}', 'main th{Service}@after', 'main .badge{Operational}@right')],
@@ -97,7 +101,7 @@ const screens = [
 	['settings-locations', `${A}/settings/locations`, m('main button{Add a location}', 'main .badge{Shop / branch}@right', 'main .badge{Primary}@right', 'main .badge{Pick-up}@right', 'main .badge{Stock · online #1}@right', 'main button{Edit}')],
 	['settings-currencies', `${A}/settings/currencies`, m('main th{Offered}@after', 'main th{Rate}@after', 'main th{Markup}@after', 'main th{Rounding}@after', 'main label{Add a currency}', 'main button.btn-primary{Save}')],
 	['settings-languages', `${A}/settings/languages`, { ...m('main .form-check{Hindi}', 'main .badge{Built in}@right', 'main button.btn-primary{Save}', 'main h2{Storefront text}', 'main label{Language}', 'main th{Your text}@after'), maxHeight: 1300 }],
-	['settings-security', `${A}/settings/security`, m('main .form-check{Optional for everyone}', 'main .form-check{Required for all staff}', 'main .form-check{Required for these roles}', 'main label{Keep the audit log}', 'main button.btn-primary{Save}')],
+	['settings-security', `${A}/settings/security`, m('main .form-check{Optional for everyone}', 'main .form-check-label{Required for all staff}@right', 'main .form-check{Required for these roles}', 'main label{Keep the audit log}', 'main button.btn-primary{Save}')],
 	['settings-history', `${A}/settings/history`, m('main th{When}@after', 'main th{Change}@after', 'main th{Details}@after', 'main th{By}@after')],
 	['settings-audit', `${A}/settings/audit`, m('main label{From}', 'main label{Action starts with}', 'main label{By}', 'main a.btn{Export CSV}', 'main th{Action}@after', 'main button{Details}')],
 	['settings-notifications', `${A}/settings/notifications`, m('main label{Store admin e-mail}', 'main .form-check{Send SMS}', 'main .form-check{Send WhatsApp}', 'main label{Quiet hours from}', 'main label{Send staff digests}', 'main button.btn-primary{Save}', 'main h2{Held-back addresses}')],

@@ -1,0 +1,41 @@
+---
+title: History
+description: Every change to your store's settings, design, pages and menus, with who made it.
+sidebar:
+  order: 8
+---
+
+import ScreenInfo from '../../../../components/ScreenInfo.astro';
+import Shot from '../../../../components/Shot.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+<ScreenInfo where="Store → Settings → History" who="Store owners" permission="settings.view" time="A glance" />
+
+## What this screen is for
+
+**History** lists the changes made to how your store is set up: its settings, Locations, design, pages, menus, redirects, media and integrations. Each row says when it happened, what changed and who did it.
+
+<Shot src="store/settings-history.png" alt="Settings, History tab: a table with When, Change, Details and By columns, listing Locations added and the languages being updated." caption="History." />
+
+<ol class="cg-callouts">
+	<li><strong>When</strong> the change was made, in your store's time zone.</li>
+	<li><strong>Change</strong>: what happened, such as <em>Address added</em>.</li>
+	<li><strong>Details</strong>: what it was about, such as the Location's name.</li>
+	<li><strong>By</strong>: who made it. <em>system</em> means the store did it itself, for example when the store was set up.</li>
+</ol>
+
+## Example record
+
+> **Demo Home & Living**'s history starts with its three Locations being added (*Main showroom*, *Bhiwandi warehouse*, *Bengaluru store*) and its languages being set, all **by system** when the demo store was made.
+
+## Where it is useful
+
+- **"Who changed this?"**: when a setting isn't what you expect.
+
+## Good to know
+
+- History shows setup changes only. Sign-ins, orders and customer records are in the [Audit log](/store/settings/09-audit/).
+
+## Related screens
+
+- [Audit log](/store/settings/09-audit/)

@@ -1,0 +1,51 @@
+---
+title: Checkout settings
+description: How shoppers check out and pay, order numbers, and cart reminders.
+sidebar:
+  order: 4
+---
+
+import ScreenInfo from '../../../../components/ScreenInfo.astro';
+import Shot from '../../../../components/Shot.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+<ScreenInfo where="Sales → Checkout settings" who="Store owners" permission="checkout.manage" time="5 minutes" />
+
+## What this screen is for
+
+**Checkout settings** decide how shoppers check out: with or without an account, which ways to pay are offered, how order numbers look, and whether the store reminds shoppers who left a full cart.
+
+<Shot src="store/sales-checkout-settings.png" alt="Checkout settings: Checkout, Payment, Online payment and Abandoned-cart reminders sections, with a Save button at the bottom." caption="Checkout settings." />
+
+<ol class="cg-callouts">
+	<li><strong>Shoppers can check out without an account</strong> (guest checkout). Under it, a <strong>terms page</strong> shoppers must accept.</li>
+	<li><strong>Order number prefix</strong>: up to 8 letters, numbers or dashes before each order number. <strong>Send new orders to</strong>: an email address that gets each new order.</li>
+	<li><strong>Bank transfer</strong>, with the bank details shoppers see after ordering.</li>
+	<li><strong>Cash on delivery</strong>, <strong>Pay when collecting in store</strong>, and <strong>On account</strong> for dealers with approved credit.</li>
+	<li><strong>Offer "Pay online" at checkout</strong>, and how long an unpaid online order waits before it's cancelled.</li>
+	<li><strong>Send cart reminders</strong>: after how many hours without activity, and a second reminder after 24 hours.</li>
+	<li><strong>Save</strong> saves the settings.</li>
+</ol>
+
+## Example record
+
+> **Demo Home & Living** lets shoppers check out as guests. It offers **Bank transfer** (to *Example Bank, account 000123456789, IFSC EXMP0000001*, with the order number as the reference), **Cash on delivery**, **Pay when collecting in store** and **On account** for dealers. Cart reminders go out after **4 hours**.
+
+## Where it is useful
+
+- **Opening the shop:** choose the ways to pay you accept.
+- **Fewer lost sales:** cart reminders bring shoppers back to finish their order.
+
+## Good to know
+
+<Aside type="caution">
+**Pay online** only works once a payment gateway (Razorpay) is set up and tested in **Settings → Integrations**. Until then, don't rely on it.
+</Aside>
+
+- Cart reminders go only to customers who agreed to marketing emails, and to guests who ticked "remind me". Every reminder has an unsubscribe link.
+- When an unpaid online order is cancelled, its stock and discount uses are given back.
+
+## Related screens
+
+- [Shipping](/store/sales/03-shipping/)
+- [Orders](/store/sales/01-orders/)

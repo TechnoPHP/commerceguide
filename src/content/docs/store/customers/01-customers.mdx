@@ -1,0 +1,49 @@
+---
+title: Customers
+description: Everyone with an account in your shop, and the dealers among them.
+sidebar:
+  order: 1
+---
+
+import ScreenInfo from '../../../../components/ScreenInfo.astro';
+import Shot from '../../../../components/Shot.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+<ScreenInfo where="Customers → Customers" who="Store owners and customer staff" permission="customers.view" time="A glance" />
+
+## What this screen is for
+
+**Customers** lists the shoppers who made an account in your shop, and your dealers (business customers with their own prices). Find one by name, email, phone or company, and open them to see their details and orders.
+
+<Shot src="store/customers-list.png" alt="Customers: a search box, filters for status and for retail and dealers, and the list of customers with their company, group, status and the date they joined." caption="Customers." />
+
+<ol class="cg-callouts">
+	<li><strong>Search</strong> by name, email, phone or company.</li>
+	<li><strong>Status</strong>: <em>Active</em>, <em>Email not confirmed</em> or <em>Disabled</em>.</li>
+	<li><strong>Retail and dealers</strong>, <em>Retail only</em> or <em>Dealers only</em>.</li>
+	<li><strong>Group</strong>: the customer group, which price lists and discounts can target.</li>
+	<li><strong>Status</strong> of each account.</li>
+</ol>
+
+## Example record
+
+> **Demo Home & Living** has six customers, all retail, such as **Priya Sharma** in Mumbai and **Arjun Mehta** in Hyderabad.
+
+## Where it is useful
+
+- **A customer calls:** find them by phone and open their orders.
+- **Dealers:** filter **Dealers only** to see your business customers.
+
+## Good to know
+
+<Aside>
+Guests who check out without an account aren't listed here. Their orders are still in [Orders](/store/sales/01-orders/).
+</Aside>
+
+- Searches are recorded in the audit log, without what was searched for.
+- Dealers, dealer applications, quotes and customer groups have their own screens in the **Customers** menu.
+
+## Related screens
+
+- [A customer](/store/customers/02-customer/)
+- [Orders](/store/sales/01-orders/)

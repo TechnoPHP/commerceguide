@@ -1,0 +1,51 @@
+---
+title: A customer
+description: One customer's details, orders, addresses, marketing consent and notes.
+sidebar:
+  order: 2
+---
+
+import ScreenInfo from '../../../../components/ScreenInfo.astro';
+import Shot from '../../../../components/Shot.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+<ScreenInfo where="Customers → Customers → a customer" who="Store owners and customer staff" permission="customers.view (customers.manage to change)" time="A minute" />
+
+## What this screen is for
+
+One customer: their contact details, group, orders, addresses and marketing consent, and notes your team keeps about them. From here you can also help with their account: send a password reset, or disable it.
+
+<Shot src="store/customers-customer.png" alt="Customer Arjun Mehta: Active, with Send password reset, Disable and Edit buttons; Details with email, phone, group, tags, orders and last sign-in; Addresses; Marketing consent; Dealer company with Make this customer a dealer; and Notes." caption="A customer." />
+
+<ol class="cg-callouts">
+	<li><strong>Edit</strong>: first and last name, phone, customer group, tags and marketing consent.</li>
+	<li><strong>Send password reset</strong> emails the customer a link to choose a new password. If they haven't confirmed their email, <strong>Resend confirmation</strong> is here as well.</li>
+	<li><strong>Disable</strong> stops the account and signs it out everywhere. <strong>Enable</strong> turns it back on.</li>
+	<li><strong>Addresses</strong> the customer saved, with their default shipping and billing addresses.</li>
+	<li><strong>Marketing consent</strong>: whether they agreed to marketing emails and text messages. Change it with <strong>Edit</strong>; changes are recorded with your name.</li>
+	<li><strong>Make this customer a dealer</strong>: give them a dealer company and a dealer group.</li>
+	<li><strong>Notes</strong>: write a note for your team and select <strong>Add note</strong>. Customers never see notes.</li>
+</ol>
+
+## Example record
+
+> **Arjun Mehta** (arjun.mehta@example.com, +91 98765 01006) is a retail customer with **1 order**, 2026-000006 for 15,998.00 INR. He hasn't saved an address in his account and hasn't agreed to marketing.
+
+## Where it is useful
+
+- **A customer can't sign in:** **Send password reset**.
+- **A business customer:** **Make this customer a dealer** for dealer prices.
+- **Keeping context:** a note such as "prefers delivery after 6 pm".
+
+## Good to know
+
+<Aside type="caution">
+Only change marketing consent when the customer asked you to. The change is recorded with your name.
+</Aside>
+
+- You never see or set a customer's password. They choose it with the reset link.
+
+## Related screens
+
+- [Customers](/store/customers/01-customers/)
+- [An order](/store/sales/02-order/)

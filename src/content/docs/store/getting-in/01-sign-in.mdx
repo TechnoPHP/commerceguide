@@ -1,0 +1,56 @@
+---
+title: Sign in to the store admin
+description: Sign in to your store's admin with your email and password, and a code from your phone if two-step login is on.
+sidebar:
+  order: 1
+---
+
+import ScreenInfo from '../../../../components/ScreenInfo.astro';
+import Shot from '../../../../components/Shot.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+<ScreenInfo where="your store's address + /admin, for example demohome.yourplatform.example/admin" who="Store owners and staff" time="Under a minute" />
+
+## What this screen is for
+
+The **store admin** is where you and your staff run the shop. Each store has its own admin at its own address, and its own accounts: your Enroll sign-in doesn't work here. From Enroll, use **Open store admin** instead (see [Open the store admin from Enroll](/store/getting-in/04-open-from-enroll/)).
+
+<Shot src="store/store-sign-in.png" alt="Sign in to the store admin: Email and Password fields, a Sign in button and a Forgot your password? link." caption="Sign in to the store admin." />
+
+<ol class="cg-callouts">
+	<li><strong>Email</strong>: the address your invitation was sent to.</li>
+	<li><strong>Password</strong>: the one you chose when you accepted the invitation.</li>
+	<li><strong>Sign in</strong> opens the admin's dashboard.</li>
+	<li><strong>Forgot your password?</strong> sends you a link to choose a new one (see <a href="/store/getting-in/02-forgot-password/">Forgot your password</a>).</li>
+</ol>
+
+## Steps
+
+1. Open your store's address with `/admin` at the end, for example `demohome.yourplatform.example/admin`.
+2. Enter your **Email** and **Password**.
+3. Select **Sign in**.
+4. If two-step login is on for you, enter the **6-digit code** from your authenticator app. If you've lost your phone, select **Lost your phone? Use a recovery code** and enter one of your recovery codes; each works once.
+
+## Example record
+
+> Asha signs in as `asha.owner@example.com`. Two-step login is off for her, so the dashboard of **Demo Home & Living** opens straight away, with *Asha Demo, Super Admin (Owner)* at the top right.
+
+## Where it is useful
+
+- **Every working day**, for you and each member of staff, each with their own account.
+- **A new computer or browser:** sign in again; the admin remembers you only in the browser you used.
+
+## Good to know
+
+<Aside>
+After several wrong tries, the admin says **Too many attempts. Please wait a few minutes and try again.** Wait, then try again, or reset your password.
+</Aside>
+
+- Your store can require two-step login for everyone or for some roles (Settings → Security). If it does and you haven't set it up yet, the admin asks you to set it up before you can carry on.
+- To sign out, open the menu under your name at the top right and select **Sign out**.
+
+## Related screens
+
+- [Forgot your password](/store/getting-in/02-forgot-password/)
+- [Two-step login](/store/getting-in/06-two-step-login/)
+- [The dashboard](/store/home/01-dashboard/)

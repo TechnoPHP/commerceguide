@@ -1,0 +1,57 @@
+---
+title: Two-step login
+description: Ask for a code from your phone after your password, so a stolen password alone can't open your admin.
+sidebar:
+  order: 6
+---
+
+import ScreenInfo from '../../../../components/ScreenInfo.astro';
+import Shot from '../../../../components/Shot.astro';
+import { Aside, Steps } from '@astrojs/starlight/components';
+
+<ScreenInfo where="Your name at the top right → Two-step login" who="Everyone who signs in to the store admin" time="5 minutes" />
+
+## What this screen is for
+
+**Two-step login** asks for a 6-digit code from an authenticator app after your password: for example Google Authenticator, Microsoft Authenticator or 1Password. Someone who learns your password still can't sign in without your phone.
+
+<Shot src="store/account-two-step.png" alt="Two-step login: a short explanation, the status off, and a Set up two-step login button." caption="Two-step login, still off." />
+
+<ol class="cg-callouts">
+	<li><strong>Set up two-step login</strong> starts the setup.</li>
+</ol>
+
+## Steps
+
+<Steps>
+
+1. Select your name at the top right, then **Two-step login**.
+2. Select **Set up two-step login**. A QR code appears.
+3. In your authenticator app, add an account and scan the QR code. If you can't scan it, type the key shown under it into the app.
+4. Enter the **6-digit code** the app shows and select **Turn on**.
+5. The screen shows your **recovery codes**. Save them somewhere safe, not on your phone, then select **I have saved them**. They aren't shown again.
+
+</Steps>
+
+## Example record
+
+> Asha turns on two-step login with Microsoft Authenticator on her phone. She prints her recovery codes and keeps them in the office safe. From now on, after her password the admin asks for the code from her phone.
+
+## Where it is useful
+
+- **The owner's account**, which can do everything in the store.
+- **Staff who handle money or customers' details.** The owner can make it required for them (Settings → Security).
+
+## Good to know
+
+<Aside type="caution">
+Each recovery code signs you in **once** if you lose your phone. If you've used most of them, enter a code from your app on this screen and select **New recovery codes**: the old ones stop working.
+</Aside>
+
+- If your store requires two-step login for your role, you can't turn it off, and the admin asks you to set it up before you can carry on.
+- To turn it off (when it isn't required), enter a code from your app on this screen and select **Turn off**.
+
+## Related screens
+
+- [Sign in](/store/getting-in/01-sign-in/)
+- [Settings → Security](/store/settings/07-security/)
