@@ -108,3 +108,9 @@ What the pictures will show:
   - The session cookie came back `secure`, which the browser drops on `http://`. A password sign-in's cookie isn't `secure`.
 - **Found: store-app CR-16** (waiting for answers). The development `.env` loader skips the file when another Apache thread already put the values in the shared environment. PHP removes them when that other request ends, so `/auth/sso` lost `APP_ENV` and took itself for production. It's the same family as CR-12.
 - The guide's page [Open from Enroll](../src/content/docs/store/getting-in/04-open-from-enroll.mdx) describes the intended behaviour. It's checked again after CR-16, before the CG-C record.
+- **After CR-16** (approved Q1 (a), implemented in the store app; waiting for its commit): the same check, 3 runs out of 3. The SSO cookie is no longer `secure`, and the owner lands on the store's dashboard (*Demo Home & Living*), signed in.
+  - The page now says the store admin opens **in the same tab**: Enroll's form has no `target`, and the check stayed in one tab. Its two-step note is right: `/auth/sso` asks for the code when two-step login is on.
+- **Recipes.** The plan's five recipes had not been written. They are now the store's [Common tasks](../src/content/docs/store/common-tasks.mdx) page, made from the steps already checked on each screen's page: add your first product, receive stock at a Location, fulfil an order, handle a return and refund, invite your staff. The "Store owner" role page links to it.
+- **The store's landing page** said the screens came in later parts. It now lists the sections written so far and what comes later.
+- **README:** the `shots:store-owner` and `shots:store` commands, their options and settings, and what the store scripts may press.
+- **Checks:** build 78 pages, 0 broken links, no "Shopify" on any page.
