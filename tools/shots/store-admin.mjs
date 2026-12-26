@@ -27,7 +27,7 @@ const firstLink = (list, pattern) => async (page) => {
 	if (!href) throw new Error(`No record link like ${pattern} on ${list}`);
 	return href;
 };
-const uuid = '[0-9a-f]{32}$';
+const uuid = '[0-9a-f-]{32,36}$';
 
 const screens = [
 	['home-dashboard', `${A}`],
@@ -82,6 +82,16 @@ async function open(p, path) {
 const browser = await storeBrowser();
 page = await (await browser.newContext({ viewport: { width: 1440, height: 900 } })).newPage();
 const failed = [];
+// A screen that says "Something went wrong" has a request behind it: name it (path and status only).
+page.on('response', async (r) => {
+	const path = new URL(r.url()).pathname;
+	if (!path.startsWith('/api/') || path.endsWith('/auth/me')) return;
+	const type = r.headers()['content-type'] ?? '';
+	if (r.status() >= 400 || !type.includes('json')) {
+		const body = (await r.text().catch(() => '')).replace(/\s+/g, ' ').slice(0, 160);
+		console.warn(`api ${r.status()} ${path} [${type}] ${body}`);
+	}
+});
 try {
 	await signInOwner(page);
 	for (const [name, where, options = {}] of screens) {
