@@ -1,0 +1,60 @@
+---
+title: Orders waiting for a dealer's approval
+description: A dealer company's order that waits for its own approver, and when to approve or reject it yourself.
+sidebar:
+  order: 8
+---
+
+import ScreenInfo from '../../../../components/ScreenInfo.astro';
+import Shot from '../../../../components/Shot.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+<ScreenInfo where="Sales → Orders → an order On hold: waiting for company approval" who="Store owners and order staff" permission="orders.view (orders.manage to approve or reject)" module="Customers and B2B" time="A minute" />
+
+## What this screen is for
+
+A dealer company can ask that some of its buyers' orders are approved inside the company first, for example every order from 25,000. These levels are set by the company's Admins in their account, by your staff on the [dealer page](/store/b2b/02-dealer/), or by default in [B2B approvals](/store/b2b/07-b2b-approvals/).
+
+Such an order reaches you **On hold: waiting for company approval**. The stock is reserved, but don't pack it or chase payment yet. When the company's approver approves, the order opens by itself. If they reject it, it is cancelled and the stock is released.
+
+<Shot src="store/sales-order-held.png" alt="Order 2026-000012, On hold: waiting for company approval, Unpaid, Not shipped, with Approve, Reject, Record payment, Adjust, Edit details and Cancel order buttons. Lines: 6 Cane Dining Chairs at the trade price 4599.00 and an Oslo Coffee Table at 10999.00, total 38593.00 INR. On the right: the customer Kabir Rao of Kaveri Interiors (example), delivery, payment by bank transfer, an Approval card showing 1. Orders from 25,000 — waiting, and the customer's note." caption="An order waiting for the dealer company's approval." />
+
+<ol class="cg-callouts">
+	<li><strong>On hold: waiting for company approval</strong>. Filter for these orders in <a href="/store/sales/01-orders/">Orders</a> with <em>On hold: waiting for company approval</em>.</li>
+	<li><strong>Approve</strong> opens the order now, on the company's behalf.</li>
+	<li><strong>Reject</strong> cancels it. You must give a reason, which the buyer sees.</li>
+	<li><strong>Approval</strong>: each level the order needs and where it stands (<em>waiting</em>, or who approved it).</li>
+	<li><strong>Customer</strong>: the buyer and their company.</li>
+</ol>
+
+## Steps
+
+1. In [Orders](/store/sales/01-orders/), choose **On hold: waiting for company approval** in the hold filter and select **Search**.
+2. Open an order and check the **Approval** card.
+3. Usually, wait. The company's approver decides in their account.
+4. Only if the company asks you to, for example by phone, select **Approve** or **Reject** (with a reason).
+
+## Example record
+
+> Kabir Rao buys for **Kaveri Interiors (example)** as a *Buyer*. The company's orders from 25,000 need its Admin, Arjun Mehta. Kabir's order **2026-000012**, six Cane Dining Chairs and an Oslo Coffee Table for **38,593.00 INR**, waits for Arjun.
+
+## Where it is useful
+
+- **Dealers with several buyers:** the company keeps control of what is spent, and you receive orders that are already agreed.
+- **A call from the company:** "please go ahead with Kabir's order", when Arjun can't sign in.
+
+## Good to know
+
+<Aside type="caution">
+When you approve or reject, it is recorded as your decision, made instead of the company's, and it decides every level at once. Do it only when the company asks you to.
+</Aside>
+
+- The company's approver sees the order in their account, and is reminded after 24 hours. After 72 hours, the next level, or the company's Admins at the last level, may also decide.
+- **Cancel order** also closes the approval request.
+- A buyer can also be held for being over budget or for a new address, if the company has those controls. The Approval card gives the reason.
+
+## Related screens
+
+- [An order](/store/sales/02-order/)
+- [A dealer company](/store/b2b/02-dealer/): its *Purchasing and approvals*
+- [B2B approvals](/store/b2b/07-b2b-approvals/)
