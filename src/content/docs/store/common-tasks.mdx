@@ -1,6 +1,6 @@
 ---
 title: Common tasks
-description: Short recipes for a store's first days, from adding a product to inviting your staff.
+description: Short recipes for running a store, from adding a product to ordering stock from a supplier.
 ---
 
 import { Steps } from '@astrojs/starlight/components';
@@ -69,3 +69,84 @@ More: [A return](/store/sales/06-return/).
 </Steps>
 
 More: [Store admins](/store/settings/11-staff/) and [Roles](/store/settings/12-roles/).
+
+## Give dealers their own prices
+
+<Steps>
+
+1. **Pricing** → **Customer groups** → **Add group**. Name it (for example *Trade*), tick **Dealer / business group** and save.
+2. Select **Members** and add each dealer's customer account.
+3. **Pricing** → **Price lists** → **Add price list**. Choose **Who gets these prices**: *Customer group*, and the group.
+4. Choose a rule, such as *% off the selling price*, or open the list and type each product's price.
+5. Use [Price check](/store/pricing-tax/05-price-check/) to see what a dealer will pay.
+
+</Steps>
+
+More: [Price lists](/store/pricing-tax/01-price-lists/) and [Customer groups](/store/pricing-tax/04-customer-groups/).
+
+## Make a coupon code
+
+<Steps>
+
+1. **Discounts** → **Discounts** → **Add discount**, and choose a type, such as *Amount off the order*.
+2. Enter a **Name**, choose that it's used **with a coupon code**, and type the **Code** (for example *WELCOME5*).
+3. Set the **Value**, and any minimums, dates and limits such as *once per customer*.
+4. Select **Save**. Try it with the [Discount test](/store/promotions-marketing/03-discount-test/).
+
+</Steps>
+
+More: [A discount](/store/promotions-marketing/02-discount/).
+
+## Run a sale campaign
+
+<Steps>
+
+1. Make the sale's discount first: **Discounts** → **Discounts** → **Add discount**, used automatically.
+2. **Promotions** → **Campaigns** → **Add campaign**. Enter a name and the start and end dates.
+3. Open it, add the banner or announcement bar you want, and select **Save campaign**.
+4. Under **Discounts**, choose your discount and select **Add**.
+5. Select **Activate**. It runs from its start date, and its report shows how it did.
+
+</Steps>
+
+More: [A campaign](/store/promotions-marketing/05-campaign/) and [Campaign report](/store/promotions-marketing/06-campaign-report/).
+
+## Add a page to the storefront menu
+
+<Steps>
+
+1. **Online store** → **Pages** → **New page**. Build the page and publish it.
+2. **Online store** → **Menus**, and choose **Main menu** or **Footer menu**.
+3. Select **Add item**, type a label and choose *one of my pages*, then the page.
+4. Move it into place with the arrows and select **Save menu**.
+
+</Steps>
+
+More: [A page](/store/content/03-page/) and [Menus](/store/content/04-menus/).
+
+## Download a report
+
+<Steps>
+
+1. **Reports** → **Reports**, and open the report you need.
+2. Choose the **Date range**, **Group by** and any filters.
+3. Select **CSV**, **Excel** or **PDF**.
+4. A large report is made in the background: find it under **Reports** → **Downloads**. It's kept for 7 days.
+
+</Steps>
+
+More: [A report](/store/reports/02-report/) and [Downloads](/store/reports/04-downloads/).
+
+## Order stock from a supplier
+
+<Steps>
+
+1. **Purchasing** → **Purchase orders** → **New purchase order**. Choose the **Supplier**, where to **Deliver to**, and each product and its quantity. Select **Save purchase order**.
+2. Open it and select **Submit**. Within your approval limit it's approved at once; otherwise someone who can approve purchases selects **Approve**.
+3. Send it to the supplier (use **Print** for a copy) and select **Mark as sent**.
+4. When the goods arrive, enter the good and damaged units on each line and select **Receive goods**.
+5. Record the supplier's invoice under **Purchasing** → **Supplier invoices**.
+
+</Steps>
+
+More: [A purchase order](/store/purchasing/02-purchase-order/) and [Supplier invoices](/store/purchasing/08-supplier-invoices/).
