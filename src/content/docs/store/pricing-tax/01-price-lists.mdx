@@ -15,11 +15,11 @@ import { Aside } from '@astrojs/starlight/components';
 
 A **price list** gives some shoppers other prices than the selling price on the product. It can be for a [customer group](/store/pricing-tax/04-customer-groups/), for one customer, or for everyone (a sale). When several prices apply to a shopper, they always get the lowest.
 
-<Shot src="store/pricing-price-lists.png" alt="Price lists: an Add price list button, and a table with the list Trade prices, for Group: Trade, no rule, 3 products, dates now to no end, status Live, with Edit and Delete buttons." caption="Price lists." />
+<Shot src="store/pricing-price-lists.png" alt="Price lists: an Add price list button, and a table with two lists: Contract KI-2027-01 — Kaveri Interiors (example), for Contract: Kaveri Interiors (example), 8.00 % off the selling price, dated 27/12/2026 to 27/12/2027, Live, Follows its contract; and Trade prices, for Group: Trade, no rule, 3 products, dates now to no end, status Live, with Edit and Delete buttons." caption="Price lists." />
 
 <ol class="cg-callouts">
 	<li><strong>Add price list</strong>: give it a name and choose who gets the prices.</li>
-	<li><strong>For</strong>: <em>Everyone</em>, a customer group, or one customer.</li>
+	<li><strong>For</strong>: <em>Everyone</em>, a customer group, or one customer. A dealer contract's own list says <em>Contract</em>.</li>
 	<li><strong>Rule</strong>: a rule for all products, if the list has one: <em>% off the selling price</em> or <em>Markup % on cost</em>. A dash means the list only has prices entered per product.</li>
 	<li><strong>Dates</strong>: when the list starts and ends. <em>now → no end</em> means it applies from today with no end date.</li>
 	<li><strong>Status</strong>: <em>Live</em>, <em>Scheduled</em> (it starts later) or <em>Ended</em>.</li>
@@ -39,7 +39,7 @@ A **price list** gives some shoppers other prices than the selling price on the 
 
 ## Example record
 
-> Demo Home & Living has one price list, **Trade prices**, for the customer group **Trade**. It has prices for 3 products and no rule, and it's live with no end date.
+> Demo Home & Living has two price lists. **Trade prices**, for the customer group **Trade**, has prices for 3 products and no rule, and it's live with no end date. **Contract KI-2027-01 — Kaveri Interiors (example)** belongs to that dealer's [contract](/store/b2b/02-dealer/): 8 % off the selling price for the contract's year.
 
 ## Where it is useful
 
@@ -54,6 +54,7 @@ A shopper never pays more because of a price list: the lowest price that applies
 </Aside>
 
 - A sale is simply a price list for everyone with dates.
+- A contract's list follows its contract: it is changed from the contract's **Prices** link, and starts and ends with it. It has no **Edit** or **Delete** here.
 - The [Price check](/store/pricing-tax/05-price-check/) shows which price a shopper gets, and why.
 
 ## Related screens
