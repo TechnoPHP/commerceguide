@@ -46,3 +46,32 @@ Plan: [CG-D_PLAN.md](CG-D_PLAN.md).
 **Store app wording seen in the pictures (not changed, reported to the user):** the page builder's Text widget summary shows `&amp;` for "&"; the Reports page says "(the purchasing report of Phase 17)"; some labels say "Location" with a capital L mid-sentence ("Default delivery Location", "From Location").
 
 Committed: `2a492ff`.
+
+### D-4: the pages
+
+- **50 screen pages** in five new sidebar groups after Customers: Pricing and tax (12), Promotions and marketing (14), Content and design (7), Reports (4), Purchasing (13). They have the CG-C layout: the info box, the picture, the numbered callouts, steps, an example from the demo store, where it's useful, good to know, related screens.
+- **Recipes** added to the store's Common tasks: give dealers their own prices, make a coupon code, run a sale campaign, add a page to the storefront menu, download a report, order stock from a supplier.
+- **Glossary:** Campaign, Coupon code, Markup, Purchase order, Requisition, Segment, Supplier invoice, Where you collect tax (nexus).
+- **Role pages:** Store owner and Store staff link to the new areas. Warehouse worker links to receiving a delivery on a purchase order (*Receive goods*).
+- **The store's landing page** lists the new groups. What's left for later parts is now B2B, the warehouse screens, POS, integrations and automations.
+- **CG-C knock-on:** the examples were made to match the new pictures. The dashboard now shows 4 of 9 steps done, 8 orders in the last 7 days and 1 open purchase order, and its callout mentions open purchase orders. Plan and modules now lists three add-ons. Customers and Arjun Mehta's page put him in *Trade*. Orders counts 9 orders. The stock pages stay as they were: the purchase order's delivery went to Bhiwandi, and the counts are at the Main showroom.
+
+**Claims corrected against the store app's code before they went in:**
+
+- The discount statuses (Active, Scheduled, Ended, Used up, Off, Archived) and the page statuses (Published, Changes not published, Scheduled, Draft, Archived).
+- SEO: running the checks needs `seo.view`; the product feed screen needs `seo.manage`.
+- A campaign's announcement bar replaces the layout's own while it's live; its landing page and banner text are as the form has them.
+- Tax calculations: checkout can work out a cart's tax at more than one step, so one cart can have several lines.
+- Tax settings: with no backup rate, checkout is blocked when no rate applies.
+- A requisition becomes draft purchase orders, one per supplier and delivery location.
+- Form messages: **Reply by email** and **Archive**. The email goes to the contact email, or to the support email when that's empty.
+- Supplier invoices: the purchase orders are ticked under **Purchase orders it covers**. A return leaves stock with **Send back (stock leaves)**.
+- The design page's note on where media is kept.
+
+**Build fix:** six page descriptions had a ": " inside and broke the YAML frontmatter. They are now quoted.
+
+**Checks:** build 128 pages, no errors; `npm run check:links` 0 broken; no "Shopify" in `src` or `dist`.
+
+**More store app wording seen (reported to the user):** the dashboard's "Today" card says "1 orders"; the Tax calculations empty state says "(Phase 13)"; the discount's Usage box says "(cart and checkout come in a later phase)"; Check tax starts on the country *US*, not the store's country.
+
+Committed: `1981c1c` (pages and sidebar), `994b54f` (recipes, glossary, roles, landing page, CG-C examples).

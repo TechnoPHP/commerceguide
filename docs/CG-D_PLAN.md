@@ -1,6 +1,6 @@
 # CG-D — Plan: the store's admin, part 2 (pricing, tax, promotions, marketing, content and design, reports, purchasing)
 
-**Status:** planned 2026-12-27. **Approved 2026-12-27** ("approved": the (a) answer to every question: Q1 (a) the Procurement add-on and purchasing in CG-D; Q2 (a) GST in the demo store; Q3 (a) demo data through store app CR-17; Q4 (a) one part). Work is logged in [CG-D_LOG.md](CG-D_LOG.md). Part of [PLAN.md](PLAN.md) §C8. CG-C is done ([CG-C_RECORD.md](CG-C_RECORD.md)).
+**Status:** planned 2026-12-27. **Implemented 2026-12-27**: see [CG-D_RECORD.md](CG-D_RECORD.md). **Approved 2026-12-27** ("approved": the (a) answer to every question: Q1 (a) the Procurement add-on and purchasing in CG-D; Q2 (a) GST in the demo store; Q3 (a) demo data through store app CR-17; Q4 (a) one part). Work is logged in [CG-D_LOG.md](CG-D_LOG.md). Part of [PLAN.md](PLAN.md) §C8. CG-C is done ([CG-C_RECORD.md](CG-C_RECORD.md)).
 
 ## 1. What CG-D covers (found in the store app's admin, `frontend/src/app/routes.tsx` and `navigation.ts`)
 
