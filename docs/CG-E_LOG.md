@@ -53,3 +53,32 @@ Plan: [CG-E_PLAN.md](CG-E_PLAN.md).
 5. Price lists: the contract's list shows "5:30:00 am" times and ends 27/12/2027 while the contract ends 26/12/2027 (dates kept as midnight UTC, shown in IST). The rule reads "% off the selling price: 8.00 %".
 6. A customer's orders show "Processing" where the orders list says "Open".
 7. The dashboard's recent orders show no customer for counter sales (they are walk-in); "Walk-in" would be clearer.
+
+### E2-0: the add-ons and the demo records (store app CR-20)
+
+- The six add-ons were ticked on the demo store's Edit store → Modules tab in the local Enroll with `shots:enroll-staff --addons-only`, then the store app's registry was resynced. The first run timed out: the script picked a newer local owner from the mail folder. It worked with the demo owner named: `$env:OWNER_EMAIL='asha.owner+my2xxdq4@example.com'` ("Add-ons: 6 added").
+- Store app **CR-20** (committed `8b179a8`, pushed): a fourth part of `bin/cake demo seed`. Bins at the Bhiwandi warehouse (zones A Pick shelves, 32 bins, and B Bulk racks, 8 bins), its stock put away; lots on the Block-Print Cushion Cover (UNKNOWN for each colour, BP-2612 and BP-2701 received and left in Receiving); pick list P-000001 for Arjun's order; 12 months' warranty on the mattress, Vikram's registered, claim WC-000001 requested; a read-only API key whose secret was dropped, and one saved column mapping.
+
+### E2-1 and E2-2: the screenshot script and the pictures
+
+- `tools/shots/store-admin.mjs`: 23 CG-E2 screens with their markers. A new option, `phone`, takes a screen at 390 × 844; the four warehouse-app pictures use it. The script only opens screens; nothing is pressed.
+- `tools/shots/lib.mjs`: the start of a store API key (`sk_…`, which the admin shows to tell keys apart) becomes `sk_Ex4mple7` in pictures.
+- Three runs (an outline pass, the pictures, four retakes), one reset email each.
+- **Markers moved after a look:** the hub's *Off* badge and Lots and serials (the two find boxes).
+- **Retaken knock-on pictures:** stock, transfers, orders and Plan and modules (every module is now in the plan). The order picture took the newest order (a counter sale) instead of 2026-000008: the script now finds that order by its number. That picture and the integrations cards (whose badge marker still lands on the next card; now asked *before* the badge) are retaken in the next hour's run.
+- The only API error in the runs was the expected used invitation (400).
+
+### E2-3: the pages
+
+- **22 screen pages:** Warehouse (8: bins and zones, pick lists, the dashboard, lots and serials, the warehouse screens, pick and pack, putaway and moves, counts and lookups), Sales (3: warranty claims, a claim, registered products), Integrations hub (9) and Settings and team (3: stores, Mailchimp, shipping carriers). Facts come from the store app's own docs (`WAREHOUSE.md`, `RETURNS.md`, `INTEGRATIONS.md`, `STORES.md`) and its screens' code. Button names were checked in the code: *Start the next orders* (makes a list and starts it), *Product received*, *Resolve claim*, *Check for orders now*, *Match listings*, *Make the key*; the API key choices use the app's own names.
+- **Knock-on edits:** Integrations (the add-on cards), Plan and modules (every module in the plan), the store owner and store staff role pages (their "later parts" note was out of date since CG-E1).
+- **Warehouse worker** role page: its screens. **Common tasks:** put stock away in bins; handle a warranty claim. **Glossary:** API key, pick list, putaway, warranty registration, zone; bin, lot and serial number now link to their pages. **Store index:** the new sections; "later part" removed.
+- **Sidebar:** Warehouse after Inventory, Integrations hub after Purchasing.
+- **Checks:** build, 175 pages; links, 0 broken; no "Shopify" in the built site.
+
+**More store issues seen in the pictures** (nothing changed in the store app):
+
+8. Pick lists: a list's status shows as "open" in lower case.
+9. The warehouse app's Pick screen: "1 order(s)".
+10. Registered products: dates are shown as 2026-12-27 while other screens show 27/12/2026, and the *Bought on* box shows mm/dd/yyyy.
+11. The hub's Call log: the Connection filter offers only Zoho Books and Tally, not Zoho CRM, Amazon.in or Flipkart.
