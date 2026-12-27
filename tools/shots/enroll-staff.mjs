@@ -4,7 +4,8 @@
 //   npm run shots:enroll-staff                       the pictures only
 //   npm run shots:enroll-staff -- --explore          plain full-page pictures (no markers) in tools/shots/.explore
 //   npm run shots:enroll-staff -- --review-only      the staff review picture only: the create steps up to Review, never confirmed
-//   npm run shots:enroll-staff -- --addons           give the demo store its two add-ons first (CR-09), then the pictures
+//   npm run shots:enroll-staff -- --addons           give the demo store its add-ons first (CR-09, CG-D), then the pictures
+//   npm run shots:enroll-staff -- --addons-only      the add-ons only, no pictures
 //
 // - Signs in as the local guide staff account (guide.staff@example.com, super-admin). The helper
 //   enroll-helper.php gives it a NEW random password each run, passed only through a pipe: it is never
@@ -13,8 +14,9 @@
 //   with the guide's answers, then "Confirm & create store". No payment is taken. This provisions the store:
 //   one empty folder in the S3 bucket the local Enroll is set to (CG-B: a private test bucket), a store
 //   database on the local MySQL, and an attempt to add its address to the hosts file.
-// - --addons: ticks Inventory and warehouses and Point of sale, with their features, on the demo store's
-//   Edit store -> Modules tab and saves that tab (no invoice; the store app gets the modules with the next push).
+// - --addons: ticks Inventory and warehouses, Point of sale and (CG-D Q1 (a)) Procurement and suppliers, with
+//   their features, on the demo store's Edit store -> Modules tab and saves that tab (no invoice; the store app
+//   gets the modules with the next push, or Enroll's `bin/cake registry resync --store <uuid>`).
 // - The tour only opens screens and tabs: it never presses a save, delete, retry or run button. Every filled field
 //   on the Settings and Server Config tabs shows an example value in the picture, never the local value.
 import { chromium } from 'playwright';
@@ -124,7 +126,8 @@ try {
 		await shot(page, 'staff-create-done.png', ['.badge-primary', '.two-col .card', '.two-col .card:nth-child(2)', '.timeline']);
 	}
 
-	if (process.argv.includes('--addons')) {
+	const ADDONS_ONLY = process.argv.includes('--addons-only');
+	if (process.argv.includes('--addons') || ADDONS_ONLY) {
 		// CR-09 (Q5 (a)): the demo store gets its two add-ons on the team's Edit store -> Modules tab,
 		// with every feature of each, and no invoice. The only save this script presses outside --create-store.
 		await open(page, `/admin/stores?user_id=${helper('owner-id', owner)}`);
@@ -132,7 +135,7 @@ try {
 		await open(page, edit);
 		await page.click('a.tab-link[data-tab="modules"]');
 		let added = 0;
-		for (const name of ['Inventory and warehouses', 'Point of sale']) {
+		for (const name of ['Inventory and warehouses', 'Point of sale', 'Procurement and suppliers']) {
 			const box = page.locator('.tab-panel.is-active label').filter({ hasText: new RegExp(`^\\s*${name}\\s*$`) }).locator('input.module-check');
 			if (!(await box.count())) throw new Error(`No module "${name}" on the Modules tab.`);
 			if (!(await box.isChecked())) { await box.check(); added++; }
@@ -145,6 +148,10 @@ try {
 		await page.waitForLoadState('networkidle');
 		const msg = (await page.locator('.message').allTextContents()).map((t) => t.trim()).join(' | ');
 		console.log(`Add-ons: ${added} added. ${msg}`);
+		if (ADDONS_ONLY) {
+			await browser.close();
+			process.exit(0);
+		}
 	}
 
 	// ---- The read-only tour of the staff screens ----
