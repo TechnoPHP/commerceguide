@@ -1,6 +1,6 @@
 ---
 title: Common tasks
-description: Short recipes for running a store, from adding a product to ordering stock from a supplier.
+description: Short recipes for running a store, from adding a product to selling at the counter.
 ---
 
 import { Steps } from '@astrojs/starlight/components';
@@ -84,6 +84,45 @@ More: [Store admins](/store/settings/11-staff/) and [Roles](/store/settings/12-r
 
 More: [Price lists](/store/pricing-tax/01-price-lists/) and [Customer groups](/store/pricing-tax/04-customer-groups/).
 
+## Make a dealer account
+
+<Steps>
+
+1. If the business applied from your shop, open **Customers** → **Dealer applications** and select the company. Otherwise open the customer's page and select **Make this customer a dealer**.
+2. Read the application, select **Approve** and choose the **Dealer group**. The customer is told by email.
+3. On the company's page, invite the colleagues who buy with them under **People**, and give each a role.
+4. Add a contract under **Contracts** for agreed prices and terms, or select **Request credit terms**. Credit is approved by someone else in **Approvals**.
+
+</Steps>
+
+More: [Dealer applications](/store/b2b/03-applications/) and [A dealer company](/store/b2b/02-dealer/).
+
+## Send a quote
+
+<Steps>
+
+1. Open the dealer's page and select **New quote**, or open a quote the dealer asked for from **Customers** → **Quotes**.
+2. **Add a product** for each item and check the quantities.
+3. Enter each **Quoted price**. Compare it with **Their price** and, if you see it, the margin.
+4. Set **Can be ordered until** and write a **Message to the dealer**.
+5. Select **Save and send**. The dealer accepts it in their account.
+
+</Steps>
+
+More: [A quote](/store/b2b/05-quote/).
+
+## Make dealers' big orders wait for approval
+
+<Steps>
+
+1. **Store** → **Settings** → **B2B approvals** → **Add a level**.
+2. Name it, enter the amount for **Orders above**, tick who approves (the company's Admins or Approvers) and how many are needed.
+3. Select **Save**. A dealer company's orders above that amount now wait for its own approvers, unless the company set its own levels.
+
+</Steps>
+
+More: [B2B approvals](/store/b2b/07-b2b-approvals/). For your own team's approvals, see [Approval settings](/store/approvals/02-approval-settings/).
+
 ## Make a coupon code
 
 <Steps>
@@ -150,3 +189,31 @@ More: [A report](/store/reports/02-report/) and [Downloads](/store/reports/04-do
 </Steps>
 
 More: [A purchase order](/store/purchasing/02-purchase-order/) and [Supplier invoices](/store/purchasing/08-supplier-invoices/).
+
+## Sell at the counter and close the shift
+
+<Steps>
+
+1. **Point of sale** → **Open the POS**. The first time on a device, choose the register.
+2. Enter the cash in the drawer as the **opening float** and select **Open shift**.
+3. Scan or search each product. **Choose** the customer if they have an account.
+4. Select **Pay** (or press <kbd>F4</kbd>), add **Cash**, **Card** or **UPI**, and select **Complete sale**. Print or email the receipt.
+5. At the end of the day, select **Shift**, count the cash, enter **Cash counted** and select **Close shift**.
+
+</Steps>
+
+More: [The till](/store/pos/01-till/) and [A shift](/store/pos/03-shift/).
+
+## Get an email when a big order comes in
+
+<Steps>
+
+1. **Notifications** → **Automations** → **New rule**. Name it, for example *Big order: tell the team*.
+2. **When**: *Orders: Order placed*.
+3. **Add a condition**: *Order total*, *is more than*, and the amount.
+4. Add the action *E-mail the store admins with a permission*, choose the permission (such as *Checkout: Manage orders*), and write the subject and message. Placeholders such as `{{ order.number }}` are filled in.
+5. Tick **Rule is on** and select **Save**. **Try with the last event** shows what it would do.
+
+</Steps>
+
+More: [An automation](/store/notifications/05-automation/).
