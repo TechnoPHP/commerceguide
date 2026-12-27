@@ -1,0 +1,60 @@
+---
+title: A template
+description: Change the wording of one message, preview it, send a test and go back to an earlier version.
+sidebar:
+  order: 3
+---
+
+import ScreenInfo from '../../../../components/ScreenInfo.astro';
+import Shot from '../../../../components/Shot.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+<ScreenInfo where="Notifications → Templates → a message" who="Store owners" permission="notifications.view (notifications.manage to change)" time="A few minutes" />
+
+## What this screen is for
+
+The wording of one message on one channel, in each of your store's languages. **Placeholders** such as `{{ order.number }}` are filled in when the message is sent. Every saved change is kept as a version, and the built-in wording is always there to go back to.
+
+<Shot src="store/notifications-template.png" alt="Order received (E-mail), sent when an order is placed, default wording. Tabs English (default) and Hindi; Send this message ticked; a Subject, Order received {{ order.number }}; a Message with lines such as Thank you for your order {{ order.number }} and Total; Save and Preview buttons; Send a test to this address with Send test. On the right, the placeholders, Versions (no saved versions) and the default wording." caption="A template." />
+
+<ol class="cg-callouts">
+	<li><strong>Language</strong>: a tab for each of your store's languages. Customers who shop in a language get its version.</li>
+	<li><strong>Send this message</strong>: untick it to stop sending this message on this channel.</li>
+	<li><strong>Subject</strong> of the email.</li>
+	<li><strong>Message</strong>: each line is a paragraph. Text between <code>{'{{#if x}}'}</code> and <code>{'{{/if}}'}</code> shows only when <em>x</em> has a value.</li>
+	<li><strong>Preview</strong> with example values.</li>
+	<li><strong>Send a test</strong> to your own address.</li>
+	<li><strong>Placeholders</strong> you can use in this message.</li>
+	<li><strong>Versions</strong>: your saved wordings. <strong>Load</strong> puts an earlier one back in the editor, to save again. Under them is the built-in default wording.</li>
+</ol>
+
+## Steps
+
+1. Choose the language tab.
+2. Change the **Subject** and **Message**. Copy placeholders from the list.
+3. Select **Preview**, then send a test to yourself.
+4. Select **Save**.
+
+## Example record
+
+> **Order received** uses the default wording: "Thank you for your order `{{ order.number }}`", the items and the total. If the customer pays by bank transfer, it adds the payment note; for a dealer order that needs approval, it says so.
+
+## Where it is useful
+
+- **Adding your phone number** or returns policy to the order email.
+- **A Hindi version** for customers who shop in Hindi.
+
+## Good to know
+
+<Aside>
+Without your own wording in a language, customers get the built-in wording, or your default language's.
+</Aside>
+
+- Formats such as <code>| money</code>, <code>| date</code>, <code>| upper</code> and <code>| lower</code> change how a placeholder is shown.
+- **Use the default wording** goes back to the built-in wording and removes your versions of this message.
+- SMS and WhatsApp messages must match the templates approved with your messaging provider.
+
+## Related screens
+
+- [Templates](/store/notifications/02-templates/)
+- [Languages](/store/settings/06-languages/)

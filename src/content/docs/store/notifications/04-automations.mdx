@@ -1,0 +1,43 @@
+---
+title: Automations
+description: Rules that do something by themselves when something happens in your store.
+sidebar:
+  order: 4
+---
+
+import ScreenInfo from '../../../../components/ScreenInfo.astro';
+import Shot from '../../../../components/Shot.astro';
+
+<ScreenInfo where="Notifications → Automations" who="Store owners" permission="automations.manage" time="A glance" />
+
+## What this screen is for
+
+An **automation** is a rule: "when this happens, if these are true, after this wait, do that". For example, when a big order is placed, email the team and tag the order. This list shows every rule, what starts it, how often it ran and whether it is on.
+
+<Shot src="store/notifications-automations.png" alt="Automations, with Notifications and New rule buttons, and a table with one rule, Big order: tell the team, 1 condition and 2 actions, when Order placed, runs 0 done, switched On." caption="Automations." />
+
+<ol class="cg-callouts">
+	<li><strong>New rule</strong>.</li>
+	<li><strong>When</strong>: the event that starts the rule, such as <em>Order placed</em>.</li>
+	<li><strong>Runs</strong>: how many times the rule ran, and any that failed.</li>
+	<li><strong>On</strong>: switch the rule on or off here.</li>
+</ol>
+
+## Steps
+
+1. Select **New rule**, or a rule's name to change it.
+2. Use the switch to turn a rule off for a while.
+
+## Example record
+
+> **Big order: tell the team** runs when an order is placed. It has one condition and two actions, and hasn't run yet.
+
+## Where it is useful
+
+- **Big orders:** tell the team at once.
+- **First orders:** tag the customer for a welcome call.
+
+## Related screens
+
+- [An automation](/store/notifications/05-automation/)
+- [Messages](/store/notifications/01-messages/)

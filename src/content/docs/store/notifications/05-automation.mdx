@@ -1,0 +1,59 @@
+---
+title: An automation
+description: Set what starts a rule, its conditions, the wait and what it does.
+sidebar:
+  order: 5
+---
+
+import ScreenInfo from '../../../../components/ScreenInfo.astro';
+import Shot from '../../../../components/Shot.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+<ScreenInfo where="Notifications → Automations → a rule" who="Store owners" permission="automations.manage" time="A few minutes" />
+
+## What this screen is for
+
+One rule. Choose the event that starts it, add conditions, wait if you want, then choose one or more actions: send an email, SMS or WhatsApp message, email your team, tag the order or customer, put the order on hold for a review, or add a note to the order's timeline.
+
+<Shot src="store/notifications-automation.png" alt="Big order: tell the team. When: Orders: Order placed. Only if: Order total is more than 40000. Wait 0 minutes, not only during business hours. Action 1: E-mail the store admins with a permission, Checkout: Manage orders, subject Big order {{ order.number }}, and a message with the order number and total, with the list of placeholders. Action 2: Tag the order, big order. Rule is on; Save, Try with the last event and Delete; Recent runs: none yet." caption="An automation." />
+
+<ol class="cg-callouts">
+	<li><strong>When</strong>: the event that starts the rule.</li>
+	<li><strong>Field</strong> and <strong>Test</strong> of a condition, such as <em>Order total</em> <em>is more than</em>. <strong>Add a condition</strong> for more; all must be true.</li>
+	<li><strong>Value</strong> the field is tested against.</li>
+	<li><strong>Wait (minutes)</strong> before the actions, and whether to act only during business hours (Monday to Saturday, 09:00 to 18:00 store time).</li>
+	<li><strong>Action 1</strong>: what to do, with its own fields. Placeholders such as <code>{'{{ order.number }}'}</code> work in subjects and messages.</li>
+	<li><strong>Action 2</strong> and more, done in order.</li>
+	<li><strong>Rule is on</strong>.</li>
+	<li><strong>Try with the last event</strong>: shows whether the rule would match the last such event and what it would do, without doing it.</li>
+	<li><strong>Recent runs</strong> of this rule.</li>
+</ol>
+
+## Steps
+
+1. Name the rule and choose **When**.
+2. Add the conditions.
+3. Set the wait, then add the actions and fill in their fields.
+4. Select **Save**, then **Try with the last event** to check it.
+
+## Example record
+
+> **Big order: tell the team**: when an order is placed and its total is more than **40,000**, email the store admins who can manage orders ("Big order `{{ order.number }}`") and tag the order **big order**.
+
+## Where it is useful
+
+- **A thank-you after delivery:** an email a few days later.
+- **Risky orders:** put orders above an amount on hold for a review.
+
+## Good to know
+
+<Aside>
+SMS and WhatsApp actions need those channels set up in [Notification settings](/store/settings/10-notifications/).
+</Aside>
+
+- Rules run from the scheduled task "Send notifications and run automations", every minute.
+
+## Related screens
+
+- [Automations](/store/notifications/04-automations/)
+- [Scheduled tasks](/store/notifications/06-scheduled-tasks/)

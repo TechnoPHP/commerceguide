@@ -1,0 +1,45 @@
+---
+title: Scheduled tasks
+description: The jobs the server runs on a timetable, and when each last ran.
+sidebar:
+  order: 6
+---
+
+import ScreenInfo from '../../../../components/ScreenInfo.astro';
+import Shot from '../../../../components/Shot.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+<ScreenInfo where="Notifications → Scheduled tasks" who="Store owners and whoever looks after the hosting" permission="notifications.view" time="A glance" />
+
+## What this screen is for
+
+Much of your store's work happens on a timetable, on the server: sending messages, cart reminders, price-drop alerts, the low-stock digest, payment checks, report downloads, price list dates, exchange rates and clean-ups. This list shows each task, how often it should run, when it last ran and how it went.
+
+<Shot src="store/notifications-tasks.png" alt="Notifications, Scheduled tasks tab: These run on the server (cron); a task that has not run when it should is shown in red. A table of tasks with their commands, such as Send notifications and run automations, every minute; Abandoned-cart reminders and expiry, every 15 minutes; Low stock and overdue purchase orders, daily at 06:00; Remind approvers and escalate overdue approvals, hourly; Exchange rates from the ECB, daily at 17:00; each last run Never." caption="Scheduled tasks." />
+
+<ol class="cg-callouts">
+	<li><strong>How often</strong> the task should run.</li>
+	<li><strong>Last run</strong>: when it last ran.</li>
+	<li><strong>Result</strong> of that run.</li>
+</ol>
+
+## Example record
+
+> On the demo store, no task has run yet, so each says **Never**. On a live store, they run all the time.
+
+## Where it is useful
+
+- **Messages aren't going out:** check that "Send notifications and run automations" ran in the last minutes.
+
+## Good to know
+
+<Aside type="caution">
+A task that hasn't run when it should is shown in red. Ask your host to check the server's scheduled jobs (cron).
+</Aside>
+
+- Each line shows the command the server runs, for your host.
+
+## Related screens
+
+- [Messages](/store/notifications/01-messages/)
+- [System status](/store/home/03-system/)

@@ -1,0 +1,54 @@
+---
+title: Messages
+description: Every email, SMS and WhatsApp message your store sent, with the ones that failed.
+sidebar:
+  order: 1
+---
+
+import ScreenInfo from '../../../../components/ScreenInfo.astro';
+import Shot from '../../../../components/Shot.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+<ScreenInfo where="Notifications → Messages" who="Store owners and support staff" permission="notifications.view (notifications.manage to send again)" time="A glance" />
+
+## What this screen is for
+
+The **delivery log**: each message your store sent to customers, store admins and suppliers, by email, SMS or WhatsApp, and whether it arrived. When something couldn't be sent, a warning at the top says how many, with **Show failures**.
+
+<Shot src="store/notifications-messages.png" alt="Notifications, Messages tab, with Automations and Settings buttons and the tabs Messages, Templates and Scheduled tasks. Filters for status, channel and recipient with a Search button, and the message No messages: messages to customers, store admins and suppliers show here once they are sent." caption="Messages." />
+
+<ol class="cg-callouts">
+	<li><strong>Automations</strong> and <strong>Settings</strong>: your [automations](/store/notifications/04-automations/) and the [notification settings](/store/settings/10-notifications/).</li>
+	<li><strong>Status</strong>: <em>Waiting</em>, <em>Sending</em>, <em>Sent</em>, <em>Failed</em>, <em>Held back</em> or <em>Cancelled</em>.</li>
+	<li><strong>Channel</strong>: <em>E-mail</em>, <em>SMS</em> or <em>WhatsApp</em>.</li>
+	<li><strong>Recipient</strong>: find the messages sent to one address or phone number.</li>
+</ol>
+
+## Steps
+
+1. Choose a **Status** or **Channel**, or enter a **Recipient**, then select **Search**.
+2. Select a message to see what was sent, to whom and each attempt.
+3. For a failed one, select **Send again**. A message still waiting can be cancelled.
+
+## Example record
+
+> No messages have been sent from the demo store yet, so the log is empty.
+
+## Where it is useful
+
+- **"I never got my order email":** search the customer's address.
+- **After changing the store email:** check for failures.
+
+## Good to know
+
+<Aside>
+*Held back* means the address or number failed three times in a row, so it gets no more messages until you release it in [Settings → Notifications](/store/settings/10-notifications/).
+</Aside>
+
+- Messages go out from the scheduled task "Send notifications and run automations", every minute. See [Scheduled tasks](/store/notifications/06-scheduled-tasks/).
+- Messages that were sent, failed, held back or cancelled are deleted after 180 days.
+
+## Related screens
+
+- [Templates](/store/notifications/02-templates/)
+- [Notification settings](/store/settings/10-notifications/)
