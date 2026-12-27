@@ -1,0 +1,55 @@
+---
+title: Product feed
+description: A Google Merchant Center product feed of your store, and what's missing from it.
+sidebar:
+  order: 10
+---
+
+import ScreenInfo from '../../../../components/ScreenInfo.astro';
+import Shot from '../../../../components/Shot.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+<ScreenInfo where="Marketing → SEO → Product feed" who="Store owners and marketing staff" permission="seo.manage" module="SEO, AI and answers" time="A few minutes, plus setting it up in Merchant Center" />
+
+## What this screen is for
+
+Your store can publish a **product feed**: a file with all your products that Google Merchant Center reads to show them in Google Shopping. This screen turns it on, gives you its address, and tells you what the feed is missing.
+
+<Shot src="store/marketing-feed.png" alt="Product feed tab: Publish a Google Merchant Center product feed turned on; the feed address, ending in token=example-secret-key; Only with the secret key in the address ticked; a Make a new key button; and In the feed: 29 items, 29 without an image, 0 without a brand, 29 without a GTIN, 29 without a Google product category." caption="The product feed. The key in the address is an example." />
+
+<ol class="cg-callouts">
+	<li><strong>Publish a Google Merchant Center product feed</strong>: turn the feed on or off.</li>
+	<li><strong>Feed address</strong>: add it in Merchant Center as a scheduled fetch.</li>
+	<li><strong>Only with the secret key in the address</strong>: only someone with the full address can read the feed. <strong>Make a new key</strong> if the address got out.</li>
+	<li><strong>In the feed</strong>: how many items it has, and how many lack an image, a brand, a barcode (GTIN) or a Google product category.</li>
+</ol>
+
+## Steps
+
+1. Turn on **Publish a Google Merchant Center product feed**.
+2. Copy the **Feed address**.
+3. In Google Merchant Center, add a product source that fetches this address on a schedule.
+4. Fill in what **In the feed** says is missing, on the products and categories.
+
+## Example record
+
+> Demo Home & Living publishes its feed with the secret key. It has **29 items**, one for each variant of every active, visible product. None has an image, a barcode or a Google product category yet.
+
+## Where it is useful
+
+- **Google Shopping** results and ads for your products.
+
+## Good to know
+
+<Aside type="caution">
+Treat the feed address like a password while the secret key is on. If you make a new key, update the address in Merchant Center.
+</Aside>
+
+- Prices in the feed are the prices guests see.
+- Shipping and tax in Google Shopping come from your Merchant Center account settings, not from the feed.
+
+## Related screens
+
+- [SEO and AI settings](/store/promotions-marketing/08-seo-settings/)
+- [A product](/store/catalog/02-product/)
+- [Categories](/store/catalog/03-categories/)

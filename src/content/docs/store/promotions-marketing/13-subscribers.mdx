@@ -1,0 +1,57 @@
+---
+title: Subscribers
+description: The people who agreed to your marketing emails, with double opt-in.
+sidebar:
+  order: 13
+---
+
+import ScreenInfo from '../../../../components/ScreenInfo.astro';
+import Shot from '../../../../components/Shot.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+<ScreenInfo where="Marketing → Subscribers" who="Store owners and marketing staff" permission="marketing.view (marketing.manage to change)" module="Customers and B2B" time="A minute" />
+
+## What this screen is for
+
+Everyone on your newsletter list. Your store uses **double opt-in**: whoever signs up gets an email with a link to confirm, and only confirmed addresses get marketing emails. A customer's "News and offers by e-mail" choice in their account is the same record.
+
+<Shot src="store/marketing-subscribers.png" alt="Subscribers: Export CSV and Marketing settings buttons; an E-mail and Name form with an Add button, an Import CSV box and an Ask legacy subscribers to confirm button; filters; and a table with three subscribers, Meera Kapoor, Ananya Iyer and Priya Sharma, all Subscribed, source Customer account, since 27/12/2026, each with Unsubscribe." caption="Subscribers." />
+
+<ol class="cg-callouts">
+	<li><strong>Export CSV</strong>: the list as a spreadsheet file.</li>
+	<li><strong>Add</strong> one person by email and name. They get an email to confirm.</li>
+	<li><strong>Import CSV</strong>: many people at once (email, name). Each gets an email to confirm.</li>
+	<li><strong>Filter</strong> by status, or show only older single opt-in addresses.</li>
+	<li><strong>Status</strong>: <em>Waiting for confirmation</em>, <em>Subscribed</em>, <em>Unsubscribed</em> or <em>Bounced</em>.</li>
+	<li><strong>Source</strong>: how they joined, such as from their customer account.</li>
+	<li><strong>Subscribed</strong>: confirmed. <strong>Unsubscribe</strong> takes them off the list.</li>
+</ol>
+
+## Steps
+
+1. To add someone, enter their **E-mail** (and name) and select **Add**.
+2. To add a list, choose a CSV file in **Import CSV**.
+3. They stay **Waiting for confirmation** until they select the link in the email.
+
+## Example record
+
+> Demo Home & Living has **3 subscribers**: Meera Kapoor, Ananya Iyer and Priya Sharma, who agreed in their customer accounts.
+
+## Where it is useful
+
+- **A sign-up list from a shop event:** import it, and each person confirms by email.
+- **Someone asks to be taken off:** select **Unsubscribe**.
+
+## Good to know
+
+<Aside type="caution">
+Add only people who asked to get your emails. Everyone you add or import is emailed a confirmation link.
+</Aside>
+
+- **Ask legacy subscribers to confirm** emails a confirmation link to addresses that joined without double opt-in. They stay waiting until they confirm.
+
+## Related screens
+
+- [Marketing settings](/store/promotions-marketing/14-marketing-settings/)
+- [Segments](/store/promotions-marketing/11-segments/)
+- [A customer](/store/customers/02-customer/)

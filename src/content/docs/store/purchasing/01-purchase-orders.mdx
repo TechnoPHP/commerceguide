@@ -1,0 +1,58 @@
+---
+title: Purchase orders
+description: The stock you order from your suppliers, from draft to received.
+sidebar:
+  order: 1
+---
+
+import ScreenInfo from '../../../../components/ScreenInfo.astro';
+import Shot from '../../../../components/Shot.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+<ScreenInfo where="Purchasing → Purchase orders" who="Store owners and buyers" permission="procurement.view (procurement.manage to create and change)" module="Procurement and suppliers (an add-on)" time="A minute" />
+
+## What this screen is for
+
+A **purchase order** is what you order from a supplier: which products, how many, at what cost, delivered where and when. The store follows it from draft, through approval and sending, to the goods arriving in your stock.
+
+<Shot src="store/purchasing-orders.png" alt="Purchase orders: a New purchase order button; filters Status (Open), a search by number or reference, and Overdue (Any); and a table with PO-000002 from Teak Craft Industries (example), expected 2027-01-17, 55000.00, Draft, and PO-000001 from Jaipur Textile Works (example), expected 2027-01-03, 21000.00, Partly received, both to the Bhiwandi warehouse." caption="Purchase orders." />
+
+<ol class="cg-callouts">
+	<li><strong>New purchase order</strong> (see <a href="/store/purchasing/03-new-purchase-order/">New purchase order</a>).</li>
+	<li><strong>Status</strong>: open orders, or one status.</li>
+	<li><strong>Overdue</strong>: only orders past their expected date.</li>
+	<li><strong>Expected</strong>: when the goods should arrive.</li>
+	<li><strong>Partly received</strong>: some of the goods have arrived.</li>
+	<li><strong>Draft</strong>: not submitted yet.</li>
+</ol>
+
+The statuses, in order: *Draft*, *Waiting for approval*, *Approved*, *Sent*, *Partly received*, *Received*. An order can also be *Closed short* (the rest won't come) or *Cancelled*.
+
+## Steps
+
+1. Select **New purchase order** and fill it in.
+2. **Submit** it. Within your [approval limit](/store/purchasing/13-procurement-settings/) it's approved at once; above it, someone with *Approve purchases* approves it.
+3. Send it to the supplier: **E-mail to supplier**, or **Mark as sent** if you sent it another way.
+4. When the goods arrive, open the order and **Receive goods**.
+
+## Example record
+
+> Demo Home & Living has two open purchase orders for its Bhiwandi warehouse: **PO-000001** from Jaipur Textile Works for 21,000.00, partly received, and **PO-000002** from Teak Craft Industries for 55,000.00, still a draft.
+
+## Where it is useful
+
+- **Restocking** before you run out.
+- **Chasing suppliers**: filter by **Overdue**.
+
+## Good to know
+
+<Aside>
+Once an order is sent, what's still to come counts as **incoming** stock at the delivery location, so you can see what's on its way.
+</Aside>
+
+## Related screens
+
+- [A purchase order](/store/purchasing/02-purchase-order/)
+- [New purchase order](/store/purchasing/03-new-purchase-order/)
+- [Requisitions](/store/purchasing/04-requisitions/)
+- [Stock levels](/store/inventory/01-stock/)

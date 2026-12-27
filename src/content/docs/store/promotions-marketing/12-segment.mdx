@@ -1,0 +1,54 @@
+---
+title: A segment
+description: A segment's rules, who matches them now, and exporting its email addresses.
+sidebar:
+  order: 12
+---
+
+import ScreenInfo from '../../../../components/ScreenInfo.astro';
+import Shot from '../../../../components/Shot.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+<ScreenInfo where="Marketing → Segments → a segment" who="Store owners and marketing staff" permission="marketing.view (marketing.manage to change)" module="Customers and B2B" time="A few minutes" />
+
+## What this screen is for
+
+The rules of one segment and who matches them. A customer is in the segment when they match **all** of its conditions.
+
+<Shot src="store/marketing-segment.png" alt="The segment Repeat buyers: Name and Description; Customers who match all of these, with the condition Number of orders, at least 2; Add a condition with Customer group and an Add button; 2 customers match, 1 subscribed to e-mail, for example two example.com addresses; and Save segment, Export subscribed (CSV), Export everyone and Delete buttons." caption="A segment." />
+
+<ol class="cg-callouts">
+	<li><strong>Name</strong> and <strong>Description</strong>.</li>
+	<li><strong>Customers who match all of these</strong>: the conditions.</li>
+	<li>A condition, such as <strong>Number of orders</strong>: at least 2.</li>
+	<li><strong>Add a condition</strong>: choose the kind and select <strong>Add</strong>.</li>
+	<li><strong>Save segment</strong>.</li>
+	<li><strong>Export subscribed (CSV)</strong>: the matching customers who agreed to marketing emails. <strong>Export everyone</strong> exports them all.</li>
+</ol>
+
+## Steps
+
+1. Enter a **Name**.
+2. In **Add a condition**, choose a kind and select **Add**. The kinds are customer group, tags, retail or dealer, number of orders, total spent, last order, first order date, customer since, country or region, email consent, has an open cart, and bought (a product, category or brand).
+3. Fill in the condition. The box below counts who matches now.
+4. Select **Save segment**.
+
+## Example record
+
+> **Repeat buyers** has one condition, **Number of orders** at least 2. **2** customers match, and **1** of them is subscribed to email.
+
+## Where it is useful
+
+- **Lapsed customers:** last order more than 180 days ago.
+- **Big spenders:** total spent of at least 50,000.
+
+## Good to know
+
+<Aside type="caution">
+Email only the people who agreed to it. **Export subscribed** gives you just those.
+</Aside>
+
+## Related screens
+
+- [Segments](/store/promotions-marketing/11-segments/)
+- [Subscribers](/store/promotions-marketing/13-subscribers/)

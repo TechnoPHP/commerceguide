@@ -1,0 +1,52 @@
+---
+title: Purchasing reports
+description: What you ordered, received, were invoiced and returned, per supplier; open orders; supplier performance.
+sidebar:
+  order: 12
+---
+
+import ScreenInfo from '../../../../components/ScreenInfo.astro';
+import Shot from '../../../../components/Shot.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+<ScreenInfo where="Purchasing → Purchasing reports" who="Store owners, buyers and finance staff" permission="procurement.view" module="Procurement and suppliers (an add-on)" time="A minute" />
+
+## What this screen is for
+
+Three reports on your buying: **Purchases by supplier**, **Open and overdue orders**, and **Supplier performance** (on-time delivery, how much of each order arrived, and damage).
+
+<Shot src="store/purchasing-reports.png" alt="Purchasing reports: Report set to Purchases by supplier, From and To dates and a Download CSV button; the period 2026-09-29 to 2026-12-27; and one row, Jaipur Textile Works (example), JTW, ordered 21000.00, received 14000.00, invoiced 14000.00, returned 700.00." caption="Purchasing reports: purchases by supplier." />
+
+<ol class="cg-callouts">
+	<li><strong>Report</strong>: choose one of the three.</li>
+	<li><strong>From</strong> and <strong>To</strong>: the dates. Empty shows the last 90 days.</li>
+	<li><strong>Download CSV</strong>.</li>
+	<li><strong>Ordered</strong>, <strong>received</strong> and <strong>invoiced</strong> per supplier.</li>
+	<li><strong>Returned</strong>: the value sent back.</li>
+</ol>
+
+## Steps
+
+1. Choose the **Report**.
+2. Set the dates, or leave them empty.
+3. Select **Download CSV** to keep it.
+
+## Example record
+
+> In the last 90 days, Demo Home & Living ordered 21,000.00 from Jaipur Textile Works, received 14,000.00, was invoiced 14,000.00 and returned 700.00. The draft order from Teak Craft Industries isn't counted.
+
+## Where it is useful
+
+- **Choosing between suppliers**: **Supplier performance**.
+- **Chasing deliveries**: **Open and overdue orders**.
+
+## Good to know
+
+<Aside>
+The same reports are also in [Reports](/store/reports/01-reports/), under **Procurement**.
+</Aside>
+
+## Related screens
+
+- [Reports](/store/reports/01-reports/)
+- [Purchase orders](/store/purchasing/01-purchase-orders/)

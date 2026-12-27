@@ -1,0 +1,56 @@
+---
+title: New purchase order
+description: 'Order products from a supplier: the supplier, the delivery, the products and their costs.'
+sidebar:
+  order: 3
+---
+
+import ScreenInfo from '../../../../components/ScreenInfo.astro';
+import Shot from '../../../../components/Shot.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+<ScreenInfo where="Purchasing → Purchase orders → New purchase order" who="Store owners and buyers" permission="procurement.manage" module="Procurement and suppliers (an add-on)" time="A few minutes" />
+
+## What this screen is for
+
+The form for a new purchase order, or for changing one before it's sent.
+
+<Shot src="store/purchasing-order-new.png" alt="New purchase order: Supplier (Choose…), Deliver to (Default stock Location), Expected delivery, Supplier reference, Shipping and Other charges; Products with Product 1, Quantity 1, Unit cost 1 and Tax % 1; an Add a product button; Notes for the supplier; and a Save purchase order button." caption="New purchase order." />
+
+<ol class="cg-callouts">
+	<li><strong>Supplier</strong>: who you order from.</li>
+	<li><strong>Deliver to</strong>: the stock location the goods go to.</li>
+	<li><strong>Expected delivery</strong>, the supplier's reference, and any <strong>Shipping</strong> and <strong>Other charges</strong>.</li>
+	<li><strong>Product</strong>: what you order, and the <strong>Quantity</strong>.</li>
+	<li><strong>Unit cost</strong>: leave it empty to use the supplier's cost (or the product's cost). Add the <strong>Tax %</strong> if the supplier charges tax.</li>
+	<li><strong>Add a product</strong>: another line.</li>
+	<li><strong>Save purchase order</strong>: it's saved as a draft.</li>
+</ol>
+
+## Steps
+
+1. Choose the **Supplier** and where to **Deliver to**.
+2. Set the **Expected delivery** date.
+3. Choose each **Product** and its **Quantity**. Select **Add a product** for more lines.
+4. Add **Notes for the supplier** if you need them.
+5. Select **Save purchase order**. Then submit it from the order.
+
+## Example record
+
+> Demo Home & Living's draft **PO-000002** orders 2 Six-Seater Dining Tables from Teak Craft Industries for the Bhiwandi warehouse, expected 17/01/2027.
+
+## Where it is useful
+
+- **Restocking a product line** from its usual supplier.
+
+## Good to know
+
+<Aside>
+A product's suppliers, their codes, costs and pack sizes are set on the product (product editor → Suppliers). The order then fills in the supplier's cost for you.
+</Aside>
+
+## Related screens
+
+- [Purchase orders](/store/purchasing/01-purchase-orders/)
+- [A purchase order](/store/purchasing/02-purchase-order/)
+- [A supplier](/store/purchasing/07-supplier/)

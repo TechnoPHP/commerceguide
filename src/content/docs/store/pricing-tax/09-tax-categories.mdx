@@ -1,0 +1,53 @@
+---
+title: Tax categories
+description: Kinds of products that are taxed differently, such as books or food at a lower rate.
+sidebar:
+  order: 9
+---
+
+import ScreenInfo from '../../../../components/ScreenInfo.astro';
+import Shot from '../../../../components/Shot.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+<ScreenInfo where="Tax → Tax categories" who="Store owners and finance staff" permission="tax.view (tax.manage to change)" module="Tax" time="A minute" />
+
+## What this screen is for
+
+A **tax category** groups products that are taxed the same way. Most stores need only the two that come with the store: **Standard** for products and **Shipping** for shipping charges. Add another when some products have a different rate.
+
+<Shot src="store/tax-categories.png" alt="Tax categories: an Add category button and a table with Standard (Default, Most products.) and Shipping (Shipping charges.), their codes standard and shipping, no provider codes and 0 products, each with Edit." caption="Tax categories." />
+
+<ol class="cg-callouts">
+	<li><strong>Add category</strong>: a name, a code and a description.</li>
+	<li><strong>Default</strong>: the category of products that don't have one set.</li>
+	<li><strong>Provider codes</strong>: codes for a tax provider, if you connect one. Most stores leave this empty.</li>
+	<li><strong>Products</strong>: how many products have this category.</li>
+</ol>
+
+## Steps
+
+1. Select **Add category**, enter a **Name** and a **Code**, and save.
+2. On the [Tax rates](/store/pricing-tax/07-tax-rates/) screen, add a rate that applies to the new category.
+3. Choose the category on each product it's for (on [the product](/store/catalog/02-product/)).
+
+## Example record
+
+> Demo Home & Living uses the two categories that came with the store. All its products are taxed as **Standard**, the default, so each shows **0** products: none has a category of its own.
+
+## Where it is useful
+
+- **A lower rate** for some products, such as books or baby products.
+- **Products with no tax**, with a 0% rate for their category.
+
+## Good to know
+
+<Aside type="caution">
+A category's code can't be changed once it's saved.
+</Aside>
+
+- The default categories for products and for shipping are chosen in [Tax settings](/store/pricing-tax/12-tax-settings/).
+
+## Related screens
+
+- [Tax rates](/store/pricing-tax/07-tax-rates/)
+- [Tax settings](/store/pricing-tax/12-tax-settings/)

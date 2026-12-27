@@ -1,0 +1,57 @@
+---
+title: Customer groups
+description: Put customers in groups, such as trade buyers, to give them their own prices and discounts.
+sidebar:
+  order: 4
+---
+
+import ScreenInfo from '../../../../components/ScreenInfo.astro';
+import Shot from '../../../../components/Shot.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+<ScreenInfo where="Pricing → Customer groups (also under Customers)" who="Store owners and pricing staff" permission="pricing.view (pricing.manage to change)" module="Pricing" time="A minute" />
+
+## What this screen is for
+
+A **customer group** is a set of customer accounts that get the same treatment: a [price list](/store/pricing-tax/01-price-lists/) for the group, or discounts and campaigns aimed at it.
+
+<Shot src="store/pricing-customer-groups.png" alt="Customer groups: an Add group button and a table with the group Trade, its description, the code trade, 1 member, and Members, Edit and Delete buttons." caption="Customer groups." />
+
+<ol class="cg-callouts">
+	<li><strong>Add group</strong>: a name, a code and a description.</li>
+	<li><strong>Code</strong>: lower-case letters, numbers and underscores, made from the name when you leave it empty.</li>
+	<li><strong>Members</strong>: how many customers are in the group.</li>
+	<li><strong>Members</strong> (the button) lists them, and lets you add or remove customers.</li>
+</ol>
+
+## Steps
+
+1. Select **Add group**, enter a **Name** (and a **Description** if you like) and save.
+2. Tick **Dealer / business group** if the group is for business buyers.
+3. Select **Members**, find a customer in **Add a customer** and add them.
+
+You can also choose a customer's group when you edit [the customer](/store/customers/02-customer/).
+
+## Example record
+
+> Demo Home & Living has the group **Trade** (code `trade`): "Interior designers and architects who buy for their clients." Arjun Mehta is its one member, and the group has its own price list, *Trade prices*.
+
+## Where it is useful
+
+- **Trade and wholesale buyers** with their own prices.
+- **Regular customers** you want to aim a discount at.
+
+## Good to know
+
+<Aside type="caution">
+Deleting a group takes its members out of it and deletes the group's price lists.
+</Aside>
+
+- A customer is in one group at a time. Adding them to another group moves them.
+- Discounts don't apply to dealer groups unless the discount allows dealers or is made for that group.
+
+## Related screens
+
+- [Price lists](/store/pricing-tax/01-price-lists/)
+- [A customer](/store/customers/02-customer/)
+- [A discount](/store/promotions-marketing/02-discount/)

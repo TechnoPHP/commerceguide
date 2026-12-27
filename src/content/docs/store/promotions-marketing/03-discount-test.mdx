@@ -1,0 +1,52 @@
+---
+title: Discount test
+description: Build a test cart and see which discounts apply to it, and why others don't.
+sidebar:
+  order: 3
+---
+
+import ScreenInfo from '../../../../components/ScreenInfo.astro';
+import Shot from '../../../../components/Shot.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+<ScreenInfo where="Discounts → Discount test" who="Store owners and marketing staff" permission="discounts.view" module="Discounts and coupons" time="A minute" />
+
+## What this screen is for
+
+Try your discounts before shoppers do. Put products in a test cart, choose a shopper, and the store works out which discounts apply, the total after them, and why any discount was left out.
+
+<Shot src="store/discounts-test.png" alt="Discount test: Cart with a product search and a Find button, The cart is empty; Shopper and checkout with A visitor, A customer group and One customer; Coupon code; Shipping amount; At (empty = now); and a Work out discounts button." caption="Discount test, with an empty cart." />
+
+<ol class="cg-callouts">
+	<li><strong>Cart</strong>: find products and add them.</li>
+	<li><strong>Shopper</strong>: <em>A visitor</em>, <em>A customer group</em> or <em>One customer</em>.</li>
+	<li><strong>Coupon code</strong>, a <strong>shipping amount</strong> and a date, if you need them.</li>
+	<li><strong>Work out discounts</strong> shows the result. Nothing is saved or used up.</li>
+</ol>
+
+## Steps
+
+1. Find a product and add it to the **Cart**. Add more if you like.
+2. Choose the **Shopper**.
+3. Enter a **Coupon code** to try one.
+4. Select **Work out discounts**. The result shows what was **applied** and what was **not applied**, with the reason.
+
+## Example record
+
+> In Demo Home & Living, a cart with a Block-Print Cushion Cover for a visitor would get **Cushion week 15%**. Adding the code **WELCOME5** for a visitor would show it as not applied: codes are for signed-in customers.
+
+## Where it is useful
+
+- **Before a sale starts**, with the date of the sale in **At**.
+- **A customer says their code didn't work:** try it for that customer.
+
+## Good to know
+
+<Aside>
+The test uses real prices and discounts but changes nothing: no code is used up and no order is made.
+</Aside>
+
+## Related screens
+
+- [Discounts](/store/promotions-marketing/01-discounts/)
+- [Price check](/store/pricing-tax/05-price-check/)

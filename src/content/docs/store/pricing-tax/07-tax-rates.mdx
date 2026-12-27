@@ -1,0 +1,60 @@
+---
+title: Tax rates
+description: Enter the taxes you collect, by country and, where needed, state, county, city and district.
+sidebar:
+  order: 7
+---
+
+import ScreenInfo from '../../../../components/ScreenInfo.astro';
+import Shot from '../../../../components/Shot.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+<ScreenInfo where="Tax → Tax rates" who="Store owners and finance staff" permission="tax.view (tax.manage to change)" module="Tax" time="A few minutes per country" />
+
+## What this screen is for
+
+The taxes your store adds to orders. You add a **country** (for example with GST or VAT), then, where your country needs it, its states and their counties, cities and special districts. Every level is added to the ones above it.
+
+<Shot src="store/tax-rates.png" alt="Tax rates: an Add a country button; India, a country, with the question Are there taxes below India answered No; a table with the rate GST 18 % for all products from 2026-04-01, shipping Yes, with Edit and Delete; and an Add a rate button." caption="Tax rates." />
+
+<ol class="cg-callouts">
+	<li><strong>Add a country</strong> to start.</li>
+	<li><strong>The country</strong>, with <strong>Edit</strong> and <strong>Delete</strong>.</li>
+	<li><strong>Are there taxes below</strong> the country (state, county, city or district taxes)? Answer <em>No</em> when the country's rate is all there is.</li>
+	<li><strong>Rate</strong>: its name and percentage, what it <strong>applies to</strong> and its <strong>dates</strong>.</li>
+	<li><strong>Shipping</strong>: whether shipping is taxed at this rate too.</li>
+	<li><strong>Add a rate</strong>: a name (such as GST), a percentage, the products it applies to and, if you want, dates.</li>
+</ol>
+
+## Steps
+
+1. Select **Add a country** and choose it.
+2. Select **Add a rate**. Enter a **Name** (such as *GST*) and the **Rate (%)**.
+3. In **Applies to**, choose *All products*, or a [tax category](/store/pricing-tax/09-tax-categories/) with its own rate.
+4. Tick **Shipping is taxed at this rate** if it is, set **From** and **Until** dates if the rate changes, and save.
+5. Add the country in [Where you collect tax](/store/pricing-tax/08-where-you-collect-tax/), or no tax is added.
+
+## Example record
+
+> Demo Home & Living has **India** with one rate: **GST 18%** on all products from 01/04/2026, shipping included. There are no taxes below India.
+
+## Where it is useful
+
+- **Setting up tax** before your first sale.
+- **A rate change:** add the new rate with a **From** date, and an **Until** date on the old one.
+
+## Good to know
+
+<Aside type="caution">
+You are responsible for your rates being correct and up to date. Ask your accountant which rates apply to you.
+</Aside>
+
+- A rate saved as **Draft (not used)** isn't added to orders.
+- A **backup rate** is used only when tax can't be worked out otherwise, and only if your [tax settings](/store/pricing-tax/12-tax-settings/) allow it.
+- If you answer that there are taxes below a level, an address that matches none of them follows your tax settings instead of being taxed at that level only.
+
+## Related screens
+
+- [Where you collect tax](/store/pricing-tax/08-where-you-collect-tax/)
+- [Tax categories](/store/pricing-tax/09-tax-categories/)
+- [Check tax](/store/pricing-tax/10-check-tax/)

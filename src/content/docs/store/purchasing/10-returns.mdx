@@ -1,0 +1,55 @@
+---
+title: Returns to suppliers
+description: Send goods back to a supplier and record the credit you get for them.
+sidebar:
+  order: 10
+---
+
+import ScreenInfo from '../../../../components/ScreenInfo.astro';
+import Shot from '../../../../components/Shot.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+<ScreenInfo where="Purchasing → Returns to suppliers" who="Store owners, buyers and stock staff" permission="procurement.view (procurement.manage to create)" module="Procurement and suppliers (an add-on)" time="A few minutes" />
+
+## What this screen is for
+
+When goods are faulty or wrong, you send them back to the supplier. A **return to supplier** takes them out of your stock and waits for the supplier's credit note.
+
+<Shot src="store/purchasing-returns.png" alt="Returns to suppliers: a New return form with Supplier, From Location, Product 1, Quantity 1, From 1 (Damaged), Reason 1, a note, Add a product and Create return; and a table with PR-000001 to Jaipur Textile Works (example) from the Bhiwandi warehouse, no credit yet, Sent back." caption="Returns to suppliers." />
+
+<ol class="cg-callouts">
+	<li><strong>New return</strong>: the supplier, the products and quantities.</li>
+	<li><strong>From Location</strong>: where the goods are now.</li>
+	<li><strong>From</strong>: <em>Damaged</em> stock or good stock, and the <strong>Reason</strong>.</li>
+	<li><strong>Create return</strong>: it's saved as a draft. Send it from the return.</li>
+	<li><strong>Credit</strong>: the credit note, once recorded.</li>
+	<li><strong>Status</strong>: <em>Draft</em>, <em>Sent back</em>, <em>Credited</em> or <em>Cancelled</em>.</li>
+</ol>
+
+## Steps
+
+1. Choose the **Supplier** and the **Location** the goods leave from.
+2. Choose each **Product**, the **Quantity**, whether it's from damaged or good stock, and the **Reason**.
+3. Select **Create return**, then open it and select **Send back (stock leaves)**.
+4. When the supplier's credit note arrives, record it on the return.
+
+## Example record
+
+> Demo Home & Living sent back 2 Indigo cushion covers from the Bhiwandi warehouse to Jaipur Textile Works (**PR-000001**): "The print is smudged." It's waiting for the credit.
+
+## Where it is useful
+
+- **Faulty goods** from a delivery.
+- **The wrong product** sent by the supplier.
+
+## Good to know
+
+<Aside>
+Stock leaves when the return is sent, not when it's created. A draft can still be cancelled. Returns don't change the products' average cost.
+</Aside>
+
+## Related screens
+
+- [A return to supplier](/store/purchasing/11-return/)
+- [A purchase order](/store/purchasing/02-purchase-order/)
+- [Stock levels](/store/inventory/01-stock/)

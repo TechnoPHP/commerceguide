@@ -1,0 +1,63 @@
+---
+title: A discount
+description: One discount's value, products, customers, dates, limits and how it combines with others.
+sidebar:
+  order: 2
+---
+
+import ScreenInfo from '../../../../components/ScreenInfo.astro';
+import Shot from '../../../../components/Shot.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+<ScreenInfo where="Discounts → Discounts → a discount" who="Store owners and marketing staff" permission="discounts.view (discounts.manage to change)" module="Discounts and coupons" time="A few minutes" />
+
+## What this screen is for
+
+Everything about one discount: what it takes off, on which products, for whom, when, how often, and whether it can apply together with other discounts.
+
+<Shot src="store/discounts-discount.png" alt="The discount Cushion week 15%, Active, with Duplicate and Delete buttons, and its sections: Basics, Value (15.00 % off), Products (the category Cushions), Minimum requirements, Customers (Everyone), Dates and limits, Combinations and priority, a Save button, and Usage (used 0 times)." caption="A discount." />
+
+<ol class="cg-callouts">
+	<li><strong>Status</strong>, with <strong>Duplicate</strong> (a copy to change) and <strong>Delete</strong>.</li>
+	<li><strong>Basics</strong>: a <strong>Name</strong> for your team, the <strong>Label</strong> shoppers see, <strong>How it is used</strong> (<em>Automatic</em> or <em>With a coupon code</em>) and <strong>Status</strong>.</li>
+	<li><strong>Value</strong>: % off or an amount off, and how much.</li>
+	<li><strong>Products</strong>: what it applies to. Empty means every product. <strong>Except</strong> leaves some out.</li>
+	<li><strong>Minimum requirements</strong>: a minimum amount or quantity, if you want one.</li>
+	<li><strong>Customers</strong>: <em>Everyone</em>, chosen customer groups or chosen customers; groups and customers to leave out; and <strong>First order only</strong>.</li>
+	<li><strong>Dates and limits</strong>: when it starts and ends, and how many times it can be used in all and per customer.</li>
+	<li><strong>Combinations and priority</strong>: whether it can apply together with product, order and shipping discounts.</li>
+	<li><strong>Save</strong> the discount.</li>
+	<li><strong>Usage</strong>: how many times it was used and how much it gave.</li>
+</ol>
+
+## Steps
+
+1. Enter a **Name** and a **Label**, and choose **How it is used**. For a coupon, enter the **Code**.
+2. Set the **Value**.
+3. Choose the **Products** (a product, category, brand or collection), or leave it empty for every product.
+4. Set any **minimums**, the **customers**, the **dates** and the **limits**.
+5. Choose what it **combines with**, and select **Save**.
+
+## Example record
+
+> **Cushion week 15%** is automatic and on: shoppers see "15% off cushions" on everything in the category **Cushions**, for everyone. It combines with shipping discounts. It has no dates of its own: the campaign *Cushion week* decides when it runs.
+
+## Where it is useful
+
+- **A coupon for one use per customer**, such as WELCOME5 with **Uses per customer** set to 1.
+- **A sale on a category** with an end date.
+
+## Good to know
+
+<Aside>
+Two discounts apply together only when each allows the other's kind. When they don't, the one with the higher priority wins, then the one that saves more.
+</Aside>
+
+- Customers in dealer groups don't get a discount unless you tick **Also for dealer / business groups** or choose their group.
+- A discount that has been used can't be deleted: it's archived instead, so its history stays.
+
+## Related screens
+
+- [Discounts](/store/promotions-marketing/01-discounts/)
+- [Discount test](/store/promotions-marketing/03-discount-test/)
+- [A campaign](/store/promotions-marketing/05-campaign/)

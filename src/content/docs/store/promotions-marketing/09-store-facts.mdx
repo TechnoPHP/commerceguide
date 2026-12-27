@@ -1,0 +1,55 @@
+---
+title: Store facts
+description: Your returns, shipping times and customer service, for shoppers, search engines and AI assistants.
+sidebar:
+  order: 9
+---
+
+import ScreenInfo from '../../../../components/ScreenInfo.astro';
+import Shot from '../../../../components/Shot.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+<ScreenInfo where="Marketing → SEO → Store facts" who="Store owners and marketing staff" permission="seo.view (seo.manage to change)" module="SEO, AI and answers" time="A few minutes" />
+
+## What this screen is for
+
+The facts shoppers ask about before they buy: can I return it, how long does shipping take, how do I reach you. Your store adds them to its product pages in the form search engines read, to `llms.txt`, and to the shop assistant's answers.
+
+<Shot src="store/marketing-store-facts.png" alt="Store facts: Returns with Returns accepted, Days to return an item, Return shipping, How items are returned and Return policy page; Shipping with the fewest and most business days; Customer service with Phone, Email and Hours; and a Save button. All are empty or Not set." caption="Store facts, not filled in yet." />
+
+<ol class="cg-callouts">
+	<li><strong>Returns</strong>: whether you accept returns, how many days shoppers have, who pays the return shipping and how items come back.</li>
+	<li><strong>Return policy page</strong>: the page with your full return policy.</li>
+	<li><strong>Shipping</strong>: how many business days orders take to ship, fewest and most.</li>
+	<li><strong>Customer service</strong>: phone, email and hours.</li>
+	<li><strong>Save</strong> the facts.</li>
+</ol>
+
+## Steps
+
+1. Fill in what you're happy to state. Leave anything else empty.
+2. Choose your **Return policy page**, if you have one.
+3. Select **Save**.
+
+## Example record
+
+> Demo Home & Living hasn't filled in its store facts yet: everything is *Not set* or empty.
+
+## Where it is useful
+
+- **Search results** can show your return policy and shipping time next to a product.
+- **AI assistants** can answer "does this store take returns?" correctly.
+
+## Good to know
+
+<Aside>
+State only what is true and what you do. Shoppers and assistants rely on these facts.
+</Aside>
+
+- Your return rules for orders are set in [Return settings](/store/sales/07-return-settings/). Keep the two in step.
+
+## Related screens
+
+- [SEO and AI settings](/store/promotions-marketing/08-seo-settings/)
+- [Return settings](/store/sales/07-return-settings/)
+- [Pages](/store/content/02-pages/)

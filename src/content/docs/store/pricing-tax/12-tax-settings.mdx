@@ -1,0 +1,57 @@
+---
+title: Tax settings
+description: Where tax comes from, what happens when it can't be worked out, and whether your prices include tax.
+sidebar:
+  order: 12
+---
+
+import ScreenInfo from '../../../../components/ScreenInfo.astro';
+import Shot from '../../../../components/Shot.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+<ScreenInfo where="Tax → Tax settings" who="Store owners and finance staff" permission="tax.view (tax.manage to change)" module="Tax" time="A few minutes" />
+
+## What this screen is for
+
+The rules for tax in your whole store: whether tax comes from your own rates or a tax provider, what checkout does when tax can't be worked out reliably, and whether the prices you type include tax.
+
+<Shot src="store/tax-settings.png" alt="Tax settings: Where tax comes from, set to Your tax rates only, with the provider choices greyed out; When tax can't be calculated reliably, set to Use approved backup rates; Other, with Store location None, Default tax category Standard, Tax category of shipping Shipping, My prices include tax ticked; and a Save button." caption="Tax settings." />
+
+<ol class="cg-callouts">
+	<li><strong>Where tax comes from</strong>: <em>Your tax rates only</em>. The other choices need a tax provider, and no provider is connected.</li>
+	<li><strong>When tax can't be calculated reliably</strong>, for example for an address in a city whose local tax you haven't entered: <em>Use approved backup rates</em> (checkout is blocked when none applies), <em>Accept the order and hold it for staff to set the tax</em>, or <em>Block checkout</em>.</li>
+	<li><strong>Store location</strong>: the location whose address is used where tax is worked out by your address (origin sourcing).</li>
+	<li><strong>Default tax category for products</strong>, and the category of shipping charges.</li>
+	<li><strong>My prices include tax</strong>: tick it when the prices you type are what shoppers pay, tax included, as is usual in India.</li>
+	<li><strong>Save</strong> the settings.</li>
+</ol>
+
+## Steps
+
+1. Leave **Where tax comes from** on *Your tax rates only*, unless a tax provider is connected.
+2. Choose what happens **when tax can't be calculated reliably**.
+3. Tick **My prices include tax** if your prices include tax.
+4. Select **Save**. Then try an address in [Check tax](/store/pricing-tax/10-check-tax/).
+
+## Example record
+
+> Demo Home & Living uses **its own tax rates only**, uses **approved backup rates** when tax can't be worked out, and its **prices include tax**: the Sheesham Bed sells for 48,999.00, of which 7,474.42 is GST.
+
+## Where it is useful
+
+- **Setting up tax** for the first time.
+- **Changing to tax-exclusive prices** if you sell mostly to businesses abroad.
+
+## Good to know
+
+<Aside type="caution">
+Changing **My prices include tax** changes what shoppers pay: with it ticked, tax is taken out of your prices; without it, tax is added on top.
+</Aside>
+
+- Tax is never set to zero by itself when it can't be worked out: one of the three choices above always applies.
+
+## Related screens
+
+- [Tax rates](/store/pricing-tax/07-tax-rates/)
+- [Where you collect tax](/store/pricing-tax/08-where-you-collect-tax/)
+- [Check tax](/store/pricing-tax/10-check-tax/)

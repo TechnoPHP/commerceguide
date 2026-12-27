@@ -1,0 +1,56 @@
+---
+title: A report
+description: One report's figures for the dates and filters you choose, with a chart and exports.
+sidebar:
+  order: 2
+---
+
+import ScreenInfo from '../../../../components/ScreenInfo.astro';
+import Shot from '../../../../components/Shot.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+<ScreenInfo where="Reports → Reports → a report" who="Store owners and anyone who follows the figures" permission="reports.view (reports.export to download)" module="Store administration" time="A minute" />
+
+## What this screen is for
+
+One report: its figures for the dates and filters you choose, a chart, and a table with a total row. You can compare with the period before and download it.
+
+<Shot src="store/reports-report.png" alt="The report Sales over time: Date range Last 30 days, Group by Automatic, Channel and Register filters, Compare with the period before, CSV, Excel and PDF buttons, a line chart, and a table by day with orders, units, gross sales, discounts, net sales, shipping, tax, adjustments, total sales, average order value, returns and net after returns, with a total row." caption="A report: Sales over time." />
+
+<ol class="cg-callouts">
+	<li><strong>Date range</strong>: such as the last 30 days, or your own dates.</li>
+	<li><strong>Group by</strong>: day, week or month, or automatic. Some reports have more filters, such as <strong>Channel</strong>.</li>
+	<li><strong>Compare with the period before</strong>: the same length of time just before.</li>
+	<li><strong>CSV</strong>, <strong>Excel</strong> and <strong>PDF</strong>: download the report.</li>
+	<li><strong>The figures</strong>, such as <strong>Net sales</strong>: sales after discounts.</li>
+	<li><strong>Tax</strong>: the tax recorded on the orders.</li>
+</ol>
+
+## Steps
+
+1. Choose the **Date range** and **Group by**.
+2. Set any filters.
+3. Read the chart and the table. Open **How it is calculated** below the table to see what each figure means.
+4. Select **CSV**, **Excel** or **PDF** to download it.
+
+## Example record
+
+> **Sales over time** for 28/11/2026 to 27/12/2026, in Asia/Kolkata time and INR: **8 orders**, 217,408.58 INR net sales, 7,474.42 INR tax, 2,598.00 INR of returns. The 7 orders of 25/12/2026 are on one day; the GST order is on 27/12/2026.
+
+## Where it is useful
+
+- **This month against last month**, with **Compare with the period before**.
+- **Sending figures to your accountant** as Excel.
+
+## Good to know
+
+<Aside>
+Days are counted in your store's time zone and amounts are in your store's currency. A cancelled order isn't counted as a sale.
+</Aside>
+
+- Large downloads are made in the background; you find them in [Downloads](/store/reports/04-downloads/).
+
+## Related screens
+
+- [Reports](/store/reports/01-reports/)
+- [Downloads](/store/reports/04-downloads/)

@@ -1,0 +1,54 @@
+---
+title: A price list
+description: Enter a price list's prices per product, with lower prices for larger quantities.
+sidebar:
+  order: 2
+---
+
+import ScreenInfo from '../../../../components/ScreenInfo.astro';
+import Shot from '../../../../components/Shot.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+<ScreenInfo where="Pricing → Price lists → a list's name" who="Store owners and pricing staff" permission="pricing.view (pricing.manage to change)" module="Pricing" time="A minute per product" />
+
+## What this screen is for
+
+The prices in one price list. Each product row shows its normal selling price and the list's prices, and you can add **quantity tiers**: a lower price from a number of items.
+
+<Shot src="store/pricing-price-list.png" alt="The price list Trade prices, for the group Trade: an Add a product box, a search box, and three products with their selling price and the prices in this list from a quantity, each with Add quantity tier." caption="A price list." />
+
+<ol class="cg-callouts">
+	<li><strong>Add a product</strong>: type at least 2 letters of its name or SKU and choose it.</li>
+	<li><strong>Selling price</strong>: the product's normal price, for comparison.</li>
+	<li><strong>Prices in this list (from quantity)</strong>: each line is a quantity and its price. <em>1</em> is the price from one item.</li>
+	<li><strong>Add quantity tier</strong>: a lower price from more items, such as 6 chairs or more.</li>
+</ol>
+
+## Steps
+
+1. In **Add a product**, find the product and choose it.
+2. Enter the price from quantity **1**.
+3. For a bulk price, select **Add quantity tier** and enter the quantity and its price.
+4. Save the row. Each row is saved on its own.
+
+To take a product out of the list, remove its prices (the **×**) and save the row.
+
+## Example record
+
+> In **Trade prices**, the Aria 3-Seater Sofa (Charcoal) sells for 42,999.00 but costs the Trade group 38,999.00. The Cane Dining Chair is 4,999.00, or 4,599.00 each from 6 chairs.
+
+## Where it is useful
+
+- **Furniture sets:** a lower price per chair when a customer buys 6.
+- **A few special prices** without a rule for the whole store.
+
+## Good to know
+
+<Aside>
+Prices are brought up to date in the background every few minutes. To apply a change at once, use **Refresh prices now** in [Pricing settings](/store/pricing-tax/06-pricing-settings/).
+</Aside>
+
+## Related screens
+
+- [Price lists](/store/pricing-tax/01-price-lists/)
+- [Price check](/store/pricing-tax/05-price-check/)

@@ -1,0 +1,53 @@
+---
+title: Pricing settings
+description: How calculated prices are rounded, what the storefront shows, and refreshing prices now.
+sidebar:
+  order: 6
+---
+
+import ScreenInfo from '../../../../components/ScreenInfo.astro';
+import Shot from '../../../../components/Shot.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+<ScreenInfo where="Pricing → Pricing settings" who="Store owners and pricing staff" permission="pricing.view (pricing.manage to change)" module="Pricing" time="A minute" />
+
+## What this screen is for
+
+Settings for all your prices: how prices made by markups and % rules are rounded, and what shoppers see next to a price.
+
+<Shot src="store/pricing-settings.png" alt="Pricing settings: Rounding of calculated prices set to 2 decimals (12.37); Storefront with three ticked boxes for the was price, From before a price range, and quantity price tiers; a Save button; and a Refresh prices box saying all prices are up to date, with a Refresh prices now button." caption="Pricing settings." />
+
+<ol class="cg-callouts">
+	<li><strong>Rounding of calculated prices</strong>: <em>2 decimals (12.37)</em>, <em>End in .99 (12.99)</em>, <em>End in .95 (12.95)</em>, <em>End in .49 or .99</em>, or <em>Whole numbers (12)</em>.</li>
+	<li><strong>Show the "was" price crossed out</strong> when a lower price applies, and <strong>Show "From" before a price range</strong> for products whose variants cost different amounts.</li>
+	<li><strong>Show quantity price tiers on product pages</strong>, such as "6 or more: 4,599.00 each".</li>
+	<li><strong>Save</strong> the settings.</li>
+	<li><strong>Refresh prices</strong>: prices are kept up to date by themselves every few minutes. The box says whether any are waiting.</li>
+	<li><strong>Refresh prices now</strong> applies what is waiting at once. Tick <strong>Recalculate every product</strong> to redo them all.</li>
+</ol>
+
+## Steps
+
+1. Choose the **Rounding** you want and tick the storefront boxes.
+2. Select **Save**.
+3. To apply a sale that just started or ended, select **Refresh prices now**.
+
+## Example record
+
+> Demo Home & Living rounds to **2 decimals** and shows the "was" price, "From" and quantity tiers. All prices are up to date.
+
+## Where it is useful
+
+- **Prices ending in .99** for a retail look.
+- **Right after a sale starts or ends**, with **Refresh prices now**.
+
+## Good to know
+
+<Aside>
+Rounding applies only to prices from markups and % rules. Prices you type are never changed. Changing the rounding recalculates the calculated prices.
+</Aside>
+
+## Related screens
+
+- [Markups](/store/pricing-tax/03-markups/)
+- [Price lists](/store/pricing-tax/01-price-lists/)

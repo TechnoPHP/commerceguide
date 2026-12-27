@@ -1,0 +1,55 @@
+---
+title: Report builder
+description: Build a report of your own from your store's data, and save it for you or your team.
+sidebar:
+  order: 3
+---
+
+import ScreenInfo from '../../../../components/ScreenInfo.astro';
+import Shot from '../../../../components/Shot.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+<ScreenInfo where="Reports → Report builder" who="Store owners and staff who build reports" permission="reports.build" module="Store administration" time="Five minutes or more" />
+
+## What this screen is for
+
+When no standard report shows what you need, build your own: choose what it's about, how to group it, which figures to add up, and filters. Save it to use again.
+
+<Shot src="store/reports-builder.png" alt="Build a report: About set to Orders, with a line explaining one row per order; Group by, Figures and Filters with Add buttons; Sort by, Order, Top rows only and Chart; Date range Last 30 days and Show preview; and Save, with Name, Who can see it (Only me), Description and Save report." caption="Report builder." />
+
+<ol class="cg-callouts">
+	<li><strong>About</strong>: what the report counts: orders, sold items, payments, refunds, returned items, customers, stock levels, stock movements, purchase order lines or shipments.</li>
+	<li><strong>Group by</strong>: such as the day, the product or the customer group.</li>
+	<li><strong>Figures</strong>: what to add up, such as the total or a count.</li>
+	<li><strong>Filters</strong>: only some rows, such as one channel.</li>
+	<li><strong>Chart</strong>: none, bars or a line. Sort the rows and keep only the top ones if you like.</li>
+	<li><strong>Show preview</strong>: run it for the date range.</li>
+	<li><strong>Save report</strong>: with a name and who can see it.</li>
+</ol>
+
+## Steps
+
+1. Choose what the report is **About**.
+2. **Add a group**, **Add a figure** and **Add a filter** as you need.
+3. Choose the **Date range** and select **Show preview**.
+4. Enter a **Name**, choose **Who can see it** (*Only me* or *Everyone who can see reports*), and select **Save report**.
+
+## Example record
+
+> Demo Home & Living hasn't built a report yet. A report about **Sold items**, grouped by product, with the sum of quantities, would show which products sell most.
+
+## Where it is useful
+
+- **A question the standard reports don't answer**, such as sales per customer group per month.
+- **A figure for the dashboard**: a shared report can be pinned to it.
+
+## Good to know
+
+<Aside>
+A report you share is seen by everyone who can see reports, and a shared report can be pinned to the [dashboard](/store/home/01-dashboard/).
+</Aside>
+
+## Related screens
+
+- [Reports](/store/reports/01-reports/)
+- [A report](/store/reports/02-report/)

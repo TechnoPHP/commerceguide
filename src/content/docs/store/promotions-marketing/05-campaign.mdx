@@ -1,0 +1,67 @@
+---
+title: A campaign
+description: One campaign's schedule, who and what it's for, its storefront content and its discounts.
+sidebar:
+  order: 5
+---
+
+import ScreenInfo from '../../../../components/ScreenInfo.astro';
+import Shot from '../../../../components/Shot.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+<ScreenInfo where="Promotions → Campaigns → a campaign" who="Store owners and marketing staff" permission="campaigns.view (campaigns.manage to change; discounts.manage to change its discounts)" module="Promotions and campaigns" time="A few minutes" />
+
+## What this screen is for
+
+Everything about one campaign: when it runs, which shoppers and products it's for, what the storefront shows while it's live, and the discounts it runs.
+
+<Shot src="store/promotions-campaign.png" alt="The campaign Cushion week, Active, with Report, Pause, End now and Duplicate buttons; Details and schedule; Who and what (the category Cushions, for Everyone); Storefront content with Landing page, Banner, Announcement bar and Product badge; a Save campaign button; and on the right, Discounts (Cushion week 15%) and Preview." caption="A campaign." />
+
+<ol class="cg-callouts">
+	<li><strong>State</strong> of the campaign.</li>
+	<li><strong>Report</strong>: how the campaign is doing (see <a href="/store/promotions-marketing/06-campaign-report/">A campaign's report</a>).</li>
+	<li><strong>Pause</strong> stops its discounts and content now; <strong>Resume</strong> starts them again. <strong>End now</strong> ends it for good.</li>
+	<li><strong>Starts</strong> and <strong>Ends</strong>, in your store's time zone, and a <strong>Priority</strong> for when campaigns compete.</li>
+	<li><strong>Who</strong>: <em>Everyone</em>, customer groups, chosen customers or a segment. Dealer groups are left out unless you tick <strong>Also for dealers</strong>.</li>
+	<li><strong>Landing page</strong>: a page for the campaign. <strong>Outside the campaign, send visitors to</strong>: where visitors to that page go when the campaign isn't live (empty: the home page).</li>
+	<li><strong>Banner</strong>: an image, heading, text and button, shown where a page has the <em>Campaign banner</em> widget, with a countdown if you want.</li>
+	<li><strong>Announcement bar</strong>: a short message, with a link if you want, shown in the storefront's announcement bar instead of the layout's own.</li>
+	<li><strong>Product badge</strong>: a label on the campaign's products, such as "Summer Sale".</li>
+	<li><strong>Save campaign</strong>.</li>
+	<li><strong>Discounts</strong>: the discounts it runs. <strong>Add a discount</strong> to run another, or <strong>Remove</strong> one.</li>
+	<li><strong>Preview</strong>: see what the campaign would show at a date and time.</li>
+</ol>
+
+## Steps
+
+1. Set the **Starts** and **Ends** dates.
+2. In **Who and what**, choose the products (empty means every product) and the shoppers.
+3. Fill in the **Storefront content** you want: a banner, an announcement bar, a badge.
+4. Select **Save campaign**.
+5. In **Discounts**, choose a discount and select **Add**. [Create a discount](/store/promotions-marketing/01-discounts/) first if you need one.
+6. If it's a draft, select **Activate**.
+
+## Example record
+
+> **Cushion week** runs for 30 days from 26/12/2026 for everyone, on the category **Cushions**. Its banner has the heading "Cushion week", the text "15% off every cushion" and a **Shop cushions** button to `/categories/cushions`, and the cushions carry the badge "Cushion week". It runs one discount, *Cushion week 15%*.
+
+## Where it is useful
+
+- **A sale with everything in one place**: the discount, the banner and the badge start and stop together.
+- **A sale for a segment**, such as repeat buyers.
+
+## Good to know
+
+<Aside>
+A campaign narrows its discounts: they apply only where both the campaign and the discount allow it, and only while the campaign is live.
+</Aside>
+
+- Its **tracked link** (such as `/go/cushion-week`) counts the visits that come through it, for the report.
+- The banner, bar and badge are shown only while the campaign is live, to the shoppers it's for.
+
+## Related screens
+
+- [Campaigns](/store/promotions-marketing/04-campaigns/)
+- [A campaign's report](/store/promotions-marketing/06-campaign-report/)
+- [A discount](/store/promotions-marketing/02-discount/)
+- [A page](/store/content/03-page/)

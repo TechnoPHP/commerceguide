@@ -1,0 +1,50 @@
+---
+title: A return to supplier
+description: One return to a supplier, and recording the supplier's credit note.
+sidebar:
+  order: 11
+---
+
+import ScreenInfo from '../../../../components/ScreenInfo.astro';
+import Shot from '../../../../components/Shot.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+<ScreenInfo where="Purchasing → Returns to suppliers → a return" who="Store owners, buyers and finance staff" permission="procurement.view (procurement.manage to change)" module="Procurement and suppliers (an add-on)" time="A minute" />
+
+## What this screen is for
+
+One return: what went back, from where, and why. When the supplier sends a credit note, record it here.
+
+<Shot src="store/purchasing-return.png" alt="Return PR-000001, Sent back: to Jaipur Textile Works (example) from the Bhiwandi warehouse, order PO-000001; one line, Block-Print Cushion Cover Indigo, 2, from good stock, reason The print is smudged; and Credit note number, Amount and a Record credit button." caption="A return to supplier." />
+
+<ol class="cg-callouts">
+	<li><strong>Status</strong> of the return.</li>
+	<li><strong>From</strong>: good stock or damaged stock.</li>
+	<li><strong>Reason</strong> for each line.</li>
+	<li><strong>Credit note number</strong> and <strong>Amount</strong> from the supplier.</li>
+	<li><strong>Record credit</strong>: the return becomes <em>Credited</em>.</li>
+</ol>
+
+## Steps
+
+1. When the credit note arrives, enter its **number** and **amount**.
+2. Select **Record credit**.
+
+## Example record
+
+> **PR-000001** sent 2 Indigo covers from PO-000001 back from good stock: "The print is smudged." The credit hasn't arrived yet.
+
+## Where it is useful
+
+- **Keeping track** of what suppliers still owe you.
+
+## Good to know
+
+<Aside>
+The returned value shows in the [purchasing reports](/store/purchasing/12-purchasing-reports/) per supplier.
+</Aside>
+
+## Related screens
+
+- [Returns to suppliers](/store/purchasing/10-returns/)
+- [Purchasing reports](/store/purchasing/12-purchasing-reports/)

@@ -1,0 +1,53 @@
+---
+title: Supplier invoices
+description: Record your suppliers' invoices and check them against what you ordered and received.
+sidebar:
+  order: 8
+---
+
+import ScreenInfo from '../../../../components/ScreenInfo.astro';
+import Shot from '../../../../components/Shot.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+<ScreenInfo where="Purchasing → Supplier invoices" who="Store owners, buyers and finance staff" permission="procurement.view (procurement.manage to record)" module="Procurement and suppliers (an add-on)" time="A minute per invoice" />
+
+## What this screen is for
+
+When a supplier sends an invoice, record it here against its purchase orders. The store compares the invoice with the value of the goods received, and tells you whether they match.
+
+<Shot src="store/purchasing-invoices.png" alt="Supplier invoices: a Record an invoice form with Supplier, Invoice number, Invoice date, Due date (empty: from terms), Subtotal, Tax and Total, and a Record invoice button; and a table with JTW/2026/0412 from Jaipur Textile Works (example), dated 2026-12-27, due 2027-01-26, 14000.00, Matched." caption="Supplier invoices." />
+
+<ol class="cg-callouts">
+	<li><strong>Record an invoice</strong>: the supplier, its number, date and amounts.</li>
+	<li><strong>Due date</strong>: leave it empty to use the supplier's payment terms.</li>
+	<li><strong>Record invoice</strong>, once you've ticked the <strong>Purchase orders it covers</strong>.</li>
+	<li><strong>Due</strong>: when it must be paid.</li>
+	<li><strong>Status</strong>: <em>Open</em>, <em>Matched</em>, <em>Disputed</em> or <em>Paid</em>.</li>
+</ol>
+
+## Steps
+
+1. Choose the **Supplier** and enter the **Invoice number** and **Invoice date**.
+2. Enter the **Subtotal**, **Tax** and **Total**.
+3. Tick the **Purchase orders it covers**: the supplier's orders are listed once you choose the supplier.
+4. Select **Record invoice**.
+5. Check whether it's **Matched** (see [A supplier invoice](/store/purchasing/09-supplier-invoice/)).
+
+## Example record
+
+> Jaipur Textile Works' invoice **JTW/2026/0412** of 27/12/2026, for 14,000.00 on PO-000001, is due on 26/01/2027 (30 days). It's **Matched**: it equals the value of the 40 covers received.
+
+## Where it is useful
+
+- **Before paying a supplier**: pay only what you received.
+
+## Good to know
+
+<Aside>
+An invoice is **Matched** when its total equals the value received on its orders, with tax and charges. Otherwise it stays **Open** until the rest arrives or you dispute it.
+</Aside>
+
+## Related screens
+
+- [A supplier invoice](/store/purchasing/09-supplier-invoice/)
+- [A purchase order](/store/purchasing/02-purchase-order/)

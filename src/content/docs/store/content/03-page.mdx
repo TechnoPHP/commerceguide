@@ -1,0 +1,62 @@
+---
+title: A page
+description: Build a page from sections and widgets, preview it, and publish it.
+sidebar:
+  order: 3
+---
+
+import ScreenInfo from '../../../../components/ScreenInfo.astro';
+import Shot from '../../../../components/Shot.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+<ScreenInfo where="Online store → Pages → a page" who="Store owners and content staff" permission="pages.view (pages.manage to change, pages.publish to publish)" module="CMS and page builder" time="Ten minutes or more for a page" />
+
+## What this screen is for
+
+The **page builder**. A page is made of **sections**, and each section holds **widgets**: a heading, text, an image, a product grid, a contact form and more. Your changes are saved in a draft as you work; shoppers see them when you publish.
+
+<Shot src="store/content-page.png" alt="The page About us, Published, in the page builder: Build and Preview, Undo and Redo, Page settings, Versions, Open preview and View live; Unpublish, Archive and Publish… buttons; Translate this page; the widget library with Basic, Marketing, Store and Products widgets; Section 1 with a Heading and a Text widget; an Add section button; and a Settings panel." caption="A page in the page builder." />
+
+<ol class="cg-callouts">
+	<li><strong>Status</strong> of the page.</li>
+	<li><strong>Build</strong> to edit, <strong>Preview</strong> to see it.</li>
+	<li><strong>Undo</strong> and <strong>Redo</strong>, and <strong>Page settings</strong>: the title, the address, and what search engines and social media show.</li>
+	<li><strong>Versions</strong>: earlier published versions, to look at or go back to.</li>
+	<li><strong>Publish…</strong>: now, or at a date and time. <strong>Unpublish</strong> and <strong>Archive</strong> take the page off the storefront.</li>
+	<li><strong>Add widgets</strong>: the widget library. Select <strong>+</strong> or drag a widget onto a column.</li>
+	<li><strong>Add section</strong>: a new row for widgets.</li>
+	<li><strong>Settings</strong>: choose a section or widget on the page to change it here.</li>
+</ol>
+
+## Steps
+
+1. Select **Add section**, then add widgets to it from the library.
+2. Select a widget and change it in **Settings**: its text, image or products.
+3. Open **Page settings** to check the address and the search description.
+4. Select **Preview**, or **Open preview** for a full page.
+5. Select **Publish…** and choose **Publish now** or a date.
+
+## Example record
+
+> **About us** has one section with a **Heading** ("Our story") and a **Text** widget about Demo Home & Living. It's published.
+
+## Where it is useful
+
+- **A Contact us page** with the **Contact form** widget. Messages go to [Messages](/store/content/07-messages/).
+- **A sale's landing page** with the **Campaign banner** and a **Product grid**.
+
+## Good to know
+
+<Aside>
+Your edits are saved in the draft as you go, but customers keep seeing the published version until you publish again.
+</Aside>
+
+- **Translate this page** shows the published version's text, for the other languages of your store.
+- If someone else changes the page while you work, you're asked to reload.
+
+## Related screens
+
+- [Pages](/store/content/02-pages/)
+- [Menus](/store/content/04-menus/)
+- [Media](/store/content/05-media/)
+- [A campaign](/store/promotions-marketing/05-campaign/)

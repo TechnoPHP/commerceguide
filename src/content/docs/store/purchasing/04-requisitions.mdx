@@ -1,0 +1,53 @@
+---
+title: Requisitions
+description: Requests from your team for stock to be ordered, approved before they become purchase orders.
+sidebar:
+  order: 4
+---
+
+import ScreenInfo from '../../../../components/ScreenInfo.astro';
+import Shot from '../../../../components/Shot.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+<ScreenInfo where="Purchasing → Requisitions" who="Anyone who asks for stock, and the buyers who order it" permission="procurement.view (procurement.request to ask)" module="Procurement and suppliers (an add-on)" time="A minute" />
+
+## What this screen is for
+
+A **requisition** is a request inside your team: "we need 30 velvet cushions by the 10th". Once it's approved, a buyer turns it into purchase orders. Your team asks for what they need without placing orders themselves.
+
+<Shot src="store/purchasing-requisitions.png" alt="Requisitions: a Suggest from low stock button; a New requisition form with Product 1, Quantity 1, Needed by 1, a note, Add a product and Create requisition; and a table with R-000001, Restock for Cushion week, 1 line, Waiting for approval." caption="Requisitions." />
+
+<ol class="cg-callouts">
+	<li><strong>Suggest from low stock</strong>: a requisition filled in from products at or below their reorder level.</li>
+	<li><strong>New requisition</strong>: the products, quantities and when they're needed.</li>
+	<li><strong>Create requisition</strong>.</li>
+	<li><strong>Requested by</strong>: who asked.</li>
+	<li><strong>Status</strong>: <em>Draft</em>, <em>Waiting for approval</em>, <em>Approved</em>, <em>Rejected</em>, <em>Ordered</em> or <em>Cancelled</em>.</li>
+</ol>
+
+## Steps
+
+1. Choose a **Product**, the **Quantity** and **Needed by** date. Select **Add a product** for more.
+2. Add a **Note** saying why, if it helps.
+3. Select **Create requisition**, then open it and **Submit** it for approval.
+
+## Example record
+
+> Asha Demo asked for 30 **Velvet Cushions (Emerald)** for the Bhiwandi warehouse by 10/01/2027: **R-000001**, "Restock for Cushion week". It's waiting for approval.
+
+## Where it is useful
+
+- **Shop staff** asking for stock without ordering it themselves.
+- **A weekly restock**: **Suggest from low stock**, then check the quantities.
+
+## Good to know
+
+<Aside>
+**Suggest from low stock** uses each product's reorder level and reorder quantity, set on the product's stock.
+</Aside>
+
+## Related screens
+
+- [A requisition](/store/purchasing/05-requisition/)
+- [Purchase orders](/store/purchasing/01-purchase-orders/)
+- [Stock levels](/store/inventory/01-stock/)

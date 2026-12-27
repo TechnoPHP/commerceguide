@@ -1,0 +1,50 @@
+---
+title: Messages
+description: Messages shoppers send with the contact form on your pages.
+sidebar:
+  order: 7
+---
+
+import ScreenInfo from '../../../../components/ScreenInfo.astro';
+import Shot from '../../../../components/Shot.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+<ScreenInfo where="Forms → Messages" who="Store owners and customer service staff" permission="forms.view (forms.manage to change)" module="CMS and page builder" time="A minute per message" />
+
+## What this screen is for
+
+When a shopper sends a message with a **Contact form** on one of your pages, it arrives here. Each message is also emailed to your store.
+
+<Shot src="store/content-messages.png" alt="Messages, 1 new: a filter set to Inbox (new and read), and one message from Ananya Iyer, ananya.iyer@example.com, New, 27 Dec 2026: Do you deliver to Mysuru? I would like the Aria sofa in Sand." caption="Messages." />
+
+<ol class="cg-callouts">
+	<li><strong>Show</strong>: the inbox (new and read), or only new, read or archived messages.</li>
+	<li><strong>The sender</strong>: open the message to read all of it.</li>
+	<li><strong>New</strong>: nobody has opened it yet.</li>
+</ol>
+
+## Steps
+
+1. Open a message from the sender's name. Opening it marks it as read.
+2. Select **Reply by email** to answer in your email program.
+3. Select **Archive** once it's dealt with.
+
+## Example record
+
+> Ananya Iyer asked from the Contact us page: "Do you deliver to Mysuru? I would like the Aria sofa in Sand."
+
+## Where it is useful
+
+- **Questions before buying**, such as delivery to a city.
+- **Keeping track** of which messages your team has answered.
+
+## Good to know
+
+<Aside>
+The emailed copy goes to your store's contact email, or to the support email when there's no contact email. Both are set in [General settings](/store/settings/01-general/).
+</Aside>
+
+## Related screens
+
+- [A page](/store/content/03-page/)
+- [General settings](/store/settings/01-general/)

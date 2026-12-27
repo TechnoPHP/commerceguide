@@ -1,0 +1,53 @@
+---
+title: Segments
+description: Groups of customers that match rules, such as repeat buyers, kept up to date by themselves.
+sidebar:
+  order: 11
+---
+
+import ScreenInfo from '../../../../components/ScreenInfo.astro';
+import Shot from '../../../../components/Shot.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+<ScreenInfo where="Marketing → Segments" who="Store owners and marketing staff" permission="marketing.view (marketing.manage to change)" module="Customers and B2B" time="A minute" />
+
+## What this screen is for
+
+A **segment** is a group of customer accounts that match rules you set, such as "two orders or more". Unlike a [customer group](/store/pricing-tax/04-customer-groups/), you don't add people by hand: the store recounts who matches each time the segment is used.
+
+<Shot src="store/marketing-segments.png" alt="Segments: a New segment button, an explanation, and a table with the segment Repeat buyers (Shoppers with two orders or more), 2 customers, no Mailchimp tag." caption="Segments." />
+
+<ol class="cg-callouts">
+	<li><strong>New segment</strong>: a name and its rules.</li>
+	<li><strong>Customers</strong>: how many matched when it was last counted.</li>
+	<li><strong>Mailchimp</strong>: the tag it's sent to Mailchimp as, if Mailchimp is connected.</li>
+</ol>
+
+## Steps
+
+1. Select **New segment**.
+2. Give it a name and add its conditions (see [A segment](/store/promotions-marketing/12-segment/)).
+3. Save it. Use it as a [campaign's](/store/promotions-marketing/05-campaign/) audience, or export it.
+
+## Example record
+
+> Demo Home & Living has the segment **Repeat buyers**: shoppers with two orders or more. **2** customers match.
+
+## Where it is useful
+
+- **A campaign for repeat buyers** or for customers who haven't ordered in a while.
+- **An email list** to export for a newsletter.
+
+## Good to know
+
+<Aside>
+Segments are recounted whenever they're used, so they're always current. A customer group stays as you set it.
+</Aside>
+
+- Sending segments to Mailchimp needs the *Email marketing* add-on.
+
+## Related screens
+
+- [A segment](/store/promotions-marketing/12-segment/)
+- [Subscribers](/store/promotions-marketing/13-subscribers/)
+- [A campaign](/store/promotions-marketing/05-campaign/)

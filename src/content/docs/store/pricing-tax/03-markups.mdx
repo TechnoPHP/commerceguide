@@ -1,0 +1,56 @@
+---
+title: Markups
+description: 'Set selling prices from cost: a percentage on top of a brand''s or a category''s cost prices.'
+sidebar:
+  order: 3
+---
+
+import ScreenInfo from '../../../../components/ScreenInfo.astro';
+import Shot from '../../../../components/Shot.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+<ScreenInfo where="Pricing → Markups" who="Store owners and pricing staff" permission="pricing.view (pricing.manage to change)" module="Pricing" time="A minute per markup" />
+
+## What this screen is for
+
+A **markup** makes the selling price from the cost: **selling price = cost price + markup**. You set a markup on a brand or on a category, and every product in it with a cost price gets a new selling price.
+
+<Shot src="store/pricing-markups.png" alt="Markups: an explanation that the selling price is the cost price plus the markup; a Set a markup box with On (A brand), Brand (Choose…), Markup % and a Preview button; and No markups yet." caption="Markups, with no markup set yet." />
+
+<ol class="cg-callouts">
+	<li><strong>On</strong>: <em>A brand</em>, or <em>A category (and its sub-categories)</em>.</li>
+	<li><strong>Markup %</strong>: the percentage added to the cost, such as 40.</li>
+	<li><strong>Preview</strong> shows what would change before anything is saved. Then <strong>Apply markup</strong> sets it.</li>
+</ol>
+
+## Steps
+
+1. In **On**, choose a brand or a category, then choose which one.
+2. Enter the **Markup %**.
+3. Select **Preview**. It tells you how many products and variant prices will change, and which keep their price.
+4. If that's what you want, select **Apply markup**.
+
+## Example record
+
+> Demo Home & Living has no markups: its prices are typed on each product. If it set a 40% markup on the brand of a cushion cover that costs 350.00, the cover would sell for 490.00.
+
+## Where it is useful
+
+- **Many products from one supplier** priced from cost, so a new cost price gives a new selling price.
+- **A whole category** with the same margin.
+
+## Good to know
+
+<Aside type="caution">
+Applying a markup changes the selling price of every product it covers that has a cost price. Always look at the **Preview** first.
+</Aside>
+
+- A product's own markup (set on the product) wins. Otherwise the highest markup of its brand and categories applies.
+- Products set to "Use my own price", and variants without a cost price, keep their typed price.
+- Calculated prices are rounded as set in [Pricing settings](/store/pricing-tax/06-pricing-settings/).
+- Receiving stock from a supplier can change a product's average cost, and with it a marked-up price (see [A purchase order](/store/purchasing/02-purchase-order/)).
+
+## Related screens
+
+- [Pricing settings](/store/pricing-tax/06-pricing-settings/)
+- [A product](/store/catalog/02-product/)

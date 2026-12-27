@@ -1,0 +1,63 @@
+---
+title: A purchase order
+description: 'One purchase order: its lines, approval, sending, receiving the goods and its invoices.'
+sidebar:
+  order: 2
+---
+
+import ScreenInfo from '../../../../components/ScreenInfo.astro';
+import Shot from '../../../../components/Shot.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+<ScreenInfo where="Purchasing → Purchase orders → an order" who="Store owners, buyers and stock staff" permission="procurement.view (manage, approve and receive for the actions)" module="Procurement and suppliers (an add-on)" time="A few minutes to receive a delivery" />
+
+## What this screen is for
+
+One purchase order. You see what was ordered and what has arrived, and you do the next step: submit, approve, send, receive the goods, or close it.
+
+<Shot src="store/purchasing-order.png" alt="Purchase order PO-000001: Partly received, with a Print button; from Jaipur Textile Works (example) to the Bhiwandi warehouse, expected 2027-01-03; approved by Asha Demo and marked as sent; two lines, Block-Print Cushion Cover Indigo 40 ordered, 40 received, 0 to come, and Rust 20 ordered, 0 received, 20 to come, with Good, Damaged and Note boxes; totals of 21000.00; a Receive goods button; a Reason box and Close short; Goods receipts GR-000001; and Supplier invoices JTW/2026/0412, 14000.00, matched." caption="A purchase order, partly received." />
+
+<ol class="cg-callouts">
+	<li><strong>Status</strong> of the order.</li>
+	<li><strong>Print</strong>: the order as a document, with your tax registration numbers.</li>
+	<li><strong>Received</strong>: how many have arrived so far.</li>
+	<li><strong>To come</strong>: how many are still expected.</li>
+	<li><strong>Receive goods</strong>: enter the <strong>Good</strong> and <strong>Damaged</strong> units of this delivery, and post it.</li>
+	<li><strong>Close short</strong>: the rest won't come. Enter a <strong>Reason</strong> first.</li>
+	<li><strong>Goods receipts</strong>: each delivery you received.</li>
+	<li><strong>Supplier invoices</strong> for this order.</li>
+</ol>
+
+## Steps
+
+To receive a delivery:
+
+1. Count what arrived.
+2. On each line, enter the **Good** and **Damaged** units. Add a note if you need one.
+3. If more arrived than expected, enter the **Reason if more arrived**.
+4. Select **Receive goods**.
+
+## Example record
+
+> **PO-000001** to Jaipur Textile Works ordered 40 Indigo and 20 Rust cushion covers at 350.00 each. Asha Demo approved it and marked it as sent. The 40 Indigo covers arrived (receipt **GR-000001**); the 20 Rust are still to come. The supplier's invoice **JTW/2026/0412** for 14,000.00 matches what arrived.
+
+## Where it is useful
+
+- **A delivery arrives**: receive it line by line, good and damaged.
+- **A supplier can't send the rest**: **Close short**.
+
+## Good to know
+
+<Aside type="caution">
+Receiving goods updates the products' average cost. Products priced by a [markup](/store/pricing-tax/03-markups/) get new prices; the screen warns you before you receive.
+</Aside>
+
+- Good units go on hand and damaged units go to damaged stock, at the delivery location.
+- An order can be cancelled only before anything was received.
+
+## Related screens
+
+- [Purchase orders](/store/purchasing/01-purchase-orders/)
+- [Supplier invoices](/store/purchasing/08-supplier-invoices/)
+- [Returns to suppliers](/store/purchasing/10-returns/)
+- [Stock levels](/store/inventory/01-stock/)

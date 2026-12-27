@@ -1,0 +1,54 @@
+---
+title: A supplier
+description: One supplier's details, contacts, and the products you buy from them.
+sidebar:
+  order: 7
+---
+
+import ScreenInfo from '../../../../components/ScreenInfo.astro';
+import Shot from '../../../../components/Shot.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+<ScreenInfo where="Purchasing → Suppliers → a supplier" who="Store owners and buyers" permission="procurement.view (procurement.manage to change)" module="Procurement and suppliers (an add-on)" time="A few minutes" />
+
+## What this screen is for
+
+Everything about one supplier: contact details, address, tax number, payment terms, how long deliveries take, the people you deal with, and the products you buy from them at what cost.
+
+<Shot src="store/purchasing-supplier.png" alt="Supplier Jaipur Textile Works (example) with a Purchase orders (1 open) button; Name, Code JTW, E-mail, Phone, Website, Tax number, address, City Jaipur, State Rajasthan, Country IN, Payment terms 30, Lead time 7, Notes; Contacts, none yet, with Add a contact; Save supplier and Archive buttons; and Products from this supplier: three block-print cushion covers with their codes, unit cost 350.00, minimum order 1, pack 10, preferred." caption="A supplier." />
+
+<ol class="cg-callouts">
+	<li><strong>Purchase orders</strong>: this supplier's orders.</li>
+	<li><strong>Tax number</strong>: the supplier's tax registration, such as a GSTIN.</li>
+	<li><strong>Payment terms (days)</strong>: used for the due date of their invoices.</li>
+	<li><strong>Lead time (days)</strong>: how long their deliveries usually take.</li>
+	<li><strong>Contacts</strong>: the people you deal with. Without contacts, purchase orders go to the supplier's email.</li>
+	<li><strong>Save supplier</strong>.</li>
+	<li><strong>Products from this supplier</strong>: their code for each product, the cost, the minimum order and the pack size.</li>
+</ol>
+
+## Steps
+
+1. Fill in or change the details and select **Save supplier**.
+2. Select **Add a contact** for each person you deal with.
+3. To set the products, open each product and use its **Suppliers** section.
+
+## Example record
+
+> **Jaipur Textile Works** (JTW) in Jaipur, Rajasthan, gives 30 days to pay and delivers in 7 days. It supplies three Block-Print Cushion Covers (Indigo, Rust and Mustard) at 350.00 each, in packs of 10, and it's the preferred supplier for all three.
+
+## Where it is useful
+
+- **Before ordering**: check the supplier's cost and pack size.
+
+## Good to know
+
+<Aside>
+The products list here is read only. Set suppliers, costs and pack sizes on each product (product editor → Suppliers).
+</Aside>
+
+## Related screens
+
+- [Suppliers](/store/purchasing/06-suppliers/)
+- [New purchase order](/store/purchasing/03-new-purchase-order/)
+- [A product](/store/catalog/02-product/)

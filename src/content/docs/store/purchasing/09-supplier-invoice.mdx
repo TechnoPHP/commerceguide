@@ -1,0 +1,53 @@
+---
+title: A supplier invoice
+description: One supplier invoice against what was ordered and received; dispute it or mark it paid.
+sidebar:
+  order: 9
+---
+
+import ScreenInfo from '../../../../components/ScreenInfo.astro';
+import Shot from '../../../../components/Shot.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+<ScreenInfo where="Purchasing → Supplier invoices → an invoice" who="Store owners, buyers and finance staff" permission="procurement.view (procurement.manage to dispute or mark paid)" module="Procurement and suppliers (an add-on)" time="A minute" />
+
+## What this screen is for
+
+One invoice, compared with its purchase orders: what was ordered, what was received, what's invoiced, and the difference. Then you dispute it or mark it paid.
+
+<Shot src="store/purchasing-invoice.png" alt="Invoice JTW/2026/0412, Matched: Jaipur Textile Works (example), dated 2026-12-27, due 2027-01-26; Ordered 21000.00, Received (with tax and charges) 14000.00, Invoiced 14000.00, Difference 0.00; Orders PO-000001; a What is wrong box with a Dispute button; and a Paid on date with a Mark paid button." caption="A supplier invoice." />
+
+<ol class="cg-callouts">
+	<li><strong>Status</strong> of the invoice.</li>
+	<li><strong>Ordered</strong>: the total of its purchase orders.</li>
+	<li><strong>Received</strong>: the value of the goods that arrived, with tax and charges.</li>
+	<li><strong>Invoiced</strong>: what the supplier asks for.</li>
+	<li><strong>Difference</strong>: invoiced minus received. 0.00 means it matches.</li>
+	<li><strong>Dispute</strong>: write <strong>What is wrong</strong> first.</li>
+	<li><strong>Mark paid</strong>: on the date you enter, or today.</li>
+</ol>
+
+## Steps
+
+1. Look at the **Difference**.
+2. If it's 0.00, pay the supplier, then select **Mark paid**.
+3. If it isn't, write **What is wrong** and select **Dispute**. Contact the supplier.
+
+## Example record
+
+> **JTW/2026/0412**: PO-000001 was for 21,000.00, but only the Indigo covers have arrived, worth 14,000.00. The invoice is for 14,000.00, so the difference is **0.00**.
+
+## Where it is useful
+
+- **Paying the right amount**: never more than what arrived.
+
+## Good to know
+
+<Aside>
+**Mark paid** only records the payment. Pay the supplier from your bank as usual.
+</Aside>
+
+## Related screens
+
+- [Supplier invoices](/store/purchasing/08-supplier-invoices/)
+- [A purchase order](/store/purchasing/02-purchase-order/)

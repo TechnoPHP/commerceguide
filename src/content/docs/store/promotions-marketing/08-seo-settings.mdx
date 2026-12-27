@@ -1,0 +1,54 @@
+---
+title: SEO and AI settings
+description: Which AI assistants and search engines may read your store, the sitemap and robots.txt.
+sidebar:
+  order: 8
+---
+
+import ScreenInfo from '../../../../components/ScreenInfo.astro';
+import Shot from '../../../../components/Shot.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+<ScreenInfo where="Marketing → SEO → SEO & AI settings" who="Store owners and marketing staff" permission="seo.view (seo.manage to change)" module="SEO, AI and answers" time="A minute" />
+
+## What this screen is for
+
+Decide who may read your storefront: AI search and answer engines, AI companies that train models, and search engines. Your store publishes the files they look for: `robots.txt`, a sitemap and `llms.txt`.
+
+<Shot src="store/marketing-seo-settings.png" alt="SEO, AI and answers, SEO & AI settings tab: AI assistants with three ticked boxes (let AI search and answer engines read the store, let AI companies train on it, publish llms.txt); Search engines with Publish the sitemap ticked and an Extra robots.txt lines box; and a Save button." caption="SEO and AI settings." />
+
+<ol class="cg-callouts">
+	<li><strong>Let AI search and answer engines read the store</strong>: assistants such as ChatGPT search and Perplexity can quote your pages and link to them.</li>
+	<li><strong>Let AI companies use the store to train their models</strong>. Turning this off doesn't affect Google Search.</li>
+	<li><strong>Publish llms.txt</strong>: a plain summary of the store for AI assistants, at <code>/llms.txt</code>, without prices.</li>
+	<li><strong>Publish the sitemap</strong> at <code>/sitemap.xml</code>: a list of your published pages and products for search engines.</li>
+	<li><strong>Extra robots.txt lines</strong>: rules of your own for crawlers, at most 50.</li>
+	<li><strong>Save</strong> the settings.</li>
+</ol>
+
+## Steps
+
+1. Tick or untick the boxes you want.
+2. Add **Extra robots.txt lines** only if you know you need them.
+3. Select **Save**.
+
+## Example record
+
+> Demo Home & Living lets AI search engines read the store and AI companies train on it, and publishes `llms.txt` and the sitemap.
+
+## Where it is useful
+
+- **You don't want AI training on your content:** untick the second box. Search is not affected.
+
+## Good to know
+
+<Aside>
+Checkout, account and admin pages are always blocked from crawlers, whatever you set here.
+</Aside>
+
+- In **Extra robots.txt lines**, only `User-agent`, `Allow`, `Disallow` and `Crawl-delay` lines are kept.
+
+## Related screens
+
+- [SEO health report](/store/promotions-marketing/07-seo-report/)
+- [Store facts](/store/promotions-marketing/09-store-facts/)

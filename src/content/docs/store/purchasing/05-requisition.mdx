@@ -1,0 +1,51 @@
+---
+title: A requisition
+description: 'One request for stock: approve or reject it, then turn it into purchase orders.'
+sidebar:
+  order: 5
+---
+
+import ScreenInfo from '../../../../components/ScreenInfo.astro';
+import Shot from '../../../../components/Shot.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+<ScreenInfo where="Purchasing → Requisitions → a requisition" who="Approvers and buyers" permission="procurement.view (procurement.approve to decide, procurement.manage to order)" module="Procurement and suppliers (an add-on)" time="A minute" />
+
+## What this screen is for
+
+One requisition: who asked, what for, the estimated cost, and who must approve it. Approve or reject it; once approved, choose a supplier for each line and create the purchase orders.
+
+<Shot src="store/purchasing-requisition.png" alt="Requisition R-000001, Waiting for approval: requested by Asha Demo, Restock for Cushion week; estimated cost 16500.00; the approval, everyone who can approve, waiting for Asha Demo; one line, Velvet Cushion Emerald, 30, Bhiwandi warehouse, needed by 2027-01-10, no supplier; a Reason (to reject) box; and Approve, Reject and Cancel buttons." caption="A requisition waiting for approval." />
+
+<ol class="cg-callouts">
+	<li><strong>Status</strong> of the requisition.</li>
+	<li><strong>Needed by</strong>: when the stock is needed.</li>
+	<li><strong>Supplier</strong>: chosen when the requisition becomes purchase orders.</li>
+	<li><strong>Approve</strong>.</li>
+	<li><strong>Reject</strong>: enter a <strong>Reason</strong> first. <strong>Cancel</strong> withdraws the request.</li>
+</ol>
+
+## Steps
+
+1. Read the lines and the **Estimated cost**.
+2. Select **Approve**, or enter a reason and select **Reject**.
+3. Once approved, choose a **Supplier** for each line that needs one and select **Create purchase orders**. A line without a choice uses the product's supplier. One draft purchase order is made for each supplier and Location.
+
+## Example record
+
+> **R-000001**, for 30 Emerald velvet cushions, is estimated at 16,500.00 and waits for anyone who can approve purchases.
+
+## Where it is useful
+
+- **Keeping spending in check**: every request is approved first.
+
+## Good to know
+
+<Aside>
+The approval line shows who can approve and who it's waiting for. You can change who approves in your store's approval settings.
+</Aside>
+
+## Related screens
+
+- [Requisitions](/store/purchasing/04-requisitions/)
+- [A purchase order](/store/purchasing/02-purchase-order/)

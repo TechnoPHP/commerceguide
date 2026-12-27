@@ -1,0 +1,49 @@
+---
+title: Procurement settings
+description: The approval limit for purchase orders, and the default delivery Location.
+sidebar:
+  order: 13
+---
+
+import ScreenInfo from '../../../../components/ScreenInfo.astro';
+import Shot from '../../../../components/Shot.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+<ScreenInfo where="Purchasing → Procurement settings" who="Store owners" permission="procurement.view (procurement.manage to change)" module="Procurement and suppliers (an add-on)" time="A minute" />
+
+## What this screen is for
+
+Two settings for buying: up to what total a purchase order is approved without anyone else, and where orders are delivered unless you choose otherwise.
+
+<Shot src="store/purchasing-settings.png" alt="Procurement settings: an empty Approval limit box with an explanation; Default delivery Location set to The first stock Location; and a Save settings button." caption="Procurement settings." />
+
+<ol class="cg-callouts">
+	<li><strong>Approval limit</strong>: purchase orders up to this total are approved when submitted. Above it, someone else with <em>Approve purchases</em> approves. Empty: every order needs an approver.</li>
+	<li><strong>Default delivery Location</strong>: where new orders are delivered.</li>
+	<li><strong>Save settings</strong>.</li>
+</ol>
+
+## Steps
+
+1. Enter the **Approval limit**, or leave it empty.
+2. Choose the **Default delivery Location**.
+3. Select **Save settings**.
+
+## Example record
+
+> Demo Home & Living has no approval limit, so every purchase order needs an approver, and orders go to the first stock Location.
+
+## Where it is useful
+
+- **A small team**: a limit lets buyers order small amounts without waiting.
+
+## Good to know
+
+<Aside>
+Once you set purchase order levels in **Settings → Approvals**, those apply instead of this limit.
+</Aside>
+
+## Related screens
+
+- [Purchase orders](/store/purchasing/01-purchase-orders/)
+- [Store locations](/store/settings/04-locations/)

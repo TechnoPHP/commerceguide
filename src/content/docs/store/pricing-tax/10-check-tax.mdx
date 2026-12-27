@@ -1,0 +1,58 @@
+---
+title: Check tax
+description: Find problems in your tax setup, and try an address to see the tax an order would get.
+sidebar:
+  order: 10
+---
+
+import ScreenInfo from '../../../../components/ScreenInfo.astro';
+import Shot from '../../../../components/Shot.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+<ScreenInfo where="Tax → Check tax" who="Store owners and finance staff" permission="tax.view" module="Tax" time="A minute" />
+
+## What this screen is for
+
+Two checks in one place. **Problems in your tax setup** lists what's missing, such as a place where you collect tax with no rates. The **Tax test** works out the tax for an address and amounts you enter, as checkout would.
+
+<Shot src="store/tax-check.png" alt="Check tax: Problems in your tax setup, saying No problems found, with links to Tax rates and Where you collect tax; and a Tax test with Country, State / region, City, Postal code, Line 1 amount 100.00 and its category, Add a line, Shipping, Date, Amounts include tax, Save to the calculation log, and a Calculate button." caption="Check tax." />
+
+<ol class="cg-callouts">
+	<li><strong>Problems in your tax setup</strong>: what to fix, with links to the screens. <em>No problems found</em> when all is well.</li>
+	<li><strong>Tax test</strong>: try an order.</li>
+	<li><strong>The address</strong>: country, state, city and postal code.</li>
+	<li><strong>Line 1 amount</strong> and its tax category. <strong>Add a line</strong> for more products.</li>
+	<li><strong>Amounts include tax</strong>: tick it when the amounts you typed already include tax, as your prices do if they include tax.</li>
+	<li><strong>Calculate</strong> shows the tax for each line and level. Nothing is saved unless you tick <strong>Save to the calculation log</strong>.</li>
+</ol>
+
+## Steps
+
+1. Read **Problems in your tax setup** and fix anything listed.
+2. In the **Tax test**, choose the **Country** and enter the address.
+3. Enter an amount, and tick **Amounts include tax** if it does.
+4. Select **Calculate**.
+
+<Aside type="note">
+The test starts with *United States* as the country. Choose your own country first.
+</Aside>
+
+## Example record
+
+> For Demo Home & Living, a test to Pune, Maharashtra, India, for 118.00 with **Amounts include tax** ticked, would show 18.00 of GST, from the 18% rate for India.
+
+## Where it is useful
+
+- **After setting up tax**, before your first sale.
+- **A shopper says the tax is wrong:** enter their address and see why.
+
+## Good to know
+
+- The test uses your rates as they are now, or on the **Date** you enter.
+- An address in a place where you don't collect tax gets no tax, marked **no obligation**.
+
+## Related screens
+
+- [Tax rates](/store/pricing-tax/07-tax-rates/)
+- [Where you collect tax](/store/pricing-tax/08-where-you-collect-tax/)
+- [Tax calculations](/store/pricing-tax/11-tax-calculations/)

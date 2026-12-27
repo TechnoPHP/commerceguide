@@ -1,0 +1,55 @@
+---
+title: Price check
+description: See what a product costs a shopper, and which price list or rule gave that price.
+sidebar:
+  order: 5
+---
+
+import ScreenInfo from '../../../../components/ScreenInfo.astro';
+import Shot from '../../../../components/Shot.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+<ScreenInfo where="Pricing → Price check" who="Store owners and pricing staff" permission="pricing.view" module="Pricing" time="Under a minute" />
+
+## What this screen is for
+
+When a customer asks "why is my price different?", the **Price check** answers it. Choose a product and a shopper, and it shows the price they pay and every price that applied.
+
+<Shot src="store/pricing-check.png" alt="Price check: a Product box; Shopper with A visitor, A customer group and One customer; Quantity 1; At (empty = now); and a Check price button." caption="Price check, before a product is chosen." />
+
+<ol class="cg-callouts">
+	<li><strong>Product</strong>: type at least 2 letters of its name or SKU.</li>
+	<li><strong>Shopper</strong>: <em>A visitor</em> (not signed in), <em>A customer group</em>, or <em>One customer</em>.</li>
+	<li><strong>Quantity</strong>: for quantity tiers, such as 6 chairs.</li>
+	<li><strong>At</strong>: a date and time, to check a sale that starts later. Empty means now.</li>
+	<li><strong>Check price</strong> shows the result. Nothing is saved or changed.</li>
+</ol>
+
+## Steps
+
+1. Find the **Product** and choose it.
+2. Choose the **Shopper**, and the group or customer.
+3. Change **Quantity** or **At** if you need to.
+4. Select **Check price**.
+
+The result shows the price, and **every price that applied**: the lowest wins, and on a tie a price for the customer comes first, then one for their group, then one for everyone.
+
+## Example record
+
+> Checking the **Cane Dining Chair** for the group **Trade** with quantity **6** would show 4,599.00 from *Trade prices*, against the selling price of 5,499.00.
+
+## Where it is useful
+
+- **A customer asks about their price.**
+- **Before a sale starts**, to see that it gives the right prices.
+
+## Good to know
+
+<Aside>
+The price check shows prices before discounts. To see discounts on a cart, use the [Discount test](/store/promotions-marketing/03-discount-test/).
+</Aside>
+
+## Related screens
+
+- [Price lists](/store/pricing-tax/01-price-lists/)
+- [Discount test](/store/promotions-marketing/03-discount-test/)

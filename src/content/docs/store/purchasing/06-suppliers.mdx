@@ -1,0 +1,51 @@
+---
+title: Suppliers
+description: The companies you buy stock from.
+sidebar:
+  order: 6
+---
+
+import ScreenInfo from '../../../../components/ScreenInfo.astro';
+import Shot from '../../../../components/Shot.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+<ScreenInfo where="Purchasing → Suppliers" who="Store owners and buyers" permission="procurement.view (procurement.manage to change)" module="Procurement and suppliers (an add-on)" time="A minute per supplier" />
+
+## What this screen is for
+
+Your suppliers: their names, codes, emails and payment terms. Add a supplier here, then open it for the rest of its details.
+
+<Shot src="store/purchasing-suppliers.png" alt="Suppliers: a New supplier form with Name, Code (optional, given automatically when empty), E-mail, Phone and Payment terms (days), and an Add supplier button; a search and Show (Active); and a table with Jaipur Textile Works (example), JTW, 30 days, and Teak Craft Industries (example), TCI, 45 days." caption="Suppliers." />
+
+<ol class="cg-callouts">
+	<li><strong>New supplier</strong>: a name, and a code (made for you when empty).</li>
+	<li><strong>Payment terms (days)</strong>: how long you have to pay their invoices.</li>
+	<li><strong>Add supplier</strong>.</li>
+	<li><strong>Show</strong>: active or archived suppliers.</li>
+	<li><strong>Terms</strong>: each supplier's payment terms.</li>
+</ol>
+
+## Steps
+
+1. Enter the supplier's **Name**, **E-mail**, **Phone** and **Payment terms**.
+2. Select **Add supplier**.
+3. Open the supplier to add its address, tax number, lead time and contacts.
+
+## Example record
+
+> Demo Home & Living buys from **Jaipur Textile Works** (JTW, 30 days to pay) and **Teak Craft Industries** (TCI, 45 days).
+
+## Where it is useful
+
+- **Your first purchase order**: add the supplier first.
+
+## Good to know
+
+<Aside>
+Archive a supplier you no longer use: its orders and invoices stay.
+</Aside>
+
+## Related screens
+
+- [A supplier](/store/purchasing/07-supplier/)
+- [New purchase order](/store/purchasing/03-new-purchase-order/)

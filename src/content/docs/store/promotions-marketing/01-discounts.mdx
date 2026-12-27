@@ -1,0 +1,59 @@
+---
+title: Discounts
+description: All your discounts, automatic and with a coupon code, and how often each was used.
+sidebar:
+  order: 1
+---
+
+import ScreenInfo from '../../../../components/ScreenInfo.astro';
+import Shot from '../../../../components/Shot.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+<ScreenInfo where="Discounts → Discounts" who="Store owners and marketing staff" permission="discounts.view (discounts.manage to change)" module="Discounts and coupons" time="A minute" />
+
+## What this screen is for
+
+Every discount in your store. A discount is either **automatic** (it applies by itself when the cart qualifies) or used **with a coupon code** that the shopper types at checkout.
+
+<Shot src="store/discounts-list.png" alt="Discounts: Discount test and Add discount buttons; a search box with filters All (not archived) and Automatic and codes; and a table with WELCOME5 (5 % off, amount off the order, code WELCOME5) and Cushion week 15% (15 % off, campaign Cushion week, amount off products, automatic), both with 0 uses, now to no end, Active." caption="Discounts." />
+
+<ol class="cg-callouts">
+	<li><strong>Add discount</strong>: choose its type first (see below).</li>
+	<li><strong>Discount test</strong>: try a cart and see which discounts apply.</li>
+	<li><strong>Search</strong> by name, label or code, and filter by state and by how it's used.</li>
+	<li><strong>How</strong>: <em>Automatic</em>, or the coupon code.</li>
+	<li><strong>Uses</strong>: how many orders used it.</li>
+	<li><strong>Status</strong>: <em>Active</em>, <em>Scheduled</em>, <em>Ended</em>, <em>Used up</em>, <em>Off</em> or <em>Archived</em>.</li>
+</ol>
+
+## Steps
+
+1. Select **Add discount** and choose a type:
+   - **Amount off products**: % or an amount off chosen products, categories, brands or collections.
+   - **Amount off the order**: % or an amount off the subtotal.
+   - **Buy X get Y**: buy some items, get others free or at % off.
+   - **Quantity / volume**: the more items, the bigger the discount.
+   - **Bundle**: a set of products together, for % off, an amount off, or a fixed price.
+   - **Shipping**: free shipping, or % or an amount off shipping.
+2. Fill in the discount (see [A discount](/store/promotions-marketing/02-discount/)) and save it.
+
+## Example record
+
+> Demo Home & Living has two discounts: **Cushion week 15%**, automatic, 15% off cushions, run by the campaign *Cushion week*; and the code **WELCOME5**, 5% off the order, once per customer. Neither has been used yet.
+
+## Where it is useful
+
+- **A welcome code** for new subscribers.
+- **A category sale**, such as 15% off cushions for a week.
+
+## Good to know
+
+<Aside>
+Coupon codes work only for signed-in customers, and an order can use one code. Automatic discounts can apply as well.
+</Aside>
+
+## Related screens
+
+- [A discount](/store/promotions-marketing/02-discount/)
+- [Discount test](/store/promotions-marketing/03-discount-test/)
+- [Campaigns](/store/promotions-marketing/04-campaigns/)

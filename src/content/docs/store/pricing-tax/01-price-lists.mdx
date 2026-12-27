@@ -1,0 +1,63 @@
+---
+title: Price lists
+description: Give a group, one customer or everyone their own prices, for a time or for good.
+sidebar:
+  order: 1
+---
+
+import ScreenInfo from '../../../../components/ScreenInfo.astro';
+import Shot from '../../../../components/Shot.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+<ScreenInfo where="Pricing → Price lists" who="Store owners and pricing staff" permission="pricing.view (pricing.manage to change)" module="Pricing" time="A few minutes for a list" />
+
+## What this screen is for
+
+A **price list** gives some shoppers other prices than the selling price on the product. It can be for a [customer group](/store/pricing-tax/04-customer-groups/), for one customer, or for everyone (a sale). When several prices apply to a shopper, they always get the lowest.
+
+<Shot src="store/pricing-price-lists.png" alt="Price lists: an Add price list button, and a table with the list Trade prices, for Group: Trade, no rule, 3 products, dates now to no end, status Live, with Edit and Delete buttons." caption="Price lists." />
+
+<ol class="cg-callouts">
+	<li><strong>Add price list</strong>: give it a name and choose who gets the prices.</li>
+	<li><strong>For</strong>: <em>Everyone</em>, a customer group, or one customer.</li>
+	<li><strong>Rule</strong>: a rule for all products, if the list has one: <em>% off the selling price</em> or <em>Markup % on cost</em>. A dash means the list only has prices entered per product.</li>
+	<li><strong>Dates</strong>: when the list starts and ends. <em>now → no end</em> means it applies from today with no end date.</li>
+	<li><strong>Status</strong>: <em>Live</em>, <em>Scheduled</em> (it starts later) or <em>Ended</em>.</li>
+	<li><strong>Edit</strong> changes the list's details. Open the list's name to enter its prices (see <a href="/store/pricing-tax/02-price-list/">A price list</a>).</li>
+</ol>
+
+## Steps
+
+1. Select **Add price list**.
+2. Enter a **Name** and choose **Who gets these prices**: *Everyone*, *Customer group* or *One customer*.
+3. Choose the **Rule for all products**:
+   - *Only the prices entered per product*: you type each price yourself.
+   - *% off the selling price*: for example 10% off everything.
+   - *Markup % on cost*: the price is the product's cost plus this percentage.
+4. If you want, set **Starts** and **Ends** dates and a **Priority** (it breaks ties between lists).
+5. Leave **Status** on *On* and save. Then open the list to add products.
+
+## Example record
+
+> Demo Home & Living has one price list, **Trade prices**, for the customer group **Trade**. It has prices for 3 products and no rule, and it's live with no end date.
+
+## Where it is useful
+
+- **Trade and dealer prices** for a group of business buyers.
+- **A sale for everyone** with start and end dates.
+- **A special price for one customer**, such as a regular buyer of large orders.
+
+## Good to know
+
+<Aside>
+A shopper never pays more because of a price list: the lowest price that applies to them always wins. Prices typed per product come before the list's rule.
+</Aside>
+
+- A sale is simply a price list for everyone with dates.
+- The [Price check](/store/pricing-tax/05-price-check/) shows which price a shopper gets, and why.
+
+## Related screens
+
+- [A price list](/store/pricing-tax/02-price-list/)
+- [Customer groups](/store/pricing-tax/04-customer-groups/)
+- [Price check](/store/pricing-tax/05-price-check/)

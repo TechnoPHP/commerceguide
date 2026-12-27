@@ -1,0 +1,53 @@
+---
+title: Campaigns
+description: Sales and promotions with dates, their discounts, and what the storefront shows while they run.
+sidebar:
+  order: 4
+---
+
+import ScreenInfo from '../../../../components/ScreenInfo.astro';
+import Shot from '../../../../components/Shot.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+<ScreenInfo where="Promotions → Campaigns" who="Store owners and marketing staff" permission="campaigns.view (campaigns.manage to change)" module="Promotions and campaigns" time="A minute" />
+
+## What this screen is for
+
+A **campaign** is a promotion with a start and an end: it runs one or more discounts for the time you choose, and shows a banner, an announcement bar or a badge on products while it's live. Each campaign has its own report.
+
+<Shot src="store/promotions-campaigns.png" alt="Campaigns: an Add campaign button, a name search with All (not archived) and Search, and a table with the campaign Cushion week, dates 2026-12-26 08:12 to 2027-01-26 08:12 in Asia/Kolkata, 1 discount, priority 0, state Active." caption="Campaigns." />
+
+<ol class="cg-callouts">
+	<li><strong>Add campaign</strong>: a name and dates to start with.</li>
+	<li><strong>Search</strong> by name, and show archived campaigns too if you need them.</li>
+	<li><strong>Dates</strong>, in your store's time zone.</li>
+	<li><strong>Discounts</strong>: how many discounts the campaign runs.</li>
+	<li><strong>State</strong>: <em>Draft</em>, <em>Scheduled</em>, <em>Active</em>, <em>Paused</em>, <em>Ended</em> or <em>Archived</em>.</li>
+</ol>
+
+## Steps
+
+1. Select **Add campaign** and enter a name and the dates.
+2. Open it, add its discounts and its storefront content (see [A campaign](/store/promotions-marketing/05-campaign/)).
+3. Select **Activate**. It runs from its start date.
+
+## Example record
+
+> Demo Home & Living's campaign **Cushion week** runs from 26/12/2026 to 26/01/2027 with one discount, *Cushion week 15%*. It's **Active**.
+
+## Where it is useful
+
+- **A seasonal sale**, such as Diwali or the year end.
+- **A launch week** for a new collection.
+
+## Good to know
+
+<Aside>
+A campaign in **Draft** does nothing. Only an activated campaign runs its discounts and content, and only between its dates.
+</Aside>
+
+## Related screens
+
+- [A campaign](/store/promotions-marketing/05-campaign/)
+- [A campaign's report](/store/promotions-marketing/06-campaign-report/)
+- [Discounts](/store/promotions-marketing/01-discounts/)

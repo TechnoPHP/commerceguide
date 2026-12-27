@@ -1,0 +1,49 @@
+---
+title: Downloads
+description: The report files you exported, kept for 7 days.
+sidebar:
+  order: 4
+---
+
+import ScreenInfo from '../../../../components/ScreenInfo.astro';
+import Shot from '../../../../components/Shot.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+<ScreenInfo where="Reports → Downloads" who="Store owners and anyone who exports reports" permission="reports.export" module="Store administration" time="Under a minute" />
+
+## What this screen is for
+
+When you export a large report, the file is made in the background. This screen shows its progress and keeps the file for 7 days.
+
+<Shot src="store/reports-downloads.png" alt="Downloads: a Refresh button, a line saying files are kept for 7 days and large files are made in the background, and No downloads yet." caption="Downloads." />
+
+<ol class="cg-callouts">
+	<li><strong>Refresh</strong>: see whether a file is ready.</li>
+</ol>
+
+## Steps
+
+1. Export a report as CSV, Excel or PDF.
+2. If it's large, open **Downloads** and select **Refresh** until it's ready.
+3. Download the file.
+
+## Example record
+
+> Demo Home & Living has **no downloads yet**.
+
+## Where it is useful
+
+- **A year of orders** as one file.
+
+## Good to know
+
+<Aside>
+You see only the files you exported yourself. After 7 days a file is gone: export it again if you need it.
+</Aside>
+
+- A CSV or Excel file with more than 5,000 rows, or a PDF with more than 500, is made in the background.
+
+## Related screens
+
+- [A report](/store/reports/02-report/)
+- [Reports](/store/reports/01-reports/)

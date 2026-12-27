@@ -1,0 +1,54 @@
+---
+title: Marketing settings
+description: The newsletter sign-up text, the confirmation email, and cart reminders.
+sidebar:
+  order: 14
+---
+
+import ScreenInfo from '../../../../components/ScreenInfo.astro';
+import Shot from '../../../../components/Shot.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+<ScreenInfo where="Marketing → Marketing settings" who="Store owners and marketing staff" permission="marketing.view (marketing.manage to change)" module="Customers and B2B" time="A few minutes" />
+
+## What this screen is for
+
+How shoppers join your newsletter: the consent text they agree to, whether checkout offers it, and the confirmation email they get.
+
+<Shot src="store/marketing-settings.png" alt="Marketing settings: Sign-up and confirmation with the consent text, Offer the newsletter at checkout ticked, the confirmation e-mail subject and text; Cart reminders with an unticked box; a Save marketing settings button; and a Mailchimp box saying it's part of the Email marketing add-on." caption="Marketing settings." />
+
+<ol class="cg-callouts">
+	<li><strong>Consent text shown at sign-up</strong>: what shoppers agree to when they sign up.</li>
+	<li><strong>Offer the newsletter at checkout</strong>: a box at checkout, left unticked for the shopper to tick.</li>
+	<li><strong>Confirmation e-mail subject</strong> and text: the email with the link to confirm.</li>
+	<li><strong>Save marketing settings</strong>.</li>
+	<li><strong>Mailchimp</strong>: part of the <em>Email marketing</em> add-on.</li>
+</ol>
+
+## Steps
+
+1. Change the **Consent text** to your own words, if you want.
+2. Tick **Offer the newsletter at checkout** to ask at checkout.
+3. Change the confirmation email's **subject** and **text**.
+4. Select **Save marketing settings**.
+
+## Example record
+
+> Demo Home & Living uses the standard consent text, "Yes, send me news and offers by e-mail. I can unsubscribe at any time.", and offers the newsletter at checkout.
+
+## Where it is useful
+
+- **Your own tone** in the consent text and the confirmation email.
+
+## Good to know
+
+<Aside>
+The checkout box is never ticked for the shopper: they tick it themselves.
+</Aside>
+
+- **Cart reminders** matter only with Mailchimp connected: by default the store's own reminders stop then, so shoppers aren't emailed twice.
+
+## Related screens
+
+- [Subscribers](/store/promotions-marketing/13-subscribers/)
+- [Plan and modules](/store/home/02-modules/)

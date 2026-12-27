@@ -1,0 +1,57 @@
+---
+title: Pages
+description: Your storefront's pages, such as About us and Contact us, and the home page.
+sidebar:
+  order: 2
+---
+
+import ScreenInfo from '../../../../components/ScreenInfo.astro';
+import Shot from '../../../../components/Shot.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+<ScreenInfo where="Online store → Pages" who="Store owners and content staff" permission="pages.view (pages.manage to change, pages.publish to publish)" module="CMS and page builder" time="A minute" />
+
+## What this screen is for
+
+The pages of your storefront that aren't products or categories: About us, Contact us, delivery information, a landing page for a sale. You build each one with the page builder.
+
+<Shot src="store/content-pages.png" alt="Pages: Redirects and New page buttons; a filter and search; a box saying Build your home page with the page builder, with a Build the home page button; and a table with About us (/pages/about-us) and Contact us (/pages/contact-us), both Published, last edited 27 Dec 2026, each with View and Duplicate." caption="Pages." />
+
+<ol class="cg-callouts">
+	<li><strong>New page</strong>: give it a title and start building.</li>
+	<li><strong>Redirects</strong>: send visitors from old addresses to new ones.</li>
+	<li><strong>Filter</strong> by status, and search by title or address.</li>
+	<li><strong>Build the home page</strong>: your own home page with the page builder.</li>
+	<li><strong>Status</strong>: <em>Published</em>, <em>Changes not published</em>, <em>Scheduled</em>, <em>Draft</em> or <em>Archived</em>.</li>
+	<li><strong>Published</strong>: shoppers can open it at its address, such as <code>/pages/about-us</code>.</li>
+</ol>
+
+## Steps
+
+1. Select **New page** and enter a title.
+2. Build it with widgets (see [A page](/store/content/03-page/)).
+3. Select **Publish…**.
+4. Add it to a [menu](/store/content/04-menus/) so shoppers can find it.
+
+## Example record
+
+> Demo Home & Living has two published pages: **About us** at `/pages/about-us` and **Contact us** at `/pages/contact-us`, with a contact form. It hasn't built its own home page, so the layout's home page is shown.
+
+## Where it is useful
+
+- **About us, delivery and returns information**, and contact pages.
+- **A landing page** for a campaign.
+
+## Good to know
+
+<Aside>
+Until you publish your own home page, the storefront shows your layout's home page.
+</Aside>
+
+- **Duplicate** makes a copy of a page to start from.
+
+## Related screens
+
+- [A page](/store/content/03-page/)
+- [Menus](/store/content/04-menus/)
+- [Redirects](/store/content/06-redirects/)

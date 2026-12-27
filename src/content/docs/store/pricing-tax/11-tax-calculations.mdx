@@ -1,0 +1,53 @@
+---
+title: Tax calculations
+description: 'The log of every tax calculation at checkout: the address, the tax and why.'
+sidebar:
+  order: 11
+---
+
+import ScreenInfo from '../../../../components/ScreenInfo.astro';
+import Shot from '../../../../components/Shot.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+<ScreenInfo where="Tax → Tax calculations" who="Store owners and finance staff" permission="tax.view" module="Tax" time="A minute" />
+
+## What this screen is for
+
+Each time checkout works out tax, the store keeps a record of it here: when, for which cart, to which address, from which source, and how much. Open one to see each line and rate.
+
+<Shot src="store/tax-calculations.png" alt="Tax calculations: a status filter set to Every status, and a table of calculations with when, the cart reference, the destination, the source and the tax; the two newest are to New Delhi, rules, 7474.42 INR, Taxed; the rest are 0.00 INR, No obligation." caption="Tax calculations." />
+
+<ol class="cg-callouts">
+	<li><strong>Status</strong>: show every calculation, or only one status.</li>
+	<li><strong>Reference</strong>: the cart or order it was for.</li>
+	<li><strong>Tax</strong>: how much tax it came to. <strong>Source</strong> says where it came from: <em>rules</em> means your tax rates.</li>
+	<li><strong>Taxed</strong>: tax was added.</li>
+	<li><strong>No obligation</strong>: the address was in a place where you don't collect tax, so no tax was added.</li>
+</ol>
+
+## Steps
+
+1. Find the calculation by its date or destination.
+2. Open it from **When** to see each line, rate and level.
+
+## Example record
+
+> On 27/12/2026, Meera Kapoor's checkout for a Sheesham Bed to New Delhi was taxed **7,474.42 INR** of GST, from the store's rates. The calculations from 25/12/2026 show **No obligation**: they came before the store started collecting tax in India.
+
+## Where it is useful
+
+- **A customer questions the tax** on their order.
+- **Checking a new rate** works on real orders.
+
+## Good to know
+
+<Aside>
+Checkout can work out a cart's tax at more than one step, so the same cart can appear more than once.
+</Aside>
+
+- Tests from [Check tax](/store/pricing-tax/10-check-tax/) are logged only when **Save to the calculation log** is ticked.
+
+## Related screens
+
+- [Check tax](/store/pricing-tax/10-check-tax/)
+- [An order](/store/sales/02-order/)

@@ -1,0 +1,49 @@
+---
+title: Media
+description: The images for your pages, with alt text, stored in your store's own media storage.
+sidebar:
+  order: 5
+---
+
+import ScreenInfo from '../../../../components/ScreenInfo.astro';
+import Shot from '../../../../components/Shot.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+<ScreenInfo where="Online store → Media" who="Store owners and content staff" permission="media.view (media.manage to upload and change)" module="CMS and page builder" time="A minute per image" />
+
+## What this screen is for
+
+The **media library**: the images you use on your pages and in your design. Each image can have **alt text**, a short description for people who can't see it and for search engines.
+
+<Shot src="store/content-media.png" alt="Media: a search box by name or alt text with a Search button; a box saying Set up media storage first, explaining that images are stored in the store's own Amazon S3 bucket, with a link to Settings, Integrations, Media storage; and No images yet." caption="Media, before media storage is set up." />
+
+<ol class="cg-callouts">
+	<li><strong>Search</strong> by name or alt text.</li>
+</ol>
+
+## Steps
+
+1. If the screen says **Set up media storage first**, follow its link to **Settings → Integrations → Media storage** and add your storage once.
+2. Upload images from your computer.
+3. Add **alt text** to each image.
+4. Use the images in the page builder's **Image**, **Gallery** and other widgets.
+
+## Example record
+
+> Demo Home & Living hasn't set up media storage, so it has **no images yet**.
+
+## Where it is useful
+
+- **Pictures for your pages**: a hero image, a gallery, a team photo.
+- **Finding an image** used on many pages.
+
+## Good to know
+
+<Aside>
+Images are kept in your store's own Amazon S3 storage, which you set up once. Product images are added on each [product](/store/catalog/02-product/).
+</Aside>
+
+## Related screens
+
+- [A page](/store/content/03-page/)
+- [Store design](/store/content/01-design/)

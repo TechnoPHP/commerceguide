@@ -1,0 +1,52 @@
+---
+title: A campaign's report
+description: How many shoppers saw a campaign, clicked it, used its discounts, and what it sold.
+sidebar:
+  order: 6
+---
+
+import ScreenInfo from '../../../../components/ScreenInfo.astro';
+import Shot from '../../../../components/Shot.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+<ScreenInfo where="Promotions → Campaigns → a campaign → Report" who="Store owners and marketing staff" permission="campaigns.view" module="Promotions and campaigns" time="A minute" />
+
+## What this screen is for
+
+The results of one campaign, day by day: how often it was seen and clicked, how often its discounts were used and how much they gave, and the orders and revenue that came with them.
+
+<Shot src="store/promotions-report.png" alt="Campaign report for Cushion week: From and To dates and a Download CSV button; six figures, all 0: impressions, clicks, discount uses, discount given, orders, revenue; an explanation of each; and an empty table by day." caption="A campaign's report, before any sale." />
+
+<ol class="cg-callouts">
+	<li><strong>From</strong> and <strong>To</strong>: the days to show. Empty shows the last 30 days.</li>
+	<li><strong>Download CSV</strong>: the figures as a spreadsheet file.</li>
+	<li><strong>Impressions</strong> and <strong>Clicks</strong>: page views that showed the campaign, and visits through its links.</li>
+	<li><strong>Uses</strong> and <strong>Discount</strong>: how often its discounts were used, and how much they gave.</li>
+	<li><strong>Orders</strong> and <strong>Revenue</strong>: the orders that used its discounts and their totals.</li>
+</ol>
+
+## Steps
+
+1. Open the campaign and select **Report**.
+2. Choose the dates, or leave them empty.
+3. Select **Download CSV** to keep the figures.
+
+## Example record
+
+> **Cushion week** has just started, so all its figures are still 0.
+
+## Where it is useful
+
+- **During a sale**, to see whether shoppers use it.
+- **After a sale**, to compare it with the next one.
+
+## Good to know
+
+<Aside>
+Impressions leave out bots and staff previews. Revenue leaves out cancelled orders, and counts each order on the day its discount was used.
+</Aside>
+
+## Related screens
+
+- [A campaign](/store/promotions-marketing/05-campaign/)
+- [Reports](/store/reports/01-reports/)

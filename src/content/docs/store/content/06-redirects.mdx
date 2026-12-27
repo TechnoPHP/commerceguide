@@ -1,0 +1,53 @@
+---
+title: Redirects
+description: Send visitors from an old address on your store to a new one.
+sidebar:
+  order: 6
+---
+
+import ScreenInfo from '../../../../components/ScreenInfo.astro';
+import Shot from '../../../../components/Shot.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+<ScreenInfo where="Online store → Pages → Redirects" who="Store owners and content staff" permission="pages.view (pages.manage to change)" module="CMS and page builder" time="A minute" />
+
+## What this screen is for
+
+A **redirect** sends visitors who open one address to another. Use it when a page moves, so old links, bookmarks and search results still work.
+
+<Shot src="store/content-redirects.png" alt="Redirects: a link back to Pages, an Add redirect button, an explanation, a search box, and a table with one redirect from /about to /pages/about-us, type 301, with Edit and Delete." caption="Redirects." />
+
+<ol class="cg-callouts">
+	<li><strong>Add redirect</strong>.</li>
+	<li><strong>From</strong>: an address on your store, such as <code>/about</code>.</li>
+	<li><strong>To</strong>: where visitors go: another address on your store, or a full web address.</li>
+	<li><strong>Type</strong>: <em>301</em> (moved permanently: search engines move to the new address) or <em>302</em> (moved for a while).</li>
+</ol>
+
+## Steps
+
+1. Select **Add redirect**.
+2. Enter **From** and **To**, and choose the **Type**.
+3. Save it, then open the old address to try it.
+
+## Example record
+
+> Demo Home & Living sends `/about` to its About us page at `/pages/about-us`, as a **301**.
+
+## Where it is useful
+
+- **A short address** for print, such as `/about`.
+- **Moving from another shop system**, to keep its old addresses working.
+
+## Good to know
+
+<Aside>
+Changing a published page's address adds a redirect from the old one by itself.
+</Aside>
+
+- Avoid a redirect to an address that redirects again: the [SEO health report](/store/promotions-marketing/07-seo-report/) warns about chains and loops.
+
+## Related screens
+
+- [Pages](/store/content/02-pages/)
+- [SEO health report](/store/promotions-marketing/07-seo-report/)

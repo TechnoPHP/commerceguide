@@ -1,0 +1,56 @@
+---
+title: Where you collect tax
+description: The countries and states where your store must collect tax, and your tax registration numbers.
+sidebar:
+  order: 8
+---
+
+import ScreenInfo from '../../../../components/ScreenInfo.astro';
+import Shot from '../../../../components/Shot.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+<ScreenInfo where="Tax → Where you collect tax" who="Store owners and finance staff" permission="tax.view (tax.manage to change)" module="Tax" time="A minute per place" />
+
+## What this screen is for
+
+Tax rates alone don't add tax: the store adds tax only for orders going to a place listed here. Orders to anywhere else get no tax, marked **no obligation**. Tax advisers sometimes call such a place a *nexus*.
+
+<Shot src="store/tax-nexus.png" alt="Where you collect tax: a table with India (whole country), why Registered, sourcing Destination, Collect ticked, and the registration 27AAAAA0000A1Z5 with a box to add another; below, a form with Country, State (optional), Why (Physical presence), Sourcing (Destination) and an Add button." caption="Where you collect tax." />
+
+<ol class="cg-callouts">
+	<li><strong>Why</strong> you must collect tax there: <em>Physical presence</em>, <em>Economic nexus</em> or <em>Registered</em>.</li>
+	<li><strong>Registrations</strong>: your tax numbers there, such as a GSTIN.</li>
+	<li><strong>Add</strong> a registration number, or <strong>remove</strong> one.</li>
+	<li><strong>Country</strong>: add a new place.</li>
+	<li><strong>State (optional)</strong>: leave it empty for the whole country.</li>
+	<li><strong>Sourcing</strong>: <em>Destination</em> taxes an order by the shopper's address; <em>Origin</em> taxes it by your store's location (set in <a href="/store/pricing-tax/12-tax-settings/">Tax settings</a>).</li>
+</ol>
+
+## Steps
+
+1. Choose the **Country**, and a **State** if you collect tax in only one state.
+2. Choose **Why** and **Sourcing**, and select **Add**.
+3. Enter your **Registration no.** in the new row and select **Add**.
+
+To stop collecting tax in a place for a while, untick **Collect**.
+
+## Example record
+
+> Demo Home & Living collects tax in **India (whole country)**, because it's **Registered**, by the shopper's address (**Destination**). Its registration is the test number 27AAAAA0000A1Z5.
+
+## Where it is useful
+
+- **Before your first sale**, with the country where you're registered.
+- **Selling abroad:** add a country only once you must collect tax there.
+
+## Good to know
+
+<Aside>
+Your registration numbers are printed on order documents, counter receipts and printed purchase orders.
+</Aside>
+
+## Related screens
+
+- [Tax rates](/store/pricing-tax/07-tax-rates/)
+- [Check tax](/store/pricing-tax/10-check-tax/)
+- [Tax settings](/store/pricing-tax/12-tax-settings/)
