@@ -141,8 +141,10 @@ export async function exampleValues(page, swaps = []) {
 		// (?token=…, &key=…) as an example value.
 		const secure = new RegExp(`http://([a-z0-9.-]+\\.${platform.replace('.', '\\.')})`, 'gi');
 		const secret = /([?&](?:token|key|secret)=)[A-Za-z0-9_-]{12,}/gi;
+		// CG-E2: the start of a store API key (the admin shows it to tell keys apart) as an example.
+		const apiKey = /\bsk_[A-Za-z0-9]{4,}/g;
 		const swap = (s) => pairs.reduce((acc, [from, to]) => (from ? acc.split(from).join(to) : acc), s)
-			.replace(local, platform).replace(secure, 'https://$1').replace(secret, '$1example-secret-key');
+			.replace(local, platform).replace(secure, 'https://$1').replace(secret, '$1example-secret-key').replace(apiKey, 'sk_Ex4mple7');
 		const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
 		for (let n = walk.nextNode(); n; n = walk.nextNode()) {
 			n.nodeValue = swap(n.nodeValue);

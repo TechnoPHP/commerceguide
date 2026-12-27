@@ -93,7 +93,7 @@ const screens = [
 	['inventory-count', firstLink(`${A}/catalog/inventory/counts`, `/counts/${uuid}`), m('main th{Expected}@before', 'main th{Counted}@before', 'main th{Difference}@before', 'main button{Save counts}', 'main button{Complete and post}', 'main button{Cancel count}')],
 
 	['sales-orders', `${A}/sales/orders`, m('main a.btn{Export CSV}', 'main input.form-control', 'main select', 'main select{Any payment}', 'main label{From}', 'main th{Status}@after', 'main th{Payment}@after', 'main th{Shipping}@after')],
-	['sales-order', firstLink(`${A}/sales/orders`, `/sales/orders/${uuid}`), { ...m('main .badge{Open}@corner', 'main button{Ship or hand over}', 'main button{Record payment}', 'main button{Adjust}@above', 'main button{Cancel order}@above', 'main a.btn{Invoice}@above', 'main h2{Payments}', 'main h2{Timeline}', 'main h2{Customer}'), tabs: true }],
+	['sales-order', firstLink(`${A}/sales/orders`, `/sales/orders/${uuid}`, '2026-000008'), { ...m('main .badge{Open}@corner', 'main button{Ship or hand over}', 'main button{Record payment}', 'main button{Adjust}@above', 'main button{Cancel order}@above', 'main a.btn{Invoice}@above', 'main h2{Payments}', 'main h2{Timeline}', 'main h2{Customer}'), tabs: true }],
 	['sales-shipping', `${A}/sales/shipping`, m('main button{Add zone}', 'main h2{India}', 'main th{Free from}@after', 'main button{Add a method}', 'main h2{What would an address pay}', 'main h2{Shipping settings}')],
 	['sales-checkout-settings', `${A}/sales/checkout-settings`, m('main .form-check{Shoppers can check out}', 'main label{Order number prefix}', 'main .form-check{Bank transfer}', 'main .form-check{Cash on delivery}', 'main .form-check{Offer}', 'main .form-check{Send cart reminders}', 'main button.btn-primary{Save}')],
 	['sales-returns', `${A}/sales/returns`, m('main a.btn{Returns settings}', 'main input.form-control', 'main select', 'main th{Status}@after', 'main .badge{Requested}@right')],
@@ -197,8 +197,33 @@ const screens = [
 	['notifications-tasks', `${A}/notifications/tasks`, m('main th{How often}@after', 'main th{Last run}@after', 'main th{Result}@after')],
 	['assistant-settings', `${A}/assistant/settings`, m('main .form-check{Chat on the storefront}', 'main .form-check{AI answer above}', 'main .form-check{Admin search assistant}', 'main label{Greeting}', 'main label{Your instructions}', 'main label{Questions per day}', 'main label{Keep conversations for}', 'main button{Save}')],
 	['assistant-conversations', `${A}/assistant/conversations`, m('main select', 'main th{Who}@after', 'main th{Channel}@after', 'main th{Messages}@after', 'main h2{Usage}')],
+	// CG-E2: the add-ons. The warehouse app is taken at phone size (options.phone), as it is used.
+	['inventory-bins', `${A}/catalog/inventory/bins`, { ...m('main a.btn{Open the warehouse screens}', 'main label{Location}', 'main button.nav-link{Stock in bins}', 'main a.btn{Print all bin labels}', 'main button{Stop using bins}', 'main h2{Zones}', 'main button{Add zone}', 'main h2{Bins}', 'main button{Add bins}', 'main th{Capacity}@after'), maxHeight: 1600 }],
+	['inventory-pick-lists', `${A}/catalog/inventory/pick-lists`, m('main a.btn{Open the warehouse screens}', 'main h2{To pick}', 'main button{Make a list of the next orders}', 'main th{Waiting since}@after', 'main h2{Lists}', 'main th{Picked}@after', 'main a.btn{Print}')],
+	['inventory-warehouse-dashboard', `${A}/catalog/inventory/warehouse-dashboard`, m('main h2{Pickers today}', 'main label{Ship within}', 'main label{Orders per list}', 'main label{Expiry alert}', 'main label{Minimum shelf life}')],
+	['inventory-lots', `${A}/catalog/inventory/lots`, m('main input[placeholder^="Find a lot"]', 'main input[placeholder^="Find a serial"]', 'main h2{Expiring within 30 days}', 'main h3{Expired, set aside}')],
+	['warehouse-menu', `${A}/warehouse`, { phone: true, ...m('a.btn{Pick}', 'a.btn{Pack}', 'a.btn{Put away}', 'a.btn{Move}', 'a.btn{Replenish}', 'a.btn{Count}', 'a.btn{Look up}') }],
+	['warehouse-pick', `${A}/warehouse/pick`, { phone: true, ...m('button{Start the next orders}', '.list-group-item{P-000001}') }],
+	['warehouse-putaway', `${A}/warehouse/putaway`, { phone: true, ...m('.list-group-item{Block-Print Cushion Cover — Indigo}') }],
+	['warehouse-lookup', `${A}/warehouse/lookup`, { phone: true, ...m('button{OK}') }],
+	['sales-warranty', `${A}/sales/warranty`, m('main a.btn{Registered products}', 'main select', 'main .badge{Requested}@right')],
+	['sales-warranty-claim', firstLink(`${A}/sales/warranty`, `/sales/warranty/claims/${uuid}`), m('main .badge{Requested}@right', 'main h2{Problem}', 'main button{Approve}', 'main label{Reason (to reject)}', 'main button{Reject}')],
+	['sales-warranty-registrations', `${A}/sales/warranty/registrations`, m('main h2{Register a product by hand}', 'main label{Serial number}', 'main button{Register}', 'main button{Search}', 'main th{Warranty until}@after', 'main th{Claim}@after')],
+	['hub-home', `${A}/integrations-hub`, m('main a.btn{API keys}', 'main a.btn{Imports}', 'main h2{Zoho Books}', 'main .badge{Off}@below', 'main h2{Records}')],
+	['hub-logs', `${A}/integrations-hub/logs`, m('main label{Connection}', 'main label{Result}')],
+	['hub-zoho-books', `${A}/integrations-hub/zoho-books`, m('main label{Grant code}', 'main button{Connect}', 'main h2{Mapping}', 'main button{Load taxes and items}', 'main h3{Taxes by GST rate}', 'main h3{Payment modes}', 'main button{Save mapping}')],
+	['hub-tally', `${A}/integrations-hub/tally`, m('main button{Export now}')],
+	['hub-zoho-crm', `${A}/integrations-hub/zoho-crm`, m('main label{Grant code}', 'main button{Send existing customers}', 'main h2{Mapping}', 'main h3{Store values}', 'main button{Save mapping}')],
+	['hub-amazon', `${A}/integrations-hub/amazon`, m('main h2{Amazon.in}', 'main h2{Listings}', 'main label{Show}')],
+	['hub-flipkart', `${A}/integrations-hub/flipkart`, m('main h2{Flipkart}', 'main h2{Listings}', 'main label{Show}')],
+	['hub-imports', `${A}/imports`, m('main a.btn{Export stock and prices}', 'main label{What the file holds}', 'main label{File (CSV or Excel)}', 'main h2{Saved mappings}', 'main h2{Recent stock and price imports}')],
+	['hub-api-keys', `${A}/api-keys`, m('main button{New key}', 'main th{Key}@after', 'main th{May}@after', 'main button{Calls}', 'main button{Revoke}')],
+	['settings-stores', `${A}/settings/stores`, m('main h2{Stores}', 'main .badge{Main}@right', 'main button{Open}', 'main h3{New store}', 'main button{Make the store}')],
+	['settings-integration-mailchimp', `${A}/settings/integrations/mailchimp`, m('main .badge{Not set up}@right', 'main h3{Provided by the platform}', 'main label{Audience ID}', 'main label{API key}', 'main label{Webhook secret}', 'main button{Test connection}')],
+	['settings-integration-shiprocket', `${A}/settings/integrations/shiprocket`, m('main .badge{Not set up}@right', 'main label{API user e-mail}', 'main label{Webhook token}', 'main button{Test connection}')],
+
 	['assistant-conversation', firstLink(`${A}/assistant/conversations`, `/assistant/conversations/${uuid}`), m('main h1', 'main button{Delete conversation}')],
-	['settings-integrations', `${A}/settings/integrations`, m('main h2{Media storage}', 'main .badge{Not set up}@right', 'main h2{Email (SMTP)}', 'main h2{AI provider}', 'main h2{Razorpay}', 'main h2{Coming later}')],
+	['settings-integrations', `${A}/settings/integrations`, m('main h2{Media storage}', 'main .badge{Not set up}@before', 'main h2{Email (SMTP)}', 'main h2{AI provider}', 'main h2{Razorpay}', 'main h2{Coming later}')],
 	['settings-integration', `${A}/settings/integrations/smtp`, m('main .badge{Not set up}@right', 'main .form-check{Enabled}', 'main label{SMTP host}', 'main label{Encryption}', 'main label{From email}', 'main label{Password}', 'main button{Save}', 'main h3{Test the connection}', 'main button{Test connection}')],
 ];
 
@@ -226,6 +251,7 @@ try {
 	for (const [name, where, options = {}] of screens) {
 		if (only.length && !only.some((o) => name.startsWith(o))) continue;
 		try {
+			await page.setViewportSize(options.phone ? { width: 390, height: 844 } : storeWindow.viewport);
 			const path = typeof where === 'function' ? await where(page) : where;
 			await open(page, path);
 			if (outlineOnly) { await outline(page, name); }
