@@ -1,6 +1,6 @@
 // Checks that every link inside the built site (dist/) points to a page that exists.
 //   npm run check:links   (after npm run build)
-import { readFileSync, readdirSync, statSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
 
 const root = join(process.cwd(), 'dist');
@@ -32,4 +32,22 @@ for (const f of files) {
 	}
 }
 console.log(`${files.length} pages checked, ${broken} broken link(s).`);
+
+// CG-G (store app CR-24): the apps' Help buttons must open pages that exist. Checked when the apps
+// sit next to the guide, as on the development computer; elsewhere skipped, and it says so.
+const maps = [
+	['store admin', join(process.cwd(), '..', 'shopify', 'frontend', 'src', 'app', 'helpLinks.ts'), /\['[^']*', '(\/[^']*)'\]/g, '/store/'],
+	['Enroll', join(process.cwd(), '..', 'onboardai-cake', 'config', 'guide_links.php'), /=>\s*'(\/[^']*)'/g, '/enroll/'],
+];
+for (const [app, file, re, start] of maps) {
+	if (!existsSync(file)) {
+		console.log(`${app} Help links: skipped (${file} not found).`);
+		continue;
+	}
+	const targets = [...new Set([start, ...[...readFileSync(file, 'utf8').matchAll(re)].map((x) => x[1])])];
+	const missing = targets.filter((t) => !pages.has(t));
+	for (const t of missing) console.log(`BROKEN ${t}  (${app} Help button)`);
+	broken += missing.length;
+	console.log(`${app} Help links: ${targets.length} pages checked, ${missing.length} missing.`);
+}
 process.exitCode = broken ? 1 : 0;

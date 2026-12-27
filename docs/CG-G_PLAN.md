@@ -2,7 +2,7 @@
 
 **Asked (2026-12-27):** "carry on with the guide", answered with "Help links in the apps". This is PLAN.md's optional item: "a '?' in each admin screen opening its guide page."
 
-**Status:** planned 2026-12-27, waiting for approval. The apps' side is the store app's CR-24 (`shopify/docs/IMPLEMENTATION/CR_24_PLAN.md`), which covers the store admin and Enroll.
+**Status:** approved 2026-12-27; implemented 2026-12-28 ([CG-G_LOG.md](CG-G_LOG.md)). The apps' side is the store app's CR-24 (`shopify/docs/IMPLEMENTATION/CR_24_PLAN.md`), which covers the store admin and Enroll.
 
 ## The guide's side
 

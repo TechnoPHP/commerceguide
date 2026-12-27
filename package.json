@@ -14,7 +14,8 @@
     "check:links": "node tools/check-links.mjs",
     "check:pages": "node tools/check-pages.mjs",
     "shots:store-owner": "node tools/shots/store-owner.mjs",
-    "shots:store": "node tools/shots/store-admin.mjs"
+    "shots:store": "node tools/shots/store-admin.mjs",
+    "help-links": "node tools/help-links.mjs"
   },
   "dependencies": {
     "@astrojs/starlight": "^0.43.4",

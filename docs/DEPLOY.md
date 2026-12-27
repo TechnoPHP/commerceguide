@@ -27,7 +27,8 @@ On the build computer, in the `commerceguide` folder:
 1. `npm ci`: installs the exact versions in `package-lock.json`. It is needed only after a fresh checkout or a change to `package.json`.
 2. `npm run build`: makes `dist/`. Hidden pages (`draft: true`) are left out of the build.
 3. Run the checks. All three must pass:
-   - `npm run check:links`: 0 broken links;
+   - `npm run check:links`: 0 broken links, also for the pages the apps' Help buttons open (when the apps sit next to the guide);
+   - `npm run help-links -- --check`: the store admin's Help map is up to date. If it isn't, run `npm run help-links` and commit the changed `frontend/src/app/helpLinks.ts` in the store app;
    - `npm run check:pages`: 0 problems (screen boxes, pictures, alt texts, numbered notes against markers, no local host or secret);
    - no page names the store app's code name: in PowerShell, `(Get-ChildItem dist -Recurse -Filter *.html | Select-String -Pattern "shopify" -SimpleMatch | Measure-Object).Count` must be `0`.
 4. Open `npm run preview`, or the local address `guide.saleswim.local`, and look at the home page, one store page and the search.
@@ -55,6 +56,9 @@ Static files need no Apache restart.
 
 - Open `https://guide.yourplatform.example/`, a store page, a picture, the search (type "order"), and an address that doesn't exist (it must show the guide's own *Page not found*).
 - Check `https://guide.yourplatform.example/sitemap-index.xml` exists.
+- **The first time only, turn on the apps' Help buttons:**
+  - in the store app and in Enroll, set `GUIDE_URL=https://guide.yourplatform.example` (in `config/.env`, or a `config/guide_local.php` like the development one);
+  - open one admin screen in each app and check that its **?** opens the right page.
 
 ## Notes
 
