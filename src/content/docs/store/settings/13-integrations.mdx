@@ -1,0 +1,58 @@
+---
+title: Integrations
+description: Connect your own services, such as your mail server, file storage, payments, maps, analytics, the AI provider and SMS.
+sidebar:
+  order: 13
+---
+
+import ScreenInfo from '../../../../components/ScreenInfo.astro';
+import Shot from '../../../../components/Shot.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+<ScreenInfo where="Store → Settings → Integrations" who="Store owners" permission="integrations.view (integrations.manage to change)" time="A glance" />
+
+## What this screen is for
+
+Your store can use your own accounts with outside services: your own file storage, your own mail server, Google Maps and Analytics, the AI provider for the [shop assistant](/store/assistant/01-settings/), Razorpay for online payments and MSG91 for SMS and WhatsApp. Each card says whether it is set up and on.
+
+<Shot src="store/settings-integrations.png" alt="Settings, Integrations tab, with cards for Media storage (S3), Email (SMTP), Google Maps, Google Analytics, AI provider, Razorpay payments and MSG91 (SMS and WhatsApp), each Not set up and Disabled, with a short description. Under them, Coming later: more payment providers (Stripe, PayPal), a tax provider (Stripe Tax, Avalara or TaxJar) and more marketing e-mail services (Brevo, Klaviyo)." caption="Integrations." />
+
+<ol class="cg-callouts">
+	<li><strong>Media storage (S3)</strong>: your own Amazon S3 bucket for the store's images and files.</li>
+	<li><strong>Status</strong>: <em>Not set up</em>, <em>Set up</em> or <em>Needs attention</em>. Under the description, whether it is enabled.</li>
+	<li><strong>Email (SMTP)</strong>: send the store's emails through your own mail server. See [the store email](/store/settings/14-integration/).</li>
+	<li><strong>AI provider</strong>: Claude, OpenAI or Gemini, with your own API key, for the RAG Chatbot.</li>
+	<li><strong>Razorpay payments</strong>: card, UPI, netbanking and wallet payments, paid straight into your Razorpay account.</li>
+	<li><strong>Coming later</strong>: services that aren't available yet.</li>
+</ol>
+
+## Steps
+
+1. Select an integration's name.
+2. Fill in its fields from your account with that service, then save.
+3. If it has **Test connection**, test it, then tick **Enabled**.
+
+## Example record
+
+> In **Demo Home & Living**, nothing is set up, so the store uses the platform's own mail and storage, and the shop assistant and Razorpay are off.
+
+## Where it is useful
+
+- **Your own sender address** for every email: Email (SMTP).
+- **Online payments**: Razorpay.
+- **Text messages** for order updates: MSG91.
+
+## Good to know
+
+<Aside>
+Keys and passwords you enter are stored encrypted and never shown again. Leave such a field empty to keep the saved value.
+</Aside>
+
+- Some add-ons put their own cards here, such as email marketing (Mailchimp) and shipping carriers.
+- The Google Maps key is public (it is used in the shopper's browser): restrict it to your store's domains in Google Cloud.
+
+## Related screens
+
+- [The store email (SMTP)](/store/settings/14-integration/)
+- [RAG Chatbot settings](/store/assistant/01-settings/)
+- [Notification settings](/store/settings/10-notifications/)

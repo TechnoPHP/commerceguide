@@ -1,0 +1,60 @@
+---
+title: The store email (SMTP)
+description: Send your store's emails through your own mail server, and test it.
+sidebar:
+  order: 14
+---
+
+import ScreenInfo from '../../../../components/ScreenInfo.astro';
+import Shot from '../../../../components/Shot.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+<ScreenInfo where="Store → Settings → Integrations → Email (SMTP)" who="Store owners" permission="integrations.view (integrations.manage to change)" time="Ten minutes" />
+
+## What this screen is for
+
+Every integration has a page like this one: its fields, **Save**, and often **Test the connection**. This is the store email. With it, admin invitations, password resets and customer emails go out from your own mail server and address. Until it is enabled and its last test passed, they go through the platform's mail server.
+
+<Shot src="store/settings-integration.png" alt="Settings, Integrations, Email (SMTP), Not set up: send all store emails through your own mail server, used only when enabled and the last connection test passed. Fields: Enabled (not ticked), SMTP host, Port 587, Encryption STARTTLS, Username, From name, From email, Reply-to email, Password (Password is not set), and Save. Test the connection: not tested since the last change, Also send a test email to (optional), and Test connection." caption="The store email (SMTP)." />
+
+<ol class="cg-callouts">
+	<li><strong>Status</strong> of the integration.</li>
+	<li><strong>Enabled</strong>: tick it once the test passes.</li>
+	<li><strong>SMTP host</strong> and <strong>Port</strong> from your mail provider.</li>
+	<li><strong>Encryption</strong>, usually STARTTLS on port 587.</li>
+	<li><strong>From email</strong>: the address shoppers see. <strong>From name</strong> and <strong>Reply-to email</strong> are above and below it.</li>
+	<li><strong>Password</strong> of the mail account. It is never shown: leave it empty to keep the saved one.</li>
+	<li><strong>Save</strong>.</li>
+	<li><strong>Test the connection</strong>: the result of the last test, or "Not tested since the last change".</li>
+	<li><strong>Test connection</strong>, and if you enter an address, a test email to it.</li>
+</ol>
+
+## Steps
+
+1. Enter the **SMTP host**, **Port**, **Encryption** and **Username** from your mail provider.
+2. Enter the **From name**, **From email**, a **Reply-to email** if you want one, and the **Password**.
+3. Select **Save**.
+4. Enter your own address under **Also send a test email to** and select **Test connection**.
+5. When the test passes, tick **Enabled** and save again.
+
+## Example record
+
+> **Demo Home & Living** hasn't set up its own mail server, so the dashboard's checklist still shows "Set up and test your store email (SMTP)".
+
+## Where it is useful
+
+- **Emails from your own domain**, such as orders@yourshop.example, which are less likely to land in spam.
+
+## Good to know
+
+<Aside type="caution">
+Any change to the settings needs a new test. Until it passes, the store goes back to the platform's mail server.
+</Aside>
+
+- Many mail providers need an app password rather than your normal sign-in password.
+
+## Related screens
+
+- [Integrations](/store/settings/13-integrations/)
+- [Messages](/store/notifications/01-messages/)
+- [Dashboard](/store/home/01-dashboard/)
