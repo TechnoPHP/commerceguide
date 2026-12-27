@@ -67,3 +67,26 @@ Plan: [CG-F_PLAN.md](CG-F_PLAN.md).
 - `docs/DEPLOY.md`: covers the address and `site` in `astro.config.mjs` (Starlight then writes the sitemap), the build and its three checks, a copy to a new folder with a folder swap (with a way back), the checks after the copy, search and caching. Nothing was deployed.
 - `deploy/apache/guide.production.example.conf`: HTTPS with an HTTP redirect, the 404 page, the `.wasm` type, one-year caching for `/_astro/`, `no-cache` for HTML, and security headers. The address is the example `guide.yourplatform.example`.
 - `CG-F_RECORD.md` written. CG-F_PLAN is marked implemented, and PLAN.md C8 has CG-F done.
+
+## After CG-F — 2026-12-27: pictures retaken for store app CR-22
+
+- Store app **CR-22** fixed issues 1 to 11 from the CG-E log; see the store app's `CR_22_IMPLEMENTATION_LOG.md`.
+- **Retaken:** 32 pictures, in two runs with one sign-in each (17:48 and 18:21 IST). They show:
+  - one highlighted menu item;
+  - "1 condition", "1 order", "Open" badges;
+  - the self-approval note, "Walk-in", the contracts table inside its box;
+  - "8 % off the selling price" with the contract's own days;
+  - days as 27/12/2026;
+  - all five connections in the call log filter.
+- **`pricing-price-list`** now picks "Trade prices" by name, because the contract's list is now first in Price lists.
+- **Alt texts and examples updated:**
+  - A dealer company (Kabir Rao, the approval level), Quotes, Price lists, Tax rates;
+  - Supplier invoices, A supplier invoice;
+  - Registered products, A warranty claim;
+  - Pick lists, Pick and pack;
+  - the dashboard (an order on hold, Walk-in), Approvals (the note), Call log.
+- **Not changed:** date boxes still show mm/dd/yyyy. On Windows, Chromium's date boxes follow the computer's region format; `--lang`, `locale`, full Chromium (`channel: 'chromium'`) and `LANG` were tried and none changed it.
+- **Two new store issues seen:**
+  - the dashboard's payment and fulfilment badges are in lower case;
+  - the dealer page's Company box says "Orders above: No approval needed" although the company has an approval level.
+- Build: 175 pages. check:links: 0 broken. check:pages: 0 problems. 0 "shopify" in dist.

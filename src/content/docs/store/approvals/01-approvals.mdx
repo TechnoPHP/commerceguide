@@ -15,7 +15,7 @@ import { Aside } from '@astrojs/starlight/components';
 
 Some things your team does need a second person's yes: requisitions, purchase orders, credit for a dealer, refunds, order adjustments and large till discounts. Each request waits here for the people who may approve it, level by level. You approve or reject it with a reason, and the person who asked is told.
 
-<Shot src="store/approvals-inbox.png" alt="Approvals: tabs Waiting for you, Your requests, Decided by you and All; a Show filter set to Everything; two requests waiting: Requisition R-000001, Restock for Cushion week, 16500.00, asked by Asha Demo, at level 1, Everyone who can approve, waiting for Asha Demo; and Credit for Kaveri Interiors (example), limit 150000.00, terms Net 30, Contract KI-2027-01, 150000.00, at level 1, Credit check; each with Approve, Reject and Withdraw. Under them, Your stand-in with Stand-in, From and Until, and Save stand-in." caption="Approvals." />
+<Shot src="store/approvals-inbox.png" alt="Approvals: tabs Waiting for you, Your requests, Decided by you and All; a Show filter set to Everything; two requests waiting: Requisition R-000001, Restock for Cushion week, 16500.00, asked by Asha Demo, at level 1, Everyone who can approve, waiting for Asha Demo; and Credit for Kaveri Interiors (example), limit 150000.00, terms Net 30, Contract KI-2027-01, 150000.00, at level 1, Credit check; each with the note You asked for this. You can decide it because nobody else in the store may, and Approve, Reject and Withdraw. Under them, Your stand-in with Stand-in, From and Until, and Save stand-in." caption="Approvals." />
 
 <ol class="cg-callouts">
 	<li><strong>Waiting for you</strong>: the requests you can decide now.</li>
@@ -35,7 +35,7 @@ Some things your team does need a second person's yes: requisitions, purchase or
 
 ## Example record
 
-> Two requests wait for **Asha Demo**: requisition **R-000001** for 16,500.00, and the credit for **Kaveri Interiors (example)**, 150,000.00 on Net 30 terms, from contract KI-2027-01. Asha is the only person in the demo store, so she is the one who can approve.
+> Two requests wait for **Asha Demo**: requisition **R-000001** for 16,500.00, and the credit for **Kaveri Interiors (example)**, 150,000.00 on Net 30 terms, from contract KI-2027-01. Asha asked for both and is the only person in the demo store who may approve, so the app lets her decide them and says so on each request.
 
 ## Where it is useful
 
@@ -46,7 +46,7 @@ Some things your team does need a second person's yes: requisitions, purchase or
 ## Good to know
 
 <Aside>
-Nobody approves their own request unless nobody else can. In a store where the owner works alone, the owner approves.
+Nobody approves their own request unless nobody else can. In a store where the owner works alone, the owner approves, and the request says so: *You asked for this. You can decide it because nobody else in the store may.*
 </Aside>
 
 - Approvers are reminded after 24 hours. After 72 hours, the next level (or everyone who can approve) may decide too.

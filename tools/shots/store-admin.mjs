@@ -119,7 +119,7 @@ const screens = [
 
 	// CG-D. "Check" and "test" screens are opened, not run; "New …" forms are opened, not saved.
 	['pricing-price-lists', `${A}/pricing/price-lists`, m('main button{Add price list}', 'main th{For}@after', 'main th{Rule}@after', 'main th{Dates}@after', 'main .badge{Live}@right', 'main button{Edit}')],
-	['pricing-price-list', firstLink(`${A}/pricing/price-lists`, `/price-lists/${uuid}`), m('main label{Add a product}', 'main th{Selling price}@after', 'main th{Prices in this list}@after', 'main button{Add quantity tier}')],
+	['pricing-price-list', firstLink(`${A}/pricing/price-lists`, `/price-lists/${uuid}`, 'Trade prices'), m('main label{Add a product}', 'main th{Selling price}@after', 'main th{Prices in this list}@after', 'main button{Add quantity tier}')],
 	['pricing-markups', `${A}/pricing/markups`, m('main label{On}', 'main label{Markup %}', 'main button{Preview}')],
 	['pricing-customer-groups', `${A}/pricing/customer-groups`, m('main button{Add group}', 'main th{Code}@after', 'main th{Members}@after', 'main button{Members}')],
 	['pricing-check', `${A}/pricing/check`, m('main label{Product}', 'main .form-check{A visitor}', 'main label{Quantity}', 'main label{At (empty = now)}', 'main button{Check price}')],
