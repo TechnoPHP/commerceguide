@@ -90,3 +90,17 @@ Plan: [CG-F_PLAN.md](CG-F_PLAN.md).
   - the dashboard's payment and fulfilment badges are in lower case;
   - the dealer page's Company box says "Orders above: No approval needed" although the company has an approval level.
 - Build: 175 pages. check:links: 0 broken. check:pages: 0 problems. 0 "shopify" in dist.
+
+## After CR-23 — 2026-12-27: the two store issues fixed
+
+- **Store app:** CR-23 (`f58c1b9`, pushed) fixed both issues listed above.
+  - The dashboard's Recent orders now uses the Orders list's words ("Unpaid", "Not shipped").
+  - The dealer page's Company box reads the company's approval levels ("25000.00 need approval (Orders from 25,000)").
+- **Pictures retaken** (one `shots:store` run at about 23:35, `--only=home-dashboard,b2b-dealer`, which also retook `b2b-dealers`):
+  - `home-dashboard`;
+  - `b2b-dealer`;
+  - `b2b-dealers`, no visible change.
+- **Text updated:**
+  - the dashboard's alt text names the badges;
+  - the dealer page's alt text and its Company callout describe the Orders above row.
+
