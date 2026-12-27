@@ -60,6 +60,13 @@ const firstLink = (list, pattern, words = '') => async (page) => {
 	return hit[0];
 };
 const uuid = '[0-9a-f-]{32,36}$';
+/** The till, after choosing its register on this device (a browser setting, not a store change). */
+const choosePosRegister = (name) => async (page) => {
+	await open(page, `${A}/pos`);
+	const use = page.getByRole('button', { name: `Use ${name}` });
+	if (await use.count()) await use.click();
+	return `${A}/pos`;
+};
 const m = (...marks) => ({ marks });
 
 const screens = [
@@ -94,7 +101,7 @@ const screens = [
 	['sales-return-settings', `${A}/sales/returns/settings`, m('main label{Return window}', 'main .form-check{Guests can return}', 'main label{Restocking fee}', 'main label{Reason 1}', 'main label{At fault (reason 1)}', 'main button{Add a reason}', 'main label{Who pays}', 'main label{Returns come back to}', 'main button{Save returns settings}')],
 
 	['customers-list', `${A}/customers`, m('main input.form-control', 'main select', 'main select{Retail and dealers}', 'main th{Group}@after', 'main th{Status}@after')],
-	['customers-customer', firstLink(`${A}/customers`, `/customers/${uuid}`), { ...m('main button.btn-primary{Edit}', 'main button{Send password reset}', 'main button{Disable}', 'main h2{Addresses}', 'main h2{Marketing consent}', 'main button{Make this customer a dealer}', 'main label{New note}'), tabs: true }],
+	['customers-customer', firstLink(`${A}/customers`, `/customers/${uuid}`), { ...m('main button.btn-primary{Edit}', 'main button{Send password reset}', 'main button{Disable}', 'main h2{Addresses}', 'main h2{Marketing consent}', 'main h2{Dealer company}', 'main label{New note}'), tabs: true }],
 
 	['settings-general', `${A}/settings/general`, m('main label{Business name}', 'main label{Legal name}', 'main label{Contact email}', 'main label{Support email}', 'main button.btn-primary{Save}')],
 	['settings-regional', `${A}/settings/regional`, m('main label{Language and format}', 'main label{Time zone}', 'main label{Default currency}', 'main label{Weight unit}', 'main label{Dimension unit}', 'main button.btn-primary{Save}')],
@@ -167,6 +174,33 @@ const screens = [
 	['purchasing-return', firstLink(`${A}/purchasing/returns`, `/returns/${uuid}`), m('main .badge{Sent back}@right', 'main th{From}@after', 'main th{Reason}@after', 'main label{Credit note number}', 'main button{Record credit}')],
 	['purchasing-reports', `${A}/purchasing/reports`, m('main label{Report}', 'main label{From}', 'main a.btn{Download CSV}', 'main th{Ordered}@before', 'main th{Returned}@before')],
 	['purchasing-settings', `${A}/purchasing/settings`, m('main label{Approval limit}', 'main label{Default delivery Location}', 'main button{Save settings}')],
+	// CG-E1: B2B, approvals, the point of sale, notifications and automations, the assistant, settings left.
+	['b2b-dealers', `${A}/dealers`, m('main a.btn{Applications}', 'main input.form-control', 'main select', 'main th{Credit}@after', 'main .badge{Dealer}@right', 'main .badge{Applied}@right')],
+	['b2b-dealer', firstLink(`${A}/dealers`, `/dealers/${uuid}`, 'Kaveri'), m('main .badge{Dealer}@right', 'main h2{Company}', 'main h2{People}', 'main h2{Purchasing and approvals}', 'main h2{Contracts}', 'main button{New quote}', 'main h2{Tax exemption certificates}', 'main h2{Credit}', 'main h2{Notes}')],
+	['b2b-applications', `${A}/dealer-applications`, m('main th{Applicant}@after', 'main th{Business}@after', 'main th{Documents}@after', 'main th{Received}@after')],
+	['b2b-quotes', `${A}/quotes`, m('main select', 'main th{Dealer}@after', 'main th{Valid until}@after', 'main .badge{Sent}@right')],
+	['b2b-quote', firstLink(`${A}/quotes`, `/quotes/${uuid}`), m('main .badge{Sent}@right', 'main th{Their price}@after', 'main th{Cost}@after', 'main th{Quoted price}@after', 'main label{Add a product}', 'main label{Can be ordered until}', 'main label{Message to the dealer}', 'main button{Save and send}')],
+	['b2b-tax-certificates', `${A}/tax-exemptions`, m('main select')],
+	['b2b-settings', `${A}/settings/b2b`, m('main th{Orders above}@after', 'main th{Approved by}@after', 'main button{Add a level}', 'main button{Save}')],
+	['approvals-inbox', `${A}/approvals`, m('main button.nav-link{Waiting for you}', 'main button.nav-link{Your requests}', 'main select', 'main h2{Requisition}', 'main .badge{Waiting for approval}@right', 'main button{Approve}', 'main h2{Your stand-in}')],
+	['approvals-settings', `${A}/settings/approvals`, m('main h2{Requisitions}', 'main .badge{Default}@right', 'main h2{Purchase orders}', 'main h2{Credit requests}', 'main label{Level 2}', 'main button{Back to the default}', 'main h2{Refunds}')],
+	// Choosing the device's register is kept in this browser only: nothing is saved in the store.
+	['pos-register', choosePosRegister('Counter 1'), m('header button{Change register}', 'main label{Scan or search}', 'main aside button{Choose}', 'main input[aria-label="Coupon code"]', 'main aside button.btn-success', 'main aside button{Discount}', 'main aside button{Parked}', 'main aside button{Return}', 'main aside button{Shift}')],
+	['pos-shifts', `${A}/pos/shifts`, m('main select', 'main th{Register}@after', 'main th{Closed}@after', 'main th{Difference}@before', 'main .badge{Open}@right')],
+	['pos-shift', firstLink(`${A}/pos/shifts`, `/pos/shifts/${uuid}`, 'SH-000001'), m('main button{Print}', 'main th{Sales}@after', 'main th{Opening float}@after', 'main th{Cash sales}@after', 'main th{Expected}@after')],
+	['pos-registers', `${A}/pos/registers`, m('main button{New register}', 'main th{Location}@after', 'main th{Walk-in prices}@after', 'main .badge{Open SH}@right', 'main button{Edit Counter 1}', 'main h2{POS settings}', 'main label{Largest manual discount}', 'main .form-check{Card}', 'main label{Receipt paper}', 'main button{Save POS settings}')],
+	['notifications-messages', `${A}/notifications`, m('main a.btn{Automations}', 'main label{Status}', 'main label{Channel}', 'main label{Recipient}')],
+	['notifications-templates', `${A}/notifications/templates`, { ...m('main h2{To customers}', 'main th{Sent when}@after', 'main th{Channels}@after', 'main h2{To store admins}', 'main h2{To suppliers}'), maxHeight: 1600 }],
+	['notifications-template', firstLink(`${A}/notifications/templates`, '/notifications/templates/[^/]+/email$'), m('main button.nav-link{English}', 'main .form-check{Send this message}', 'main label{Subject}', 'main label{Message}', 'main button{Preview}', 'main label{Send a test}', 'main h2{Placeholders}', 'main h2{Versions}')],
+	['notifications-automations', `${A}/automations`, m('main a.btn{New rule}', 'main th{When}@after', 'main th{Runs}@after', 'main .form-check{On}')],
+	['notifications-automation', firstLink(`${A}/automations`, `/automations/${uuid}`, 'Big'), m('main label{When}', 'main label{Field}', 'main label{Value}', 'main label{Wait (minutes)}', 'main label{Action 1}', 'main label{Action 2}', 'main .form-check{Rule is on}', 'main button{Try with the last event}', 'main h2{Recent runs}')],
+	['notifications-tasks', `${A}/notifications/tasks`, m('main th{How often}@after', 'main th{Last run}@after', 'main th{Result}@after')],
+	['assistant-settings', `${A}/assistant/settings`, m('main .form-check{Chat on the storefront}', 'main .form-check{AI answer above}', 'main .form-check{Admin search assistant}', 'main label{Greeting}', 'main label{Your instructions}', 'main label{Questions per day}', 'main label{Keep conversations for}', 'main button{Save}')],
+	['assistant-conversations', `${A}/assistant/conversations`, m('main select', 'main th{Who}@after', 'main th{Channel}@after', 'main th{Messages}@after', 'main h2{Usage}')],
+	['assistant-conversation', firstLink(`${A}/assistant/conversations`, `/assistant/conversations/${uuid}`), m('main h1', 'main button{Delete conversation}')],
+	['settings-integrations', `${A}/settings/integrations`, m('main h2{Media storage}', 'main .badge{Not set up}@right', 'main h2{Email (SMTP)}', 'main h2{AI provider}', 'main h2{Razorpay}', 'main h2{Coming later}')],
+	['settings-integration', `${A}/settings/integrations/smtp`, m('main .badge{Not set up}@right', 'main .form-check{Enabled}', 'main label{SMTP host}', 'main label{Encryption}', 'main label{From email}', 'main label{Password}', 'main button{Save}', 'main h3{Test the connection}', 'main button{Test connection}')],
+	['forms-subscribers', `${A}/forms/subscribers`, m('main a.btn{Export CSV}', 'main label{E-mail}', 'main button{Add}', 'main label{Import CSV}', 'main button{Ask legacy subscribers}', 'main th{Source}@after', 'main .badge{Subscribed}@right')],
 ];
 
 let page;
