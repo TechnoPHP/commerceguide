@@ -35,3 +35,29 @@ Plan: [CG-F_PLAN.md](CG-F_PLAN.md).
   - **Redirects:** `credit-requests` (to Approvals, credit requests) and `forms/subscribers` (to Marketing → Subscribers).
   - **The same editor as a page already shown:** `discounts/new` (A discount), `automations/new` (An automation) and `reports/custom/:uuid` (Report builder).
 - **Result:** no admin screen is missing from the guide. No new pages.
+
+## F2-0 — 2026-12-27: FAQ, What's new, the page check, the read-through
+
+- **FAQ** (`help/faq.mdx`): 8 questions from owners and staff. Every answer comes from an existing page or the store app's own labels, such as the hold reasons in `frontend/src/modules/sales/api.ts` `HOLD`, and the maintenance bar from `docs/STOREFRONT.md`. The questions:
+  - an invitation link that doesn't work;
+  - no reset email;
+  - a lost two-step login phone;
+  - why an order is on hold;
+  - available is less than on the shelf;
+  - a customer didn't get the email;
+  - closing the shop for a while.
+- **What's new** (`help/whats-new.mdx`): version 1.0 of 27 December 2026, what the guide covers. Added to the Help sidebar.
+- **`tools/check-pages.mjs`** (`npm run check:pages`). It checks:
+  - the screen box on every screen page;
+  - each picture: it exists and has an alt text;
+  - no unused pictures, except `store/store-home.png`, which `store-owner.mjs` saves as a check of where sign-in lands and no page shows;
+  - for each store admin picture, the number of markers against the numbered notes;
+  - no local host, code name or secret-looking value on a visible page (example values are allowed).
+  - Hidden pages are skipped, but their pictures count as used.
+- **Two marker mismatches found and fixed in the shot script**, with no change to any picture: `home-modules` had an "Available as an add-on" marker, but every module is in the plan now; `notifications-templates` had a "To suppliers" marker below the picture's cut.
+- **Read-through** of the entry pages: home, Get started, the store and Enroll indexes, the four visible role pages, and the Help pages.
+  - Fixed: Get started step 3 still said "The eCommerce Store guide will cover this screen by screen". Steps 3 to 5 now link the store pages.
+  - Fixed: the store staff description said "a store staff".
+  - Added: the new dealer-approval page on the owner and staff role pages.
+  - The screen pages were each read and their pictures looked at when they were written (CG-C to CG-F1). This time they were checked by the scripts and by searching for leftover "later part" notes: only the two hidden pages have them.
+- Build: 175 HTML pages (174 visible content pages and the 404 page). check:links: 0 broken. check:pages: 0 problems. 0 "shopify" in dist.

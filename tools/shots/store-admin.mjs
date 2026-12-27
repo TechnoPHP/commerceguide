@@ -75,7 +75,7 @@ const screens = [
 	['account-two-step', `${A}/account/two-step`, m('main button{Set up two-step login}')],
 
 	['home-dashboard', `${A}`, m('main a.btn{View store}', 'main h2{Set up your store}', 'main .adm-stat', 'main h2{Net sales}', 'main h2{Waiting for you}', 'main h2{Top products}', 'main h2{Recent orders}')],
-	['home-modules', `${A}/modules`, { ...m('main h2{Catalog}', 'main .badge{In your plan}@right', 'main .badge{Available as an add-on}@right'), maxHeight: 1500 }],
+	['home-modules', `${A}/modules`, { ...m('main h2{Catalog}', 'main .badge{In your plan}@right'), maxHeight: 1500 }],
 	['home-system', `${A}/system`, m('main button{Refresh}', 'main h2{Store}', 'main th{Service}@after', 'main .badge{Operational}@right')],
 
 	['catalog-products', `${A}/catalog/products`, m('main button{Add product}', 'main a.btn{Import CSV}', 'main input.form-control-sm', 'main select', 'main th{Status}@after', 'main .badge{draft}@right')],
@@ -192,7 +192,7 @@ const screens = [
 	['pos-shift', firstLink(`${A}/pos/shifts`, `/pos/shifts/${uuid}`, 'SH-000001'), m('main button{Print}', 'main th{Sales}@after', 'main th{Opening float}@after', 'main th{Cash sales}@after', 'main th{Expected}@after')],
 	['pos-registers', `${A}/pos/registers`, m('main button{New register}', 'main th{Location}@after', 'main th{Walk-in prices}@after', 'main .badge{Open SH}@right', 'main button{Edit Counter 1}', 'main h2{POS settings}', 'main label{Largest manual discount}', 'main .form-check{Card}', 'main label{Receipt paper}', 'main button{Save POS settings}')],
 	['notifications-messages', `${A}/notifications`, m('main a.btn{Automations}', 'main label{Status}', 'main label{Channel}', 'main label{Recipient}')],
-	['notifications-templates', `${A}/notifications/templates`, { ...m('main h2{To customers}', 'main th{Sent when}@after', 'main th{Channels}@after', 'main h2{To store admins}', 'main h2{To suppliers}'), maxHeight: 1600 }],
+	['notifications-templates', `${A}/notifications/templates`, { ...m('main h2{To customers}', 'main th{Sent when}@after', 'main th{Channels}@after', 'main h2{To store admins}'), maxHeight: 1600 }],
 	['notifications-template', firstLink(`${A}/notifications/templates`, '/notifications/templates/[^/]+/email$'), m('main button.nav-link{English}', 'main .form-check{Send this message}', 'main label{Subject}', 'main label{Message}', 'main button{Preview}', 'main label{Send a test}', 'main h2{Placeholders}', 'main h2{Versions}')],
 	['notifications-automations', `${A}/automations`, m('main a.btn{New rule}', 'main th{When}@after', 'main th{Runs}@after', 'main .form-check{On}')],
 	['notifications-automation', firstLink(`${A}/automations`, `/automations/${uuid}`, 'Big'), m('main label{When}', 'main label{Field}', 'main label{Value}', 'main label{Wait (minutes)}', 'main label{Action 1}', 'main label{Action 2}', 'main .form-check{Rule is on}', 'main button{Try with the last event}', 'main h2{Recent runs}')],

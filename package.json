@@ -12,6 +12,7 @@
     "shots:enroll-owner": "node tools/shots/enroll-owner.mjs",
     "shots:enroll-staff": "node tools/shots/enroll-staff.mjs",
     "check:links": "node tools/check-links.mjs",
+    "check:pages": "node tools/check-pages.mjs",
     "shots:store-owner": "node tools/shots/store-owner.mjs",
     "shots:store": "node tools/shots/store-admin.mjs"
   },

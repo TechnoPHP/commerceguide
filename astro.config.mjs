@@ -63,6 +63,7 @@ export default defineConfig({
 					items: [
 						{ label: 'Glossary', slug: 'help/glossary' },
 						{ label: 'Questions and problems', slug: 'help/faq' },
+						{ label: "What's new", slug: 'help/whats-new' },
 					],
 				},
 			],
