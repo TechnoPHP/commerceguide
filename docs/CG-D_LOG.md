@@ -75,3 +75,9 @@ Committed: `2a492ff`.
 **More store app wording seen (reported to the user):** the dashboard's "Today" card says "1 orders"; the Tax calculations empty state says "(Phase 13)"; the discount's Usage box says "(cart and checkout come in a later phase)"; Check tax starts on the country *US*, not the store's country.
 
 Committed: `1981c1c` (pages and sidebar), `994b54f` (recipes, glossary, roles, landing page, CG-C examples).
+
+### After store app CR-18 (same day)
+
+- The store app fixed what the pictures showed (CR-18): the http request keys, "&amp;" in the page builder, the phase numbers, Check tax's starting country, "1 orders".
+- **One retake run** at 09:18, after the hour's password-reset limit: `--only=purchasing-order,home-dashboard,tax-check,discounts-discount,content-page,reports-list` (9 pictures with the prefixes). The purchase order now shows the goods receipt by Asha Demo. Check tax starts on *India*. The page builder shows "Demo Home & Living". The dashboard says "1 order". The discount's Usage box and Reports have no phase numbers. The only API error was the expected 400 for the used invitation.
+- **Check tax page:** the note now says the test starts on the store's country.

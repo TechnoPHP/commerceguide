@@ -47,14 +47,17 @@
 - The demo store's CR-17 records and the Procurement add-on.
 - The owner's store password is whatever the last run set: random and never saved.
 
-## Found in the store app (reported to the user, not changed)
+## Found in the store app
 
-- `newKey()` in the inventory, POS, procurement, sales and warehouse screens uses `crypto.randomUUID`, which a plain-http page doesn't have (local only; production is on https).
-- The page builder's Text widget summary shows `&amp;` for "&".
-- Phase numbers on screens: Reports ("the purchasing report of Phase 17"), Tax calculations ("Phase 13"), the discount's Usage box ("a later phase").
-- Check tax starts on the country *US*, not the store's country.
-- "Location" with a capital L mid-sentence in some labels.
-- The dashboard's "1 orders".
+Fixed the same day by the store app's **CR-18**, and the pictures retaken:
+
+- `newKey()` in the inventory, POS, procurement, sales and warehouse screens used `crypto.randomUUID`, which a plain-http page doesn't have.
+- The page builder's Text widget summary showed `&amp;` for "&".
+- Phase numbers on screens: Reports, Tax calculations, the discount's Usage box (and Integrations and the design settings).
+- Check tax started on the country *US*; it now starts on the store's country.
+- The dashboard's "1 orders" (and "1 orders recovered" on Orders).
+
+Not changed: "Location" with a capital L. The admin writes it that way in about 40 places and the guide follows it, so it's left as the app's own word.
 
 ## For CG-E
 
