@@ -61,3 +61,9 @@ Plan: [CG-F_PLAN.md](CG-F_PLAN.md).
   - Added: the new dealer-approval page on the owner and staff role pages.
   - The screen pages were each read and their pictures looked at when they were written (CG-C to CG-F1). This time they were checked by the scripts and by searching for leftover "later part" notes: only the two hidden pages have them.
 - Build: 175 HTML pages (174 visible content pages and the 404 page). check:links: 0 broken. check:pages: 0 problems. 0 "shopify" in dist.
+
+## F2-1 — 2026-12-27: deploy steps and the record
+
+- `docs/DEPLOY.md`: covers the address and `site` in `astro.config.mjs` (Starlight then writes the sitemap), the build and its three checks, a copy to a new folder with a folder swap (with a way back), the checks after the copy, search and caching. Nothing was deployed.
+- `deploy/apache/guide.production.example.conf`: HTTPS with an HTTP redirect, the 404 page, the `.wasm` type, one-year caching for `/_astro/`, `no-cache` for HTML, and security headers. The address is the example `guide.yourplatform.example`.
+- `CG-F_RECORD.md` written. CG-F_PLAN is marked implemented, and PLAN.md C8 has CG-F done.

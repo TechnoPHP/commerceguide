@@ -148,7 +148,7 @@ The guide is large (about 200 screens), so it is done in parts. Each part is app
 | **CG-C** | Store: catalog, inventory, sales, customers, settings. **Done:** [CG-C_RECORD.md](CG-C_RECORD.md) |
 | **CG-D** | Store: purchasing, pricing, tax, marketing, promotions, content and design, reports. **Done:** [CG-D_RECORD.md](CG-D_RECORD.md) |
 | **CG-E** | Store: B2B, dealers, contracts, approvals, warehouse, POS, integrations, automations, the assistant, stores. **Done:** [CG-E1_RECORD.md](CG-E1_RECORD.md), [CG-E2_RECORD.md](CG-E2_RECORD.md) |
-| **CG-F** | The storefront, the shopper's and dealer buyer's guides, recipes, FAQ, what's new; a final review; the deploy steps |
+| **CG-F** | ~~The storefront, the shopper's and dealer buyer's guides~~ (left out on 2026-12-27: the guide is for retailers; the shopper pages are kept, hidden); dealer orders waiting for approval and quote requests; FAQ, what's new; a final review; the deploy steps. **Done:** [CG-F_RECORD.md](CG-F_RECORD.md) |
 
 ## 3. Questions
 

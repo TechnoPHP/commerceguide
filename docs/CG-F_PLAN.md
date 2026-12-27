@@ -1,6 +1,6 @@
 # CG-F — Plan: hide the shopper pages, two admin records, FAQ, What's new, the final review and the deploy steps
 
-**Status:** planned 2026-12-27; approved 2026-12-27 with these changes from the user:
+**Status:** planned 2026-12-27; approved 2026-12-27; implemented 2026-12-27 ([CG-F_RECORD.md](CG-F_RECORD.md)). Approved with these changes from the user:
 
 - "this user guide is not for the store front customers, it is for the admins who are retailers."
 - The storefront is left out of the guide.
