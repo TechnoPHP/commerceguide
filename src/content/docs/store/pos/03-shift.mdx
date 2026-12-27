@@ -1,0 +1,46 @@
+---
+title: A shift
+description: The end-of-day report of one till shift, its sales and its cash drawer.
+sidebar:
+  order: 3
+---
+
+import ScreenInfo from '../../../../components/ScreenInfo.astro';
+import Shot from '../../../../components/Shot.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+<ScreenInfo where="Point of sale → Shifts → a shift" who="Store owners and shop managers" permission="pos.cash" module="Point of sale" time="A minute" />
+
+## What this screen is for
+
+The **end-of-day report** of one shift: how many sales, their total, discounts, tax and returns; what was paid by each method; and the cash drawer, from the opening float to the cash counted. Print it for your records.
+
+<Shot src="store/pos-shift.png" alt="Shift SH-000001, end-of-day report, with a Print button. Counter 1, opened and closed 27/12/2026 by Asha Demo. Sales: 2 sales, total 12996.00, discounts 0.00, tax 1982.44, returns (0) 0.00. By payment: cash 4998.00, card 7998.00. Cash drawer: opening float 5000.00, cash sales 4998.00, cash refunds 0.00, paid in 0.00, paid out 0.00, expected 9998.00, counted 9998.00, difference 0.00. Note: Counted at closing. Drawer movements: the opening float of 5000.00." caption="A shift." />
+
+<ol class="cg-callouts">
+	<li><strong>Print</strong> the report.</li>
+	<li><strong>Sales</strong>: the number of sales, their total, discounts, tax and returns.</li>
+	<li><strong>Opening float</strong>: the cash in the drawer when the shift opened.</li>
+	<li><strong>Cash sales</strong>, then cash refunds and cash paid in or out during the shift.</li>
+	<li><strong>Expected</strong>: what the drawer should hold. <strong>Counted</strong> is what was counted at closing, and <strong>Difference</strong> the gap between them.</li>
+</ol>
+
+## Example record
+
+> **SH-000001** opened with a float of **5,000.00**. It sold **12,996.00** in two sales, 4,998.00 in cash and 7,998.00 by card. The drawer should hold 9,998.00, and 9,998.00 was counted: no difference.
+
+## Where it is useful
+
+- **Closing the day:** print the report and keep it with the cash.
+- **A difference:** look at the drawer movements and the cash refunds.
+
+## Good to know
+
+<Aside>
+Close a shift from the till: **Shift**, then enter the **Cash counted** and select **Close shift**. The report is fixed from then on.
+</Aside>
+
+## Related screens
+
+- [Shifts](/store/pos/02-shifts/)
+- [The till](/store/pos/01-till/)

@@ -1,0 +1,43 @@
+---
+title: Shifts
+description: Every till shift, open and closed, with the difference counted at closing.
+sidebar:
+  order: 2
+---
+
+import ScreenInfo from '../../../../components/ScreenInfo.astro';
+import Shot from '../../../../components/Shot.astro';
+
+<ScreenInfo where="Point of sale → Shifts" who="Store owners and shop managers" permission="pos.cash" module="Point of sale" time="A glance" />
+
+## What this screen is for
+
+A **shift** is the time a register is open: from the opening float in the morning to the cash count at closing. This list shows every shift, who opened and closed it, and whether the cash counted matched what was expected.
+
+<Shot src="store/pos-shifts.png" alt="Shifts: a filter set to Open and closed, and a table with SH-000002, Open, Counter 1, opened 27/12/2026 at 1:13:31 pm by Asha Demo; and SH-000001, Counter 1, opened 1:13:30 pm and closed 1:13:31 pm by Asha Demo, difference 0.00." caption="Shifts." />
+
+<ol class="cg-callouts">
+	<li><strong>Show</strong>: open and closed shifts, or only one of them.</li>
+	<li><strong>Register</strong> the shift was on.</li>
+	<li><strong>Opened</strong> and <strong>Closed</strong>: when, and by whom.</li>
+	<li><strong>Difference</strong>: cash counted minus cash expected. A minus means cash is missing.</li>
+	<li><strong>Open</strong>: the shift is still running.</li>
+</ol>
+
+## Steps
+
+1. Choose what to **Show**.
+2. Select a shift's number to open [its end-of-day report](/store/pos/03-shift/).
+
+## Example record
+
+> **SH-000001** on Counter 1 closed with a difference of **0.00**. **SH-000002** is open.
+
+## Where it is useful
+
+- **Every evening:** check that each closed shift has a difference of 0.00.
+
+## Related screens
+
+- [A shift](/store/pos/03-shift/)
+- [The till](/store/pos/01-till/)

@@ -1,0 +1,60 @@
+---
+title: Registers and settings
+description: Your tills, where they sell from, and the store's point-of-sale settings.
+sidebar:
+  order: 4
+---
+
+import ScreenInfo from '../../../../components/ScreenInfo.astro';
+import Shot from '../../../../components/Shot.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+<ScreenInfo where="Point of sale → Registers and settings" who="Store owners and shop managers" permission="pos.sell (pos.manage to change)" module="Point of sale" time="A few minutes" />
+
+## What this screen is for
+
+A **register** is one till: a counter in one of your locations. Stock comes off that location, and tax is worked out there. Below the registers are the settings for every till: the largest discount a cashier may give, the ways to pay and the receipt.
+
+<Shot src="store/pos-registers.png" alt="Registers: a New register button and a table with Counter 1, Main showroom, walk-in prices Standard, shift Open SH-000002, with Edit Counter 1 and Archive Counter 1. POS settings: largest manual discount without a manager 10.00 %; Card (the shop's own terminal) and UPI (the shop's own QR) ticked; other ways to pay, empty; receipt paper 80 mm receipt printer; Offer to e-mail the receipt ticked; and Save POS settings." caption="Registers and settings." />
+
+<ol class="cg-callouts">
+	<li><strong>New register</strong>: its name, location, walk-in prices and receipt header and footer.</li>
+	<li><strong>Location</strong> the register sells from and is taxed at.</li>
+	<li><strong>Walk-in prices</strong>: <em>Standard prices</em>, or a customer group's prices for shoppers who aren't signed in.</li>
+	<li><strong>Shift</strong>: the open shift, if there is one.</li>
+	<li><strong>Edit</strong> or <strong>Archive</strong> the register.</li>
+	<li><strong>POS settings</strong> for every register.</li>
+	<li><strong>Largest manual discount without a manager (%)</strong>: above this, the discount waits for approval.</li>
+	<li><strong>Ways to pay</strong>: card on your own terminal, UPI on your own QR code, and others such as a gift voucher, one per line.</li>
+	<li><strong>Receipt paper</strong>: an 80 mm receipt printer or A4.</li>
+	<li><strong>Save POS settings</strong>.</li>
+</ol>
+
+## Steps
+
+1. Select **New register**.
+2. Enter a **Name** such as "Counter 1", choose the **Location** and the **Walk-in prices**.
+3. Add a **Receipt header** and **Receipt footer** if you want, such as your address and returns policy, then save.
+
+## Example record
+
+> **Counter 1** sells from the **Main showroom** at standard prices. Its receipt starts with "Demo Home & Living, Main showroom" and ends with "Thank you for shopping with us." A cashier may give up to **10 %** off without a manager.
+
+## Where it is useful
+
+- **A second counter** in the same shop: a second register at the same location.
+- **A trade counter:** walk-in prices from the trade customer group.
+
+## Good to know
+
+<Aside>
+Discounts above the limit go to [Approvals](/store/approvals/01-approvals/), unless the cashier may give large manual discounts.
+</Aside>
+
+- An archived register can't sell any more. Its old shifts stay.
+
+## Related screens
+
+- [The till](/store/pos/01-till/)
+- [Shifts](/store/pos/02-shifts/)
+- [Locations](/store/settings/04-locations/)

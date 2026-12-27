@@ -1,0 +1,63 @@
+---
+title: The till
+description: Sell at the counter, scan products, take cash, card or UPI and print the receipt.
+sidebar:
+  order: 1
+---
+
+import ScreenInfo from '../../../../components/ScreenInfo.astro';
+import Shot from '../../../../components/Shot.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+<ScreenInfo where="Point of sale → Open the POS" who="Cashiers and shop staff" permission="pos.sell (pos.cash for the shift, pos.refund for returns)" module="Point of sale" time="Under a minute a sale" />
+
+## What this screen is for
+
+The **till** is the selling screen for your shop counter. It fills the whole browser window. Choose this device's register once, open a shift with the cash in the drawer, then scan or search products, take the money and give the receipt. The prices, discounts and tax come from your store, the same as online, and stock comes off the register's location.
+
+<Shot src="store/pos-register.png" alt="The till: a dark bar with Point of sale, Counter 1, Main showroom, Shift SH-000002, and Change register and Back to admin buttons. On the left, Scan or search (F2) with a box for barcode, SKU or name, and Scan a product to start a sale. On the right, Customer Walk-in with Choose; a Coupon code box with Apply; a Pay (F4) button; and Discount, Park, Parked, Return, Shift and Discard buttons." caption="The till." />
+
+<ol class="cg-callouts">
+	<li><strong>Change register</strong>: the bar shows the register, its location and the open shift. Each device remembers its own register.</li>
+	<li><strong>Scan or search</strong> by barcode, SKU or name. Press <kbd>F2</kbd> to jump here.</li>
+	<li><strong>Customer</strong>: <em>Walk-in</em>, or <strong>Choose</strong> a customer so the sale goes on their account and their prices apply.</li>
+	<li><strong>Coupon code</strong>: a discount code, the same as at your online checkout.</li>
+	<li><strong>Pay</strong>, or <kbd>F4</kbd>: take cash, card, UPI or another way to pay, or split between them.</li>
+	<li><strong>Discount</strong> a line or the whole sale. Above the store's limit, a manager approves.</li>
+	<li><strong>Park</strong> the sale to serve someone else, and <strong>Parked</strong> to pick it up again.</li>
+	<li><strong>Return</strong>: take back items from an earlier sale and refund them.</li>
+	<li><strong>Shift</strong>: the running totals, cash paid in or out, and <strong>Close shift</strong>. <strong>Discard</strong> drops the sale.</li>
+</ol>
+
+## Steps
+
+1. The first time on a device, choose the register, such as **Use Counter 1**. If no shift is open, enter the **opening float** and select **Open shift**.
+2. Scan or search each product. Change the quantity with **−** and **+**.
+3. **Choose** the customer if they have an account, and enter a coupon code if they have one.
+4. Select **Pay**. Add **Cash**, **Card** or **UPI** for the amount. For cash, enter the cash given to see the change.
+5. Select **Complete sale**, then print the receipt or email it.
+
+## Example record
+
+> At **Counter 1** in the Main showroom, shift **SH-000001** sold two **Floating Wall Shelves** for 4,998.00 in cash and two **Metro Bar Stools** for 7,998.00 by card. Those sales are orders **2026-000010** and **2026-000011**, marked **POS** in [Orders](/store/sales/01-orders/).
+
+## Where it is useful
+
+- **A showroom or shop** that also sells online, with one stock and one set of prices.
+- **A dealer at the counter:** choose them as the customer and select **On account (dealer credit)** when paying.
+
+## Good to know
+
+<Aside type="caution">
+The till needs a connection. If the device goes offline, the sale is kept and you finish it when the connection is back. Selling offline isn't possible.
+</Aside>
+
+- Card and UPI are taken on your shop's own terminal or QR code. The till records the amount and a reference; it doesn't connect to the terminal.
+- Products with serial numbers ask for each serial when you pay.
+- Every sale becomes an order with the channel *POS*, paid and collected at the counter.
+
+## Related screens
+
+- [Shifts](/store/pos/02-shifts/)
+- [Registers and settings](/store/pos/04-registers/)
+- [Orders](/store/sales/01-orders/)

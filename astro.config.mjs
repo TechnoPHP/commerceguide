@@ -45,6 +45,7 @@ export default defineConfig({
 						{ label: 'Customers', items: [{ autogenerate: { directory: 'store/customers' } }] },
 						{ label: 'B2B', items: [{ autogenerate: { directory: 'store/b2b' } }] },
 						{ label: 'Approvals', items: [{ autogenerate: { directory: 'store/approvals' } }] },
+						{ label: 'Point of sale', items: [{ autogenerate: { directory: 'store/pos' } }] },
 						{ label: 'Pricing and tax', items: [{ autogenerate: { directory: 'store/pricing-tax' } }] },
 						{ label: 'Promotions and marketing', items: [{ autogenerate: { directory: 'store/promotions-marketing' } }] },
 						{ label: 'Content and design', items: [{ autogenerate: { directory: 'store/content' } }] },
