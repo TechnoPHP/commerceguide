@@ -1,0 +1,72 @@
+---
+title: A dealer company
+description: One dealer company's details, people, approval rules, contracts, credit, tax certificates and notes.
+sidebar:
+  order: 2
+---
+
+import ScreenInfo from '../../../../components/ScreenInfo.astro';
+import Shot from '../../../../components/Shot.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+<ScreenInfo where="Customers → Dealers → a company" who="Store owners and the staff who look after business customers" permission="customers.view (customers.manage for people, dealers.review to decide, credit.manage and credit.approve for credit, contracts.manage for contracts)" module="Customers and B2B" time="A few minutes" />
+
+## What this screen is for
+
+Everything about one dealer company in one place: its details and dealer group, the people who buy for it, how its orders are approved, its contract, its credit and its tax certificates. Opening a company's page is recorded in the audit log.
+
+<Shot src="store/b2b-dealer.png" alt="Kaveri Interiors (example), marked Dealer, with a Suspend button. Company: legal name, tax number, email, phone, dealer group Trade, no approval needed. People: Arjun Mehta, Admin, no limit, and an Invite by email form. Purchasing and approvals: the store's default approval levels, budget and order details, and buyers. Contracts: KI-2027-01, In effect, 2026-12-27 to 2027-12-26, Net 30 with a limit of 150000.00, credit waiting for approval, 8 % off, with This dealer's quotes and New quote. Tax exemption certificates: none. Credit: no credit terms yet, and a request for a limit of 150000.00, Net 30, waiting at the Credit check level. Notes." caption="A dealer company." />
+
+<ol class="cg-callouts">
+	<li><strong>Status</strong> and the decision buttons: <strong>Approve</strong> or <strong>Reject</strong> an applicant, <strong>Suspend</strong> a dealer, <strong>Reinstate</strong> a suspended one.</li>
+	<li><strong>Company</strong>: legal name, tax number, contact details and the <strong>Dealer group</strong>, whose price lists and discounts apply to the company's people.</li>
+	<li><strong>People</strong>: who buys for the company, their role (<em>Admin</em>, <em>Approver</em>, <em>Buyer</em> or <em>Viewer</em>) and spending limit. <strong>Invite by email</strong> adds someone.</li>
+	<li><strong>Purchasing and approvals</strong>: the company's approval levels (or the store default), a budget per month or quarter, whether a PO number or cost centre is needed, and each buyer's limits.</li>
+	<li><strong>Contracts</strong>: the contract in effect, with its dates, payment terms and credit limit, minimum order, range of products and prices. <strong>Change</strong>, <strong>Renew</strong>, <strong>End</strong> or <strong>Upload signed copy</strong>.</li>
+	<li><strong>This dealer's quotes</strong> and <strong>New quote</strong>: see [Quotes](/store/b2b/04-quotes/).</li>
+	<li><strong>Tax exemption certificates</strong> the company uploaded, with <strong>Verify</strong> and <strong>Reject</strong>.</li>
+	<li><strong>Credit</strong>: the approved limit and payment terms, what is unpaid on account, and a credit request waiting for approval, with its approval levels.</li>
+	<li><strong>Notes</strong> for your team. The company never sees them.</li>
+</ol>
+
+## Steps
+
+To give a dealer credit terms:
+
+1. In **Credit**, select **Request credit terms**.
+2. Enter the **Credit limit**, choose the **Payment terms** (for example *Net 30*) and add a note for the approver.
+3. Send the request. Someone else approves it, level by level, in [Approvals](/store/approvals/01-approvals/).
+
+To set up a contract:
+
+1. In **Contracts**, select **New contract**.
+2. Enter the **Reference**, the dates and what happens **At the end** (prices and terms stop, or are kept until renewed).
+3. Add payment terms and a credit limit if they're part of the contract, a minimum order value, and the products or categories the company may order. Leave the range empty for everything.
+4. **Save** it as a draft, set its prices from the **Prices** link, then **Activate** it.
+
+## Example record
+
+> **Kaveri Interiors (example)** is a dealer in the group **Trade**, with **Arjun Mehta** as its Admin. Its contract **KI-2027-01** runs from 27/12/2026 to 26/12/2027 at **8 % off** the selling price, with **Net 30** terms and a credit limit of **150,000.00**. Activating the contract asked for that credit, which now waits at the **Credit check** level.
+
+## Where it is useful
+
+- **A new trade customer:** approve them with a dealer group, then add a contract.
+- **A dealer who stopped paying:** **Suspend credit**, or **Suspend** the company.
+- **A large project:** **New quote** for agreed prices.
+
+## Good to know
+
+<Aside>
+Credit is always approved by someone other than the person who asked for it. In a store with one owner and no other staff, the owner is the only one who can approve.
+</Aside>
+
+- A contract has its own price list, named after the contract. It shows on [Price lists](/store/pricing-tax/01-price-lists/) and follows the contract's dates.
+- A contract's payment terms and credit limit go to credit approval when you activate it.
+- The company's own Admins can also set approval levels, budgets and buyers' limits in their account.
+
+## Related screens
+
+- [Dealers](/store/b2b/01-dealers/)
+- [Quotes](/store/b2b/04-quotes/)
+- [Approvals](/store/approvals/01-approvals/)
+- [Settings → B2B approvals](/store/b2b/07-b2b-approvals/)

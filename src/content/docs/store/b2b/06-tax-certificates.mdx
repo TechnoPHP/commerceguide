@@ -1,0 +1,51 @@
+---
+title: Tax certificates
+description: Tax exemption certificates from your customers, to check and verify.
+sidebar:
+  order: 6
+---
+
+import ScreenInfo from '../../../../components/ScreenInfo.astro';
+import Shot from '../../../../components/Shot.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+<ScreenInfo where="Customers → Tax certificates" who="Store owners and the staff who check tax documents" permission="tax_exemptions.manage" module="Customers and B2B" time="A minute per certificate" />
+
+## What this screen is for
+
+Some buyers don't pay tax on what they buy from you, such as resellers, exempt organisations or government bodies. They upload a **tax exemption certificate**. You check each one here and verify it with its dates, or reject it.
+
+<Shot src="store/b2b-tax-certificates.png" alt="Tax exemption certificates: a filter set to To check, and the message Nothing here." caption="Tax certificates." />
+
+<ol class="cg-callouts">
+	<li><strong>Show</strong>: <em>To check</em>, <em>Expiring within 30 days</em>, <em>Expired</em>, <em>Verified</em> or <em>Rejected</em>.</li>
+</ol>
+
+## Steps
+
+1. Choose **To check**.
+2. Select **Document** to open the certificate.
+3. Select **Verify**, then confirm **Valid from** and **Valid until**. Or select **Reject** and give a reason, which the dealer sees.
+
+## Example record
+
+> The demo store has no certificates, so the list is empty. Each certificate in the list shows its holder, type (such as *Resale certificate*), number, country and region, dates and status.
+
+## Where it is useful
+
+- **A reseller's first order:** verify their certificate before they check out.
+- **Once a month:** choose *Expiring within 30 days* and ask for new certificates.
+
+## Good to know
+
+<Aside>
+A verified certificate counts only for its country and region, and only between its dates. Being a dealer never makes anyone exempt.
+</Aside>
+
+- Dealer Admins upload certificates from their account; your staff can upload them too.
+- Uploads need the store's file storage to be set up.
+
+## Related screens
+
+- [A dealer company](/store/b2b/02-dealer/)
+- [Check tax](/store/pricing-tax/10-check-tax/)

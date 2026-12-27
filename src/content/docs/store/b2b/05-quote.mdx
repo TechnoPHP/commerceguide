@@ -1,0 +1,58 @@
+---
+title: A quote
+description: Set the prices, the date and a message for one quote, then send it to the dealer.
+sidebar:
+  order: 5
+---
+
+import ScreenInfo from '../../../../components/ScreenInfo.astro';
+import Shot from '../../../../components/Shot.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+<ScreenInfo where="Customers → Quotes → a quote" who="Store owners and sales staff" permission="quotes.view (quotes.manage to change and send)" module="Customers and B2B" time="A few minutes" />
+
+## What this screen is for
+
+One quote: the products and quantities, the price you offer for each, the date it can be ordered until and a message to the dealer. Next to your price you see the dealer's own price and, if you may see costs, your cost and margin.
+
+<Shot src="store/b2b-quote.png" alt="Quote Q-00001, Sent, for Kaveri Interiors (example), made by staff, with the note that a changed quote must be sent again. Lines: Six-Seater Dining Table, quantity 1, their price 42319.08, cost 27500.00 (34.5 % margin), quoted price 41999.00; Cane Dining Chair — Natural, quantity 6, their price 4599.00, cost 2900.00 (39.6 % margin), quoted price 4799.00. Total before tax and shipping 70793.00. Add a product; Can be ordered until 01/26/2027; a message to the dealer; an internal note; Save, Save and send, and Cancel the quote." caption="A quote." />
+
+<ol class="cg-callouts">
+	<li><strong>Status</strong> of the quote. The line under the title says who it is for and who asked for it.</li>
+	<li><strong>Quantity</strong> of each product.</li>
+	<li><strong>Their price</strong> is what the dealer pays today; <strong>Cost</strong> is your cost, with the margin at the quoted price. Costs show only to staff allowed to see them.</li>
+	<li><strong>Quoted price</strong>: your offer for each unit.</li>
+	<li><strong>Add a product</strong> by name, SKU or barcode.</li>
+	<li><strong>Can be ordered until</strong>: the last day the dealer can accept it.</li>
+	<li><strong>Message to the dealer</strong>. The <strong>Internal note</strong> under it is for your team only.</li>
+	<li><strong>Save and send</strong>: the dealer is told by email and can accept the quote in their account.</li>
+</ol>
+
+## Steps
+
+1. Check the quantities and enter a **Quoted price** for each line. **Add a product** if needed.
+2. Set **Can be ordered until** and write a **Message to the dealer**.
+3. Select **Save** to keep a draft, or **Save and send**.
+
+## Example record
+
+> For Kaveri Interiors' Jubilee Hills project, **Q-00001** offers one **Six-Seater Dining Table** at **41,999.00** and six **Cane Dining Chairs (Natural)** at **4,799.00** each, **70,793.00** in all. The table's quoted price is below the dealer's own price (42,319.08). The chairs' quoted price is above it (4,599.00), which **Their price** shows before you send.
+
+## Where it is useful
+
+- **A project order** with special prices.
+- **Checking your margin** before you agree to a price.
+
+## Good to know
+
+<Aside>
+If you change a quote that was already sent, send it again so the dealer is told.
+</Aside>
+
+- When the dealer accepts, the quote's products go into their cart at the quoted prices, which they can't change.
+- A quote can be changed while it is *Requested*, *Draft* or *Sent*. **Cancel the quote** works until it is ordered.
+
+## Related screens
+
+- [Quotes](/store/b2b/04-quotes/)
+- [A dealer company](/store/b2b/02-dealer/)

@@ -1,0 +1,52 @@
+---
+title: B2B approvals
+description: The default approval levels for dealer companies' orders.
+sidebar:
+  order: 7
+---
+
+import ScreenInfo from '../../../../components/ScreenInfo.astro';
+import Shot from '../../../../components/Shot.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+<ScreenInfo where="Store → Settings → B2B approvals" who="Store owners" permission="settings.view (settings.manage to change)" module="Customers and B2B" time="A few minutes" />
+
+## What this screen is for
+
+Inside a dealer company, a buyer's order may need a colleague's approval before you receive it. These are the **default levels** for companies that haven't set their own. Each company's Admins can set their own in their account, and your staff can change a company's levels on its [dealer page](/store/b2b/02-dealer/).
+
+<Shot src="store/b2b-settings.png" alt="Settings, B2B approvals tab: an explanation of the default approval levels, a table with Level, Orders above, Approved by and Needed showing No default levels, and Add a level and Save buttons." caption="B2B approvals." />
+
+<ol class="cg-callouts">
+	<li><strong>Orders above</strong>: an order above this amount needs this level's approval.</li>
+	<li><strong>Approved by</strong>: the company's <em>Admins</em>, its <em>Approvers</em> or both. <strong>Needed</strong> says whether one or two of them must approve.</li>
+	<li><strong>Add a level</strong>, up to five.</li>
+	<li><strong>Save</strong>. Companies without their own levels use these from then on.</li>
+</ol>
+
+## Steps
+
+1. Select **Add a level** and name it.
+2. Enter the amount for **Orders above**, tick who approves and choose how many are needed.
+3. Add more levels for bigger orders, then select **Save**.
+
+## Example record
+
+> **Demo Home & Living** has no default levels, so a dealer's order needs no approval unless it is over the company's budget or goes to a new address.
+
+## Where it is useful
+
+- **Companies with many buyers**, where a manager should see big orders first.
+
+## Good to know
+
+<Aside>
+These approvals happen inside the dealer company, by its own people. Your store's own approvals (purchases, credit, refunds) are set in [Settings → Approvals](/store/approvals/02-approval-settings/).
+</Aside>
+
+- Levels are taken in order. A buyer who could approve a level themselves skips it.
+
+## Related screens
+
+- [A dealer company](/store/b2b/02-dealer/)
+- [Approval settings](/store/approvals/02-approval-settings/)

@@ -1,0 +1,56 @@
+---
+title: Dealers
+description: Your dealer companies, the business customers who buy at their own prices and terms.
+sidebar:
+  order: 1
+---
+
+import ScreenInfo from '../../../../components/ScreenInfo.astro';
+import Shot from '../../../../components/Shot.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+<ScreenInfo where="Customers → Dealers" who="Store owners and the staff who look after business customers" permission="customers.view" module="Customers and B2B" time="A glance" />
+
+## What this screen is for
+
+A **dealer company** is a business that buys from you: an interior designer, a reseller or a hotel. Its people sign in to your shop with their own accounts and buy at the company's prices, within its approval rules and credit. **Dealers** lists every company: the dealers, and the companies that have applied or been stopped.
+
+<Shot src="store/b2b-dealers.png" alt="Dealers: an Applications button; a search box for company, tax number or email and an Any status filter; and a table with two companies: Nair Home Studio (example), 1 person, no credit, Applied; and Kaveri Interiors (example), tax number 36AAAAA0000A1Z5, 1 person, credit pending, Dealer." caption="Dealers." />
+
+<ol class="cg-callouts">
+	<li><strong>Applications</strong>: the [dealer applications](/store/b2b/03-applications/) waiting for a decision.</li>
+	<li><strong>Search</strong> by company name, tax number or email.</li>
+	<li><strong>Status</strong>: <em>Dealers</em>, <em>Applied</em>, <em>Suspended</em> or <em>Rejected</em>.</li>
+	<li><strong>Credit</strong>: the state of the company's credit terms, such as <em>pending</em> while a credit request waits for approval, or <em>—</em> for none.</li>
+	<li><strong>Dealer</strong>: an approved dealer company.</li>
+	<li><strong>Applied</strong>: the company asked to become a dealer and waits for your decision.</li>
+</ol>
+
+## Steps
+
+1. Search, or choose a **Status**.
+2. Select a company to open [its page](/store/b2b/02-dealer/).
+
+## Example record
+
+> **Kaveri Interiors (example)** is a dealer, with Arjun Mehta as its one person and a credit request waiting. **Nair Home Studio (example)** applied on 27/12/2026; Vikram Nair sent the application.
+
+## Where it is useful
+
+- **Before a dealer's order ships:** check the company's status and credit.
+- **Clearing the queue:** choose **Applied**.
+
+## Good to know
+
+- A company exists only for dealers and applicants. Retail customers have no company.
+- Customers apply from their account in your shop. You can also make a customer a dealer from [their page](/store/customers/02-customer/).
+
+<Aside>
+Being a dealer never makes a company exempt from tax. Only a verified [tax certificate](/store/b2b/06-tax-certificates/) does.
+</Aside>
+
+## Related screens
+
+- [A dealer company](/store/b2b/02-dealer/)
+- [Dealer applications](/store/b2b/03-applications/)
+- [Customers](/store/customers/01-customers/)
