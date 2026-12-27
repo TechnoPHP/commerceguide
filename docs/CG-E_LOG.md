@@ -87,5 +87,5 @@ Plan: [CG-E_PLAN.md](CG-E_PLAN.md).
 
 - **The order picture** is 2026-000008 again (the script finds it by its number).
 - **The integrations cards:** the status badge has no free spot beside it for a marker, so its marker was dropped. The page explains the badge under the list, and the callouts are now 1 to 5.
-- Two more runs, one reset email each (15:17 and 15:2x).
+- Two more runs, one reset email each (15:17 and 15:18).
 - [CG-E2_RECORD.md](CG-E2_RECORD.md) written; CG-E2 and CG-E marked done in their plans and in PLAN.md.
