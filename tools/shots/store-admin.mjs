@@ -223,7 +223,7 @@ const screens = [
 	['settings-integration-shiprocket', `${A}/settings/integrations/shiprocket`, m('main .badge{Not set up}@right', 'main label{API user e-mail}', 'main label{Webhook token}', 'main button{Test connection}')],
 
 	['assistant-conversation', firstLink(`${A}/assistant/conversations`, `/assistant/conversations/${uuid}`), m('main h1', 'main button{Delete conversation}')],
-	['settings-integrations', `${A}/settings/integrations`, m('main h2{Media storage}', 'main .badge{Not set up}@before', 'main h2{Email (SMTP)}', 'main h2{AI provider}', 'main h2{Razorpay}', 'main h2{Coming later}')],
+	['settings-integrations', `${A}/settings/integrations`, m('main h2{Media storage}', 'main h2{Email (SMTP)}', 'main h2{AI provider}', 'main h2{Razorpay}', 'main h2{Coming later}')],
 	['settings-integration', `${A}/settings/integrations/smtp`, m('main .badge{Not set up}@right', 'main .form-check{Enabled}', 'main label{SMTP host}', 'main label{Encryption}', 'main label{From email}', 'main label{Password}', 'main button{Save}', 'main h3{Test the connection}', 'main button{Test connection}')],
 ];
 

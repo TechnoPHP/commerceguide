@@ -82,3 +82,10 @@ Plan: [CG-E_PLAN.md](CG-E_PLAN.md).
 9. The warehouse app's Pick screen: "1 order(s)".
 10. Registered products: dates are shown as 2026-12-27 while other screens show 27/12/2026, and the *Bought on* box shows mm/dd/yyyy.
 11. The hub's Call log: the Connection filter offers only Zoho Books and Tally, not Zoho CRM, Amazon.in or Flipkart.
+
+### E2-4: the last retakes and the record
+
+- **The order picture** is 2026-000008 again (the script finds it by its number).
+- **The integrations cards:** the status badge has no free spot beside it for a marker, so its marker was dropped. The page explains the badge under the list, and the callouts are now 1 to 5.
+- Two more runs, one reset email each (15:17 and 15:2x).
+- [CG-E2_RECORD.md](CG-E2_RECORD.md) written; CG-E2 and CG-E marked done in their plans and in PLAN.md.

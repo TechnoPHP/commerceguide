@@ -1,6 +1,6 @@
 # CG-E — Plan: the store's admin, part 3 (B2B, approvals, POS, notifications and automations, the assistant, integrations, warehouse, warranty, several stores)
 
-**Status:** planned 2026-12-27. **Approved 2026-12-27** ("approved": the (a) answer to every question: Q1 (a) the six add-ons on, no charge; Q2 (a) demo data through store app CR-19; Q3 (a) one written assistant conversation, no AI; Q4 (a) two parts, CG-E1 then CG-E2). Work is logged in [CG-E_LOG.md](CG-E_LOG.md). **CG-E1 implemented 2026-12-27** ([CG-E1_RECORD.md](CG-E1_RECORD.md)); CG-E2 next. Part of [PLAN.md](PLAN.md) §C8. CG-D is done ([CG-D_RECORD.md](CG-D_RECORD.md)).
+**Status:** planned 2026-12-27. **Approved 2026-12-27** ("approved": the (a) answer to every question: Q1 (a) the six add-ons on, no charge; Q2 (a) demo data through store app CR-19; Q3 (a) one written assistant conversation, no AI; Q4 (a) two parts, CG-E1 then CG-E2). Work is logged in [CG-E_LOG.md](CG-E_LOG.md). **CG-E1 implemented 2026-12-27** ([CG-E1_RECORD.md](CG-E1_RECORD.md)); **CG-E2 implemented 2026-12-27** ([CG-E2_RECORD.md](CG-E2_RECORD.md)): CG-E is done. Part of [PLAN.md](PLAN.md) §C8. CG-D is done ([CG-D_RECORD.md](CG-D_RECORD.md)).
 
 ## 1. What CG-E covers (found in the store app's admin, `frontend/src/app/routes.tsx` and `navigation.ts`)
 

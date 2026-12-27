@@ -147,7 +147,7 @@ The guide is large (about 200 screens), so it is done in parts. Each part is app
 | **CG-B** | The rest of Enroll (the store owner's account; the platform staff pages per Q3, later hidden: no super admin content). **Done:** [CG-B_RECORD.md](CG-B_RECORD.md) |
 | **CG-C** | Store: catalog, inventory, sales, customers, settings. **Done:** [CG-C_RECORD.md](CG-C_RECORD.md) |
 | **CG-D** | Store: purchasing, pricing, tax, marketing, promotions, content and design, reports. **Done:** [CG-D_RECORD.md](CG-D_RECORD.md) |
-| **CG-E** | Store: B2B, dealers, contracts, approvals, warehouse, POS, integrations, automations, the assistant, stores |
+| **CG-E** | Store: B2B, dealers, contracts, approvals, warehouse, POS, integrations, automations, the assistant, stores. **Done:** [CG-E1_RECORD.md](CG-E1_RECORD.md), [CG-E2_RECORD.md](CG-E2_RECORD.md) |
 | **CG-F** | The storefront, the shopper's and dealer buyer's guides, recipes, FAQ, what's new; a final review; the deploy steps |
 
 ## 3. Questions
