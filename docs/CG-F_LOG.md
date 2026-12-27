@@ -25,3 +25,13 @@ Plan: [CG-F_PLAN.md](CG-F_PLAN.md).
   - links to the new page from An order, A dealer company, B2B approvals, the store index and the common-tasks recipe.
 - Left as is: the `settings-stores` picture says "11 orders". Its alt text matches the picture, and nothing on that page depends on the count.
 - Build: 174 pages. check:links: 0 broken. 0 "shopify" in dist. Every new or retaken picture was looked at.
+
+## F1-2 — 2026-12-27: gap check (admin screens without a guide page)
+
+- **Menu:** all 73 items in the store app's admin menu (`frontend/src/app/navigation.ts`) have a picture in `tools/shots/store-admin.mjs`. The dashboard is taken from the admin's root address.
+- **Routes:** the 142 paths in `frontend/src/app/routes.tsx` were checked against the shot paths. Those without a picture of their own:
+  - **Settings tabs** (general, locations, regional, currencies, languages, stores, B2B approvals, approvals, storefront, integrations, notifications, history, security, audit): each has its page under `store/settings/`, `store/b2b/07-b2b-approvals` or `store/approvals/02-approval-settings`.
+  - **Sign-in pages** (login, forgot and reset password, accept invitation, SSO from Enroll): `store/getting-in/`.
+  - **Redirects:** `credit-requests` (to Approvals, credit requests) and `forms/subscribers` (to Marketing → Subscribers).
+  - **The same editor as a page already shown:** `discounts/new` (A discount), `automations/new` (An automation) and `reports/custom/:uuid` (Report builder).
+- **Result:** no admin screen is missing from the guide. No new pages.
