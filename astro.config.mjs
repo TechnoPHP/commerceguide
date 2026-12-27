@@ -47,6 +47,7 @@ export default defineConfig({
 						{ label: 'Approvals', items: [{ autogenerate: { directory: 'store/approvals' } }] },
 						{ label: 'Point of sale', items: [{ autogenerate: { directory: 'store/pos' } }] },
 						{ label: 'Notifications and automations', items: [{ autogenerate: { directory: 'store/notifications' } }] },
+						{ label: 'Shop assistant', items: [{ autogenerate: { directory: 'store/assistant' } }] },
 						{ label: 'Pricing and tax', items: [{ autogenerate: { directory: 'store/pricing-tax' } }] },
 						{ label: 'Promotions and marketing', items: [{ autogenerate: { directory: 'store/promotions-marketing' } }] },
 						{ label: 'Content and design', items: [{ autogenerate: { directory: 'store/content' } }] },

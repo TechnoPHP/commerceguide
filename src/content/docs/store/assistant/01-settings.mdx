@@ -1,0 +1,59 @@
+---
+title: RAG Chatbot settings
+description: Where the shop assistant answers, what shoppers see, and its limits.
+sidebar:
+  order: 1
+---
+
+import ScreenInfo from '../../../../components/ScreenInfo.astro';
+import Shot from '../../../../components/Shot.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+<ScreenInfo where="Marketing → RAG Chatbot → Settings" who="Store owners" permission="assistant.view (assistant.manage to change)" module="RAG Chatbot" time="A few minutes" />
+
+## What this screen is for
+
+The **RAG Chatbot** is a shop assistant that answers questions from your own store's data: products, delivery, returns and the shopper's orders. It can chat on your storefront, write a short answer above search results, and help your team in the admin search. Here you choose where it answers, what shoppers see, and how much it may be used.
+
+<Shot src="store/assistant-settings.png" alt="RAG Chatbot, Settings tab. A notice: the assistant is off until an AI provider, its API key and a model are set and enabled, with a link to AI provider settings. Where the assistant answers: Chat on the storefront, AI answer above storefront search results and Admin search assistant, all ticked; Model for the admin assistant, empty. What shoppers see: a greeting, your instructions, when the assistant cannot help, and a notice under the chat. Limits and privacy: 2000 questions per day, 30 per visitor per hour, 200 per staff user per day, conversations kept for 30 days. A Save button." caption="RAG Chatbot settings." />
+
+<ol class="cg-callouts">
+	<li><strong>Chat on the storefront</strong>: a chat window in your shop.</li>
+	<li><strong>AI answer above storefront search results</strong>.</li>
+	<li><strong>Admin search assistant</strong>: answers for your team in the admin's search box. It can use its own model.</li>
+	<li><strong>Greeting</strong>: the first thing shoppers read in the chat.</li>
+	<li><strong>Your instructions</strong>: tone, topics to avoid, things to mention. Under them, the message for when it can't help, and the notice under the chat.</li>
+	<li><strong>Questions per day</strong> for the whole store, per visitor per hour and per staff user per day.</li>
+	<li><strong>Keep conversations for (days)</strong>. Older ones are deleted every night; 0 keeps nothing.</li>
+	<li><strong>Save</strong>.</li>
+</ol>
+
+## Steps
+
+1. Set up the AI provider first: **AI provider settings** opens [Settings → Integrations](/store/settings/13-integrations/).
+2. Tick where the assistant should answer.
+3. Write the **Greeting**, **Your instructions** and the message for when it can't help, such as "Call us on … or use the contact form".
+4. Check the limits, then select **Save**.
+
+## Example record
+
+> In **Demo Home & Living**, all three places are ticked, with the greeting "Hi! Ask me about our products, delivery, returns or your orders." The assistant is off, because no AI provider is set up.
+
+## Where it is useful
+
+- **Questions out of hours:** delivery times, returns, what's in stock.
+- **Your team:** "how much did we sell last week?" or "where do I set up returns?" in the admin search. It looks up orders, customers, products and sales, and the screen for a task.
+
+## Good to know
+
+<Aside type="caution">
+Your AI provider charges for every question. Keep the daily limit at what you're willing to pay for.
+</Aside>
+
+- Your instructions come after the platform's own rules and can't change them. Answers always come from your store's data.
+- Messages from shoppers are sent to your AI provider. Say so in your privacy policy; the notice under the chat tells shoppers too.
+
+## Related screens
+
+- [Conversations and usage](/store/assistant/02-conversations/)
+- [Settings → Integrations](/store/settings/13-integrations/)

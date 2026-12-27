@@ -1,0 +1,44 @@
+---
+title: Conversations and usage
+description: What shoppers and staff asked the assistant, and how much it was used.
+sidebar:
+  order: 2
+---
+
+import ScreenInfo from '../../../../components/ScreenInfo.astro';
+import Shot from '../../../../components/Shot.astro';
+
+<ScreenInfo where="Marketing → RAG Chatbot → Conversations and usage" who="Store owners" permission="assistant.view" module="RAG Chatbot" time="A glance" />
+
+## What this screen is for
+
+Every conversation with the assistant that is still kept: the first question, who asked, where, and how many messages. Under the list, the use of the last 30 days, day by day: questions, errors and the tokens your AI provider counted.
+
+<Shot src="store/assistant-conversations.png" alt="RAG Chatbot, Conversations and usage tab: a Channel filter set to All, and a table with one conversation, Is the Aria sofa good for a small living room?, from Priya Sharma, Storefront chat, 2 messages, last activity 27/12/2026. Usage, last 30 days: no questions yet." caption="Conversations and usage." />
+
+<ol class="cg-callouts">
+	<li><strong>Channel</strong>: all, or <em>Storefront chat</em>, <em>Search answer</em> or <em>Admin search</em>.</li>
+	<li><strong>Who</strong>: the signed-in customer or staff member, or a visitor.</li>
+	<li><strong>Channel</strong> the conversation came from.</li>
+	<li><strong>Messages</strong>: questions and answers together. <strong>Last activity</strong> is the time of the last one.</li>
+	<li><strong>Usage, last 30 days</strong>: questions, errors, and input, output and cached tokens, per day and channel.</li>
+</ol>
+
+## Steps
+
+1. Choose a **Channel**.
+2. Select a first question to read [the conversation](/store/assistant/03-conversation/).
+
+## Example record
+
+> **Priya Sharma** asked in the storefront chat whether the **Aria sofa** suits a small living room. The demo conversation was written by hand, without an AI provider, so the usage table has no questions.
+
+## Where it is useful
+
+- **Learning what shoppers want to know:** questions that come up often belong on your product pages or FAQ.
+- **Checking the cost:** the tokens per day.
+
+## Related screens
+
+- [A conversation](/store/assistant/03-conversation/)
+- [RAG Chatbot settings](/store/assistant/01-settings/)

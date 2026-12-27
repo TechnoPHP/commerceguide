@@ -1,0 +1,43 @@
+---
+title: A conversation
+description: One conversation with the shop assistant, question by question.
+sidebar:
+  order: 3
+---
+
+import ScreenInfo from '../../../../components/ScreenInfo.astro';
+import Shot from '../../../../components/Shot.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+<ScreenInfo where="Marketing → RAG Chatbot → Conversations and usage → a conversation" who="Store owners" permission="assistant.view (assistant.manage to delete)" module="RAG Chatbot" time="A minute" />
+
+## What this screen is for
+
+Each question and answer in one conversation, with the time, the tokens used and why the answer ended. If a customer asked, **Customer record** opens their page.
+
+<Shot src="store/assistant-conversation.png" alt="Storefront chat, Priya Sharma, started 27/12/2026, with a Customer record link. Question: Is the Aria sofa good for a small living room? Answer: The Aria 3-Seater Sofa is a deep three-seater, so it needs room for a full sofa. If space is tight, measure the wall first: you can see and sit on the sofa in our Main showroom in Mumbai before you decide. Under it: 0 in (0 cached) / 0 out, end_turn. A Delete conversation button." caption="A conversation." />
+
+<ol class="cg-callouts">
+	<li><strong>Where and who</strong>: the channel and the person, when it started, and a link to the customer.</li>
+	<li><strong>Delete conversation</strong>: removes it now, without waiting for the nightly clean-up.</li>
+</ol>
+
+## Example record
+
+> Priya asked about the **Aria 3-Seater Sofa**. The answer tells her to measure the wall first and to try the sofa in the **Main showroom** in Mumbai.
+
+## Where it is useful
+
+- **A customer complains about an answer:** read what was said.
+- **A customer asks you to delete their data:** **Delete conversation**.
+
+## Good to know
+
+<Aside>
+Each answer shows the tokens it used (input, cached and output) and why it ended. The demo answer was written by hand, so its tokens are 0.
+</Aside>
+
+## Related screens
+
+- [Conversations and usage](/store/assistant/02-conversations/)
+- [A customer](/store/customers/02-customer/)
