@@ -29,6 +29,26 @@ export async function storeBrowser() {
 	return chromium.launch({ args: [`--host-resolver-rules=MAP ${host} 127.0.0.1`, '--lang=en-IN'] });
 }
 
+/**
+ * CG-D: the local store is plain http, a real store is always https. Browsers offer crypto.randomUUID only
+ * on secure (https) pages, and some admin screens use it (the purchase order page fails without it). This
+ * gives the screenshot page what an https page has, from the browser's own random numbers.
+ */
+export async function asOnHttps(context) {
+	await context.addInitScript(() => {
+		if (globalThis.crypto && typeof globalThis.crypto.randomUUID !== 'function') {
+			globalThis.crypto.randomUUID = () => {
+				const b = globalThis.crypto.getRandomValues(new Uint8Array(16));
+				b[6] = (b[6] & 0x0f) | 0x40;
+				b[8] = (b[8] & 0x3f) | 0x80;
+				const h = [...b].map((x) => x.toString(16).padStart(2, '0')).join('');
+				return `${h.slice(0, 8)}-${h.slice(8, 12)}-${h.slice(12, 16)}-${h.slice(16, 20)}-${h.slice(20)}`;
+			};
+		}
+	});
+	return context;
+}
+
 /** A strong random password for this run only (never printed or saved). */
 export function oneRunPassword() {
 	return `Cg-${randomBytes(18).toString('base64url')}-9a`;

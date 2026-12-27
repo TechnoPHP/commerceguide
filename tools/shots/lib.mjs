@@ -137,10 +137,15 @@ export async function exampleValues(page, swaps = []) {
 		document.querySelectorAll('#subdomain_status, #domain_status').forEach((n) => { n.textContent = ''; n.className = 'form-hint'; });
 		// Only the local host part changes: demohome.shopify.local -> demohome.yourplatform.example.
 		const local = /\b(shopify|enrollnow|saleswim)\.local\b/gi;
-		const swap = (s) => pairs.reduce((acc, [from, to]) => (from ? acc.split(from).join(to) : acc), s);
+		// CG-D: the platform's address as a real store shows it (https), and a secret in an address
+		// (?token=…, &key=…) as an example value.
+		const secure = new RegExp(`http://([a-z0-9.-]+\\.${platform.replace('.', '\\.')})`, 'gi');
+		const secret = /([?&](?:token|key|secret)=)[A-Za-z0-9_-]{12,}/gi;
+		const swap = (s) => pairs.reduce((acc, [from, to]) => (from ? acc.split(from).join(to) : acc), s)
+			.replace(local, platform).replace(secure, 'https://$1').replace(secret, '$1example-secret-key');
 		const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
 		for (let n = walk.nextNode(); n; n = walk.nextNode()) {
-			n.nodeValue = swap(n.nodeValue).replace(local, platform);
+			n.nodeValue = swap(n.nodeValue);
 		}
 		document.querySelectorAll('input').forEach((i) => { if (i.type !== 'hidden' && i.type !== 'password') i.value = swap(i.value); });
 	}, [swaps, PLATFORM]);

@@ -1,7 +1,7 @@
 // Screenshots of the store's admin (CG-C), taken from the LOCAL demo store only.
 //
 //   npm run shots:store                 every screen
-//   npm run shots:store -- --only=sales  only screens whose name starts with "sales"
+//   npm run shots:store -- --only=sales  only screens whose name starts with "sales" (a comma list works too)
 //   npm run shots:store -- --outline     no pictures: print each screen's headings, buttons, filters
 //                                        and columns, to choose the markers from
 //
@@ -11,10 +11,11 @@
 //   It never presses save, delete, refund, ship, send or any other button: nothing is changed.
 // - Pictures show demohome.yourplatform.example and asha.owner@example.com (lib.mjs example values).
 import { outDir, shot as take } from './lib.mjs';
-import { STORE, storeSwaps, storeBrowser, storeWindow, signInOwner, settled } from './store-lib.mjs';
+import { STORE, storeSwaps, storeBrowser, storeWindow, signInOwner, settled, asOnHttps } from './store-lib.mjs';
 
 const OUT = outDir('store');
-const only = process.argv.find((a) => a.startsWith('--only='))?.slice(7) ?? '';
+// --only=sales or --only=pricing,tax: the screens whose name starts with one of these.
+const only = (process.argv.find((a) => a.startsWith('--only='))?.slice(7) ?? '').split(',').filter(Boolean);
 const outlineOnly = process.argv.includes('--outline');
 
 /** What a screen shows, one line each: the things a marker can point at. */
@@ -107,6 +108,65 @@ const screens = [
 	['settings-notifications', `${A}/settings/notifications`, m('main label{Store admin e-mail}', 'main .form-check{Send SMS}', 'main .form-check{Send WhatsApp}', 'main label{Quiet hours from}', 'main label{Send staff digests}', 'main button.btn-primary{Save}', 'main h2{Held-back addresses}')],
 	['settings-staff', `${A}/staff`, m('main button{Invite a store admin}', 'main input', 'main select@above', 'main select{All roles}@above', 'main th{Role}@after', 'main .badge{active}@right')],
 	['settings-roles', `${A}/roles`, m('main button{Create a role}', 'main th{Permissions}@after', 'main th{Admins}@after', 'main .badge{Owner}@right')],
+
+	// CG-D. "Check" and "test" screens are opened, not run; "New …" forms are opened, not saved.
+	['pricing-price-lists', `${A}/pricing/price-lists`, m('main button{Add price list}', 'main th{For}@after', 'main th{Rule}@after', 'main th{Dates}@after', 'main .badge{Live}@right', 'main button{Edit}')],
+	['pricing-price-list', firstLink(`${A}/pricing/price-lists`, `/price-lists/${uuid}`), m('main label{Add a product}', 'main th{Selling price}@after', 'main th{Prices in this list}@after', 'main button{Add quantity tier}')],
+	['pricing-markups', `${A}/pricing/markups`, m('main label{On}', 'main label{Markup %}', 'main button{Preview}')],
+	['pricing-customer-groups', `${A}/pricing/customer-groups`, m('main button{Add group}', 'main th{Code}@after', 'main th{Members}@after', 'main button{Members}')],
+	['pricing-check', `${A}/pricing/check`, m('main label{Product}', 'main .form-check{A visitor}', 'main label{Quantity}', 'main label{At (empty = now)}', 'main button{Check price}')],
+	['pricing-settings', `${A}/pricing/settings`, m('main label{Rounding of calculated prices}', 'main .form-check{Show the}', 'main .form-check{Show quantity price tiers}', 'main button{Save}', 'main h2{Refresh prices}', 'main button{Refresh prices now}')],
+
+	['tax-rates', `${A}/tax/rates`, m('main button{Add a country}', 'main h2{India}', 'main label{Are there taxes below}', 'main th{Rate}@after', 'main th{Shipping}@after', 'main button{Add a rate to India}')],
+	['tax-nexus', `${A}/tax/nexus`, m('main th{Why}@after', 'main th{Registrations}@after', 'main button{Add}', 'main label{Country}', 'main label{Why}', 'main label{Sourcing}')],
+	['tax-categories', `${A}/tax/categories`, m('main button{Add category}', 'main .badge{Default}@right', 'main th{Provider codes}@after', 'main th{Products}@after')],
+	['tax-check', `${A}/tax/check`, m('main h2{Problems in your tax setup}', 'main h2{Tax test}', 'main label{Country}', 'main label{Line 1 amount}', 'main .form-check{Amounts include tax}', 'main button{Calculate}')],
+	['tax-calculations', `${A}/tax/calculations`, m('main select', 'main th{Reference}@after', 'main th{Tax}@before', 'main .badge{Taxed}@right', 'main .badge{No obligation}@right')],
+	['tax-settings', `${A}/tax/settings`, m('main .form-check{Your tax rates only}', 'main .form-check{Use approved backup rates}', 'main label{Store location}', 'main label{Default tax category}', 'main .form-check{My prices include tax}', 'main button{Save}')],
+
+	['discounts-list', `${A}/discounts`, m('main a.btn{Add discount}', 'main a.btn{Discount test}', 'main input.form-control', 'main th{How}@after', 'main th{Uses}@after', 'main .badge{Active}@right')],
+	['discounts-discount', firstLink(`${A}/discounts`, `/discounts/${uuid}`, 'Cushion'), m('main .badge{Active}@right', 'main h2{Basics}', 'main h2{Value}', 'main h2{Products}', 'main h2{Minimum requirements}', 'main h2{Customers}', 'main h2{Dates and limits}', 'main h2{Combinations and priority}', 'main button{Save}', 'main h2{Usage}')],
+	['discounts-test', `${A}/discounts/test`, m('main h2{Cart}', 'main h2{Shopper and checkout}', 'main label{Coupon code}', 'main button{Work out discounts}')],
+
+	['promotions-campaigns', `${A}/promotions/campaigns`, m('main button{Add campaign}', 'main input.form-control', 'main th{Dates}@after', 'main th{Discounts}@after', 'main .badge{Active}@right')],
+	['promotions-campaign', firstLink(`${A}/promotions/campaigns`, `/campaigns/${uuid}`), m('main .badge{Active}@right', 'main a.btn{Report}', 'main button{Pause}', 'main label{Starts}', 'main label{Who}', 'main h3{Landing page}', 'main h3{Banner}', 'main h3{Announcement bar}', 'main h3{Product badge}', 'main button{Save campaign}', 'main h2{Discounts}', 'main h2{Preview}')],
+	['promotions-report', async (p) => `${await firstLink(`${A}/promotions/campaigns`, `/campaigns/${uuid}`)(p)}/report`, m('main label{From}', 'main button{Download CSV}', 'main th{Impressions}@before', 'main th{Uses}@before', 'main th{Revenue}@before')],
+
+	['marketing-seo', `${A}/marketing/seo`, m('main button{Run the checks}')],
+	['marketing-seo-settings', `${A}/marketing/seo/settings`, m('main .form-check{Let AI search}', 'main .form-check{Let AI companies}', 'main .form-check{Publish llms.txt}', 'main .form-check{Publish the sitemap}', 'main label{Extra robots.txt lines}', 'main button{Save}')],
+	['marketing-store-facts', `${A}/marketing/seo/store-facts`, m('main label{Returns accepted}', 'main label{Return policy page}', 'main h2{Shipping}', 'main h2{Customer service}', 'main button{Save}')],
+	['marketing-feed', `${A}/marketing/seo/feed`, m('main .form-check{Publish a Google Merchant}', 'main label{Feed address}', 'main .form-check{Only with the secret key}', 'main h2{In the feed}')],
+	['marketing-segments', `${A}/marketing/segments`, m('main a.btn{New segment}', 'main th{Customers}@before', 'main th{Mailchimp}@after')],
+	['marketing-segment', firstLink(`${A}/marketing/segments`, `/segments/${uuid}`), m('main label{Name}', 'main h2{Customers who match}', 'main label{At least}', 'main label{Add a condition}', 'main button{Save segment}', 'main a.btn{Export subscribed}')],
+	['marketing-subscribers', `${A}/marketing/subscribers`, m('main a.btn{Export CSV}', 'main label{E-mail}', 'main label{Import CSV}', 'main select', 'main th{Status}@after', 'main th{Source}@after', 'main .badge{Subscribed}@right')],
+	['marketing-settings', `${A}/marketing/settings`, m('main label{Consent text}', 'main .form-check{Offer the newsletter}', 'main label{Confirmation e-mail subject}', 'main button{Save marketing settings}', 'main h2{Mailchimp}')],
+
+	['content-design', `${A}/design`, m('main h2{Live on your storefront}', 'main h2{Draft}', 'main button{Publish}', 'main button.nav-link{Layout}', 'main button.nav-link{Theme}', 'main h2{Classic}', 'main button{Use this layout}')],
+	['content-pages', `${A}/pages`, m('main button{New page}', 'main a.btn{Redirects}', 'main select', 'main a.btn{Build the home page}', 'main th{Status}@after', 'main .badge{Published}@right')],
+	['content-page', firstLink(`${A}/pages`, `/pages/${uuid}`, 'About'), m('main .badge{Published}@right', 'main button{Build}', 'main button{Preview}', 'main button{Versions}', 'main button{Publish}', 'main h2{Add widgets}', 'main button{+ Add section}', 'main h2{Settings}')],
+	['content-menus', `${A}/menus`, m('main button.nav-link{Main menu}', 'main button.nav-link{Footer menu}', 'main button{Edit}', 'main button{Add item}', 'main button{Use the automatic menu}', 'main button{Save menu}')],
+	['content-media', `${A}/media`, m('main input.form-control')],
+	['content-redirects', `${A}/redirects`, m('main button{Add redirect}', 'main th{From}@after', 'main th{To}@after', 'main th{Type}@after')],
+	['content-messages', `${A}/forms/messages`, m('main select', 'main button.btn-link{Ananya}', 'main .badge{New}@right')],
+
+	['reports-list', `${A}/reports`, m('main a.btn{Build a report}', 'main a.btn{Downloads}', 'main h2{Sales}', 'main h2{Procurement}', 'main h2{Custom reports}')],
+	['reports-report', firstLink(`${A}/reports`, '/reports/[a-z_-]+$', 'Sales'), m('main label{Date range}', 'main label{Group by}', 'main .form-check{Compare}', 'main button{CSV}', 'main th{Net sales}@before', 'main th{Tax}@before')],
+	['reports-builder', `${A}/reports/builder`, m('main label{About}', 'main h2{Group by}', 'main h2{Figures}', 'main h2{Filters}', 'main label{Chart}', 'main button{Show preview}', 'main button{Save report}')],
+	['reports-downloads', `${A}/reports/downloads`, m('main button{Refresh}')],
+
+	['purchasing-orders', `${A}/purchasing/orders`, m('main a.btn{New purchase order}', 'main label{Status}', 'main label{Overdue}', 'main th{Expected}@after', 'main .badge{Partly received}@right', 'main .badge{Draft}@right')],
+	['purchasing-order', firstLink(`${A}/purchasing/orders`, `/purchasing/orders/${uuid}`, 'PO-000001'), m('main .badge{Partly received}@right', 'main a{Print}', 'main th{Received}@after', 'main th{To come}@after', 'main button{Receive goods}', 'main button{Close short}', 'main h2{Goods receipts}', 'main h2{Supplier invoices}')],
+	['purchasing-order-new', `${A}/purchasing/orders/new`, m('main label{Supplier}', 'main label{Deliver to}', 'main label{Expected delivery}', 'main label{Product 1}', 'main label{Unit cost 1}', 'main button{Add a product}', 'main button{Save purchase order}')],
+	['purchasing-requisitions', `${A}/purchasing/requisitions`, m('main button{Suggest from low stock}', 'main h2{New requisition}', 'main button{Create requisition}', 'main th{Requested by}@after', 'main .badge{Waiting for approval}@right')],
+	['purchasing-requisition', firstLink(`${A}/purchasing/requisitions`, `/requisitions/${uuid}`), m('main .badge{Waiting for approval}@right', 'main th{Needed by}@after', 'main th{Supplier}@after', 'main button{Approve}', 'main button{Reject}')],
+	['purchasing-suppliers', `${A}/purchasing/suppliers`, m('main h2{New supplier}', 'main label{Payment terms}', 'main button{Add supplier}', 'main label{Show}', 'main th{Terms}@after')],
+	['purchasing-supplier', firstLink(`${A}/purchasing/suppliers`, `/suppliers/${uuid}`, 'Jaipur'), m('main a.btn{Purchase orders}', 'main label{Tax number}', 'main label{Payment terms}', 'main label{Lead time}', 'main h2{Contacts}', 'main button{Save supplier}', 'main h2{Products from this supplier}')],
+	['purchasing-invoices', `${A}/purchasing/invoices`, m('main h2{Record an invoice}', 'main label{Due date}', 'main button{Record invoice}', 'main th{Due}@after', 'main .badge{Matched}@right')],
+	['purchasing-invoice', firstLink(`${A}/purchasing/invoices`, `/invoices/${uuid}`), m('main .badge{Matched}@right', 'main th{Ordered}@before', 'main th{Received}@before', 'main th{Invoiced}@before', 'main th{Difference}@before', 'main button{Dispute}', 'main button{Mark paid}')],
+	['purchasing-returns', `${A}/purchasing/returns`, m('main h2{New return}', 'main label{From Location}', 'main label{From 1}', 'main button{Create return}', 'main th{Credit}@after', 'main .badge{Sent back}@right')],
+	['purchasing-return', firstLink(`${A}/purchasing/returns`, `/returns/${uuid}`), m('main .badge{Sent back}@right', 'main th{From}@after', 'main th{Reason}@after', 'main label{Credit note number}', 'main button{Record credit}')],
+	['purchasing-reports', `${A}/purchasing/reports`, m('main label{Report}', 'main label{From}', 'main a.btn{Download CSV}', 'main th{Ordered}@before', 'main th{Returned}@before')],
+	['purchasing-settings', `${A}/purchasing/settings`, m('main label{Approval limit}', 'main label{Default delivery Location}', 'main button{Save settings}')],
 ];
 
 let page;
@@ -116,7 +176,7 @@ async function open(p, path) {
 }
 
 const browser = await storeBrowser();
-page = await (await browser.newContext(storeWindow)).newPage();
+page = await (await asOnHttps(await browser.newContext(storeWindow))).newPage();
 const failed = [];
 // A screen that says "Something went wrong" has a request behind it: name it (path and status only).
 page.on('response', async (r) => {
@@ -131,7 +191,7 @@ page.on('response', async (r) => {
 try {
 	await signInOwner(page);
 	for (const [name, where, options = {}] of screens) {
-		if (only && !name.startsWith(only)) continue;
+		if (only.length && !only.some((o) => name.startsWith(o))) continue;
 		try {
 			const path = typeof where === 'function' ? await where(page) : where;
 			await open(page, path);
