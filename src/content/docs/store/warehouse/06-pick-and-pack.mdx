@@ -1,0 +1,56 @@
+---
+title: Pick and pack
+description: Pick a list bin by bin, then check each order's items and ship it, on a phone or scanner.
+sidebar:
+  order: 6
+---
+
+import ScreenInfo from '../../../../components/ScreenInfo.astro';
+import Shot from '../../../../components/Shot.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+<ScreenInfo where="Warehouse screens → Pick, and Pack" who="Warehouse workers" permission="warehouse.work (orders.fulfil to ship)" module="Warehouse bins" time="A few minutes per order" />
+
+## What this screen is for
+
+**Pick** walks you through a pick list one bin at a time. **Pack** checks every item of an order before it ships, so the wrong item never goes out.
+
+<Shot src="store/warehouse-pick.png" alt="Pick on a phone at the Bhiwandi warehouse: a large button Start the next orders, and the list P-000001, 1 order(s), 0 of 2 units." caption="Pick." />
+
+<ol class="cg-callouts">
+	<li><strong>Start the next orders</strong>: makes a list of the next orders and starts it.</li>
+	<li>A list waiting to be picked: its number, orders and units picked. Select it to start.</li>
+</ol>
+
+## Steps: picking
+
+1. Select a list, or **Start the next orders**.
+2. Go to the bin shown and scan it (**Scan bin A-03-2**).
+3. Scan the product and confirm the quantity. For a lot product, take the lot shown; for serial numbers, scan each unit's serial.
+4. If the bin has fewer units, choose **Bin is short** and enter how many you found. You're sent to the next bin that has it.
+5. Picked units go into the packing bin, PACKING. Carry them to the packing table.
+
+## Steps: packing and shipping
+
+1. Open **Pack** and scan the order or pick list number.
+2. Scan **every unit**. After the first scan, **More of the same** takes a quantity.
+3. Choose the parcels and carrier as on the order page, buy the label or enter the **Carrier** and **Tracking number**, and ship. Only the checked items ship; the rest goes back to the shelves.
+
+## Example record
+
+> **P-000001** holds Arjun Mehta's order: 1 Oslo coffee table and 1 brass table lamp, planned from their pick bins.
+
+## Good to know
+
+<Aside>
+Shipping from Pack records the shipment as the order page does: the customer gets the shipping email, and tracking, cash on delivery and costs work as usual.
+</Aside>
+
+- A wrong product, or too many, is refused when packing.
+- Units picked but not packed (a list or order cancelled) appear in Putaway marked *Put back*.
+
+## Related screens
+
+- [Pick lists](/store/warehouse/02-pick-lists/)
+- [Shipping](/store/sales/03-shipping/)
+- [An order](/store/sales/02-order/)

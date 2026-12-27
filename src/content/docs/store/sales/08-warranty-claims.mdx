@@ -1,0 +1,63 @@
+---
+title: Warranty claims
+description: The customers' warranty claims, from the request to the repair, replacement or refund.
+sidebar:
+  order: 8
+---
+
+import ScreenInfo from '../../../../components/ScreenInfo.astro';
+import Shot from '../../../../components/Shot.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+<ScreenInfo where="Sales → Warranty claims" who="Store owners and order staff" permission="warranty.view (warranty.manage to decide)" module="Warranty" time="A glance" />
+
+## What this screen is for
+
+A product with a warranty is registered to the customer when it ships. If it goes wrong within the warranty, the customer claims from their account, and the claim comes here.
+
+<Shot src="store/sales-warranty.png" alt="Warranty claims, with a link to Registered products and a status filter set to Open. The table has the claim, product, customer, opened date and status: WC-000001, Cloud Memory Foam Mattress, Queen, Vikram Nair, Requested." caption="Warranty claims." />
+
+<ol class="cg-callouts">
+	<li><strong>Registered products</strong>: every product under warranty, and products registered by hand.</li>
+	<li>Show <strong>Open</strong> claims, every claim, or one status.</li>
+	<li><strong>Status</strong> of each claim. Select a claim's number to open it.</li>
+</ol>
+
+### A claim's steps
+
+| Status | What it means |
+|---|---|
+| **Requested** | The customer asked. Approve or reject it. |
+| **Approved** | The customer sends the product in. |
+| **Rejected** | Not covered, with your reason. |
+| **Received** | The product is with you. |
+| **Resolved** | Repaired, replaced or refunded. |
+| **Closed** | Finished. |
+
+## Steps
+
+1. Choose **Open** to see the claims that need you.
+2. Select a claim's number and decide on [the claim's page](/store/sales/09-warranty-claim/).
+
+## Example record
+
+> **WC-000001**: Vikram Nair's Cloud Memory Foam Mattress, bought with a 12-month warranty. The zip on its cover came apart; the claim waits for a decision.
+
+## Where it is useful
+
+- **Furniture and electronics**, where customers expect a warranty.
+- **Keeping promises**: every claim, and what was done, in one place.
+
+## Good to know
+
+<Aside>
+A product has a warranty when its **Warranty (months)** is set in the product editor. Its units are registered when they ship, from the shipping date.
+</Aside>
+
+- A customer can have one open claim per registered product. The customer is emailed at each step.
+
+## Related screens
+
+- [A warranty claim](/store/sales/09-warranty-claim/)
+- [Registered products](/store/sales/10-registered-products/)
+- [Returns](/store/sales/05-returns/)

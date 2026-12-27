@@ -1,0 +1,56 @@
+---
+title: Tally
+description: Export paid orders, payments and refunds as a file for Tally Prime.
+sidebar:
+  order: 4
+---
+
+import ScreenInfo from '../../../../components/ScreenInfo.astro';
+import Shot from '../../../../components/Shot.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+<ScreenInfo where="Integrations → Integrations hub → Tally" who="Store owners and accountants" permission="integrations.sync" module="Integrations hub" time="A few minutes" />
+
+## What this screen is for
+
+Tally has no online connection, so the store makes a file instead. Paid orders, payments and refunds collect until you export them; you then import the file into Tally Prime.
+
+<Shot src="store/hub-tally.png" alt="Integrations hub, Tally tab: Import each file in Tally Prime: Gateway of Tally → Import → Transactions. Create the ledgers named in Settings → Integrations → Tally Prime first. 0 records wait for the next export, and Export now. No exports yet." caption="Tally." />
+
+<ol class="cg-callouts">
+	<li><strong>Export now</strong>: puts what waits into one file. Earlier exports are listed below it, to download again.</li>
+</ol>
+
+## Steps
+
+1. In [Settings → Integrations](/store/settings/13-integrations/) → **Tally Prime**, enter your ledger names, company name and GST state, and switch it on.
+2. Create those ledgers in Tally.
+3. Here, select **Export now** and download the file.
+4. In Tally Prime: **Gateway of Tally → Import → Transactions**, and choose the file.
+
+## What the file holds
+
+| Voucher | For |
+|---|---|
+| Sales | A paid order |
+| Receipt | Each payment |
+| Credit Note | A refund |
+
+Customers and companies get their own ledger in the same file; guest orders use the guest ledger.
+
+## Example record
+
+> The demo store hasn't switched Tally on, so **0 records** wait.
+
+## Good to know
+
+<Aside>
+An export can be downloaded again at any time, and gives the same file. Each record goes into one export only.
+</Aside>
+
+- With a pull secret set in Settings, Tally-side tools can fetch new vouchers from an address instead.
+
+## Related screens
+
+- [The integrations hub](/store/integrations-hub/01-hub/)
+- [Zoho Books](/store/integrations-hub/03-zoho-books/)

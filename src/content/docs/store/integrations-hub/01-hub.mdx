@@ -1,0 +1,60 @@
+---
+title: The integrations hub
+description: Your connections to accounting, CRM and marketplaces, and the records sent to them.
+sidebar:
+  order: 1
+---
+
+import ScreenInfo from '../../../../components/ScreenInfo.astro';
+import Shot from '../../../../components/Shot.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+<ScreenInfo where="Integrations → Integrations hub" who="Store owners and accounts staff" permission="integrations.sync" module="Integrations hub" time="A glance" />
+
+## What this screen is for
+
+The hub connects the store to other systems: **Zoho Books** and **Tally Prime** for accounting, **Zoho CRM** for customers, and the marketplaces **Amazon.in** and **Flipkart**. It shows each connection's health and every record sent.
+
+<Shot src="store/hub-home.png" alt="Integrations hub, with buttons API keys and Imports, and tabs Connections, Zoho Books, Tally, Zoho CRM, Amazon.in, Flipkart and Call log. Cards for Zoho Books, Tally Prime, Zoho CRM, Amazon.in and Flipkart, each Off: Not switched on. Set it up in Settings → Integrations. Records: filters Connection (Zoho Books) and Status (Any status), and Nothing here." caption="The integrations hub." />
+
+<ol class="cg-callouts">
+	<li><strong>API keys</strong>: keys for other systems to call the store.</li>
+	<li><strong>Imports</strong>: stock and price files from suppliers.</li>
+	<li>A connection's card. Once it is on, the card shows what was sent, what waits and what failed, the last send, errors in 24 hours, and calls today.</li>
+	<li><strong>Off</strong> until it is set up and switched on in Settings → Integrations.</li>
+	<li><strong>Records</strong>: what was sent to a connection, or waits. A failed record can be tried again or skipped.</li>
+</ol>
+
+## Steps
+
+1. Set the connection up in [Settings → Integrations](/store/settings/13-integrations/) and switch it on.
+2. For Zoho, connect it on its tab here and map your taxes and items.
+3. Come back here to check its health. Under **Records**, choose the connection and a status to find a record.
+
+## What is sent
+
+| Connection | What goes there |
+|---|---|
+| Zoho Books | Paid orders as invoices, their payments, refunds as credit notes |
+| Tally Prime | The same, as a file you import into Tally |
+| Zoho CRM | Customers, companies, contact messages, dealer applications, credit requests and paid orders |
+| Amazon.in, Flipkart | Your stock and, if you choose, prices; their orders come into the store |
+
+## Example record
+
+> The demo store has none of them connected: every card is **Off**.
+
+## Good to know
+
+<Aside>
+A record is never sent twice. A record that changes after it was sent, such as a refunded order, is sent again as an update.
+</Aside>
+
+- Records are sent every few minutes. A temporary failure is tried again after 1, 5, 30, 120 and 360 minutes; a record the other system refuses fails at once.
+- A nightly check sends what was missed in the last 7 days.
+- Orders placed before a connection's start date are not sent.
+
+## Related screens
+
+- [Call log](/store/integrations-hub/02-call-log/)
+- [Integrations](/store/settings/13-integrations/)

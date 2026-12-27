@@ -1,0 +1,56 @@
+---
+title: Imports
+description: Update stock and prices from a supplier's file, in its own columns, after checking every difference.
+sidebar:
+  order: 8
+---
+
+import ScreenInfo from '../../../../components/ScreenInfo.astro';
+import Shot from '../../../../components/Shot.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+<ScreenInfo where="Integrations → Imports" who="Store owners and stock staff" permission="integrations.sync (inventory.adjust for stock, catalog.manage for prices, catalog.costs for costs)" module="Integrations hub" time="A few minutes per file" />
+
+## What this screen is for
+
+Suppliers send stock and price lists in their own layout. Here you map their columns once, save the mapping under the supplier's name, and update stock and prices from each new file. You check the differences before anything changes.
+
+<Shot src="store/hub-imports.png" alt="Imports, with buttons Export stock and prices and Integrations hub. What the file holds: Stock and prices. File (CSV or Excel): No file chosen. Saved mappings: Jaipur Textile Works price file (example), stock and prices: Item code to sku, Dealer price to cost, Qty available to quantity, with Delete. Recent stock and price imports: No imports yet." caption="Imports." />
+
+<ol class="cg-callouts">
+	<li><strong>Export stock and prices</strong>: a CSV with one row per variant and Location, in a saved mapping's columns if you choose one.</li>
+	<li><strong>What the file holds</strong>: <em>Stock and prices</em>, or <em>Products</em> (any layout, mapped onto the product import's columns).</li>
+	<li><strong>File (CSV or Excel)</strong>: comma, semicolon or tab separated, or the first sheet of an Excel file.</li>
+	<li><strong>Saved mappings</strong>: one per supplier, with their columns.</li>
+	<li><strong>Recent stock and price imports</strong>, with their reports.</li>
+</ol>
+
+## Steps
+
+1. Choose **What the file holds** and the **File**.
+2. Check the suggested columns (for example *Item Code* → SKU, *Qty* → quantity, *MRP* → price), or choose a **Saved mapping**. To keep this one, enter a name under **Save this mapping as**.
+3. Select **Check the differences**. Each row shows as changed (from → to), unchanged, unknown SKU or invalid. Nothing has changed yet.
+4. Select **Apply … changes**. Then **Download the report** to see what happened to each row.
+
+## Example record
+
+> **Jaipur Textile Works price file (example)** maps the supplier's *Item code* to the SKU, *Qty available* to the quantity and *Dealer price* to the cost.
+
+## Where it is useful
+
+- **A supplier's monthly price list**, applied in minutes instead of product by product.
+- **Stock from a supplier who holds it for you**: their quantities, by SKU.
+
+## Good to know
+
+<Aside>
+Apply reads the file again and compares it with your data as it is then. Stock changes go through the stock history, and prices keep their history. A file is applied once.
+</Aside>
+
+- A location column may hold the Location's name. Without one, the default or only stock Location is used.
+- Up to 50 saved mappings.
+
+## Related screens
+
+- [Import / export](/store/catalog/07-import/)
+- [Stock](/store/inventory/01-stock/)

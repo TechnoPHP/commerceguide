@@ -1,0 +1,69 @@
+---
+title: Stores
+description: Run several storefronts from one admin, each with its own domains, name, design and menus.
+sidebar:
+  order: 15
+---
+
+import ScreenInfo from '../../../../components/ScreenInfo.astro';
+import Shot from '../../../../components/Shot.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+<ScreenInfo where="Store → Settings → Stores" who="Store owners" permission="settings.view (stores.manage to change)" module="Several stores" time="Half an hour for a new store" />
+
+## What this screen is for
+
+With the **Several stores** add-on, one admin runs more than one storefront: for example a trade store beside your shop, or a second brand. Every store shares the catalog, stock, customers and orders. Each has its own domains, name, design, menus, languages and currencies.
+
+<Shot src="store/settings-stores.png" alt="Settings, Stores tab. Every store shares the catalog, stock, customers and orders; each has its own domains, name, design, menus, languages and currencies; your plan allows 2 stores. The table: Main store (Main, code main), domains Every domain not given to another store, Open, 11 orders, and Open. New store: Code, Name, Make the store; its design and menus start as copies of the main store's." caption="Stores." />
+
+<ol class="cg-callouts">
+	<li><strong>Stores</strong>, and how many your plan allows.</li>
+	<li>The <strong>Main</strong> store: today's storefront. It can't be closed or deleted.</li>
+	<li><strong>Open</strong> a store to change it.</li>
+	<li><strong>New store</strong>: a short code and a name.</li>
+	<li><strong>Make the store</strong>. Its design and menus start as copies of the main store's.</li>
+</ol>
+
+### What a store can have of its own
+
+| Area | Choices |
+|---|---|
+| Domains | The web addresses that show this store, one of them primary |
+| Its details | Name, contact email and phone, the email sender name and reply-to, checkout texts, the message while closed |
+| Languages and currencies | A choice of yours, with a default for each |
+| What it sells | Hand-picked collections only, the Locations it sells from, pages it hides |
+| Status | Open or closed |
+
+## Steps
+
+1. Under **New store**, enter a **Code** (such as *trade*) and a **Name**, and select **Make the store**.
+2. **Open** it and give it a domain. You choose from your store's domains, so connect the domain first, as when you [set up your domain](/enroll/sign-up/06-domain/).
+3. Choose its languages and currencies, and fill in its own details. Empty fields use the shared settings.
+4. In the admin's top bar, choose the store to work on its design and menus.
+
+## Example record
+
+> The demo store has only its **Main store**, which answers on every domain not given to another store. The plan allows a second one.
+
+## Where it is useful
+
+- **A trade store** for dealers, beside the shop for everyone.
+- **A second brand** with its own look, sharing the warehouse.
+
+## Good to know
+
+<Aside>
+Orders, customers, returns and reports follow the store chosen in the top bar; "All stores" shows them all. Staff can be limited to some stores on their staff page.
+</Aside>
+
+- A store with orders can't be deleted: close it instead.
+- One customer account works in every store.
+- Price lists, discounts, shipping zones and registers can each be limited to some stores, and a product can be hidden from a store.
+
+## Related screens
+
+- [General](/store/settings/01-general/)
+- [Languages](/store/settings/06-languages/)
+- [Currencies](/store/settings/05-currencies/)
+- [Staff](/store/settings/11-staff/)

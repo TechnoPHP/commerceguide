@@ -1,0 +1,59 @@
+---
+title: Putaway and moves
+description: Put new stock away into bins, move stock between bins, and refill pick bins.
+sidebar:
+  order: 7
+---
+
+import ScreenInfo from '../../../../components/ScreenInfo.astro';
+import Shot from '../../../../components/Shot.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+<ScreenInfo where="Warehouse screens → Put away, Move and Replenish" who="Warehouse workers" permission="warehouse.work" module="Warehouse bins" time="A minute per product" />
+
+## What this screen is for
+
+New stock waits in the receiving bin until someone puts it away. **Put away** lists it with a suggested bin. **Move** moves units from one bin to another, and **Replenish** refills pick bins from bulk.
+
+<Shot src="store/warehouse-putaway.png" alt="Put away on a phone at the Bhiwandi warehouse: Block-Print Cushion Cover, Indigo, 24 units, RECEIVING to A-01-3; and Block-Print Cushion Cover, Rust, 16 units, RECEIVING to A-02-1." caption="Put away." />
+
+<ol class="cg-callouts">
+	<li>A product waiting: its units, the bin it is in, and the suggested bin. Select it to put it away.</li>
+</ol>
+
+## Steps: putaway
+
+1. Open **Put away** and select the product.
+2. Take the units to the suggested bin and scan it, or choose another bin.
+3. Confirm the quantity.
+
+The suggestion is the product's pick bin while it has room, else a pick or bulk bin already holding it, else an empty pick bin, then an empty bulk bin.
+
+## Steps: a move
+
+1. Open **Move** and scan the bin to move from.
+2. Scan the product and enter the quantity.
+3. Scan the bin to move to.
+
+## Steps: a refill
+
+1. Open **Replenish** and select a task. It says which bulk bins hold the product.
+2. Fill the pick bin, then scan it.
+
+## Example record
+
+> **24 indigo cushion covers** of lot BP-2612 wait in RECEIVING, to go into **A-01-3**, where that colour is picked from.
+
+## Good to know
+
+<Aside>
+A move into quarantine makes the units damaged; a move out of quarantine makes them sellable again, which needs permission to adjust stock.
+</Aside>
+
+- A bin's capacity is checked on every move.
+- With nothing in bulk, a refill task closes with "No reserve stock".
+
+## Related screens
+
+- [The warehouse screens](/store/warehouse/05-warehouse-screens/)
+- [Bins and zones](/store/warehouse/01-bins/)

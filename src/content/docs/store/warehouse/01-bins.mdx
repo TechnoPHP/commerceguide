@@ -1,0 +1,78 @@
+---
+title: Bins and zones
+description: Switch bins on for a warehouse, lay out its zones and bins, and see the stock in each bin.
+sidebar:
+  order: 1
+---
+
+import ScreenInfo from '../../../../components/ScreenInfo.astro';
+import Shot from '../../../../components/Shot.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+<ScreenInfo where="Catalog → Inventory → Bins and zones" who="Store owners and warehouse managers" permission="warehouse.view (warehouse.manage to change)" module="Warehouse bins" time="Half an hour to lay out a warehouse" />
+
+## What this screen is for
+
+With bins, the store knows not only how many units a Location holds, but on which shelf they are. You switch bins on one Location at a time, usually your warehouse; shops can keep simple stock.
+
+A **zone** is an area of the warehouse with one purpose. A **bin** is one place inside a zone, such as a shelf, with a code that is also its barcode.
+
+<Shot src="store/inventory-bins.png" alt="Bins and zones for the Bhiwandi warehouse, with tabs Zones and bins, Stock in bins, Replenishment and Counts due. Buttons Print all bin labels, Labels for a label printer and Stop using bins. Zones: RCV Receiving (1 bin), QUA Quarantine (1), A Pick shelves (32), B Bulk racks (8), each with Labels, and a form to add a zone. Bins: a form to add one bin or a range (zone, aisle, racks from and to, shelves from and to, capacity), then the list: RECEIVING with 40 units, QUARANTINE empty, and A-01-1, A-01-2 and on, each with its walking order, units, capacity and Capacity, Make inactive and Delete." caption="Bins and zones at the Bhiwandi warehouse." />
+
+<ol class="cg-callouts">
+	<li><strong>Open the warehouse screens</strong>: the phone and scanner screens, for the work itself.</li>
+	<li><strong>Location</strong>: the warehouse you're laying out. A Location without bins shows <strong>Use bins here</strong>.</li>
+	<li>The tabs: <strong>Stock in bins</strong> (what each bin holds, and a product's pick bin), <strong>Replenishment</strong> (refill tasks) and <strong>Counts due</strong>.</li>
+	<li><strong>Print all bin labels</strong> on A4 sheets, or <strong>Labels for a label printer</strong>, one per label. Each zone also has its own <strong>Labels</strong>.</li>
+	<li><strong>Stop using bins</strong> at this Location.</li>
+	<li><strong>Zones</strong>: each zone's code, name, what it is for, and its number of bins.</li>
+	<li><strong>Add zone</strong>: a code (up to 10 letters, digits or dashes), a name, and what it is for.</li>
+	<li><strong>Bins</strong>: add one bin, or a range.</li>
+	<li><strong>Add bins</strong>: an aisle with racks and shelves gives codes like A-01-1, A-01-2 and so on.</li>
+	<li><strong>Capacity</strong>: the most units a bin may hold. Empty means no limit.</li>
+</ol>
+
+### What a zone is for
+
+| For | Use |
+|---|---|
+| **Receiving** | New stock waits here to be put away. |
+| **Pick** | Shelves that orders are picked from. |
+| **Bulk** | Reserve stock that refills the pick shelves. |
+| **Quarantine** | Damaged units. They count as damaged, not as stock you can sell. |
+| **Shipping** | Packed orders. The packing bin, PACKING, is made when the first order is picked. |
+
+## Steps
+
+1. Choose the **Location** and select **Use bins here**. Today's stock goes into the RECEIVING bin, and damaged units into QUARANTINE.
+2. Add your zones, such as *A Pick shelves* for picking and *B Bulk racks* for reserve stock.
+3. Add the bins: choose the zone, choose **A range**, enter the aisle letter, racks and shelves, and select **Add bins**.
+4. Print the labels and stick them on the shelves.
+5. Put the stock away from RECEIVING with the [warehouse screens](/store/warehouse/07-putaway-and-move/).
+
+## Example record
+
+> The **Bhiwandi warehouse** has zone **A Pick shelves** with 32 bins (A-01-1 to A-08-4) and zone **B Bulk racks** with 8 bins (B-01 to B-08). Each product has up to 6 units in a pick bin and the rest in a bulk bin. Two new lots of cushion covers, 40 units, still wait in RECEIVING.
+
+## Where it is useful
+
+- **A warehouse with many shelves**: pickers are sent to the right shelf, in walking order.
+- **Damaged stock**: keep it apart in quarantine, so it is never sold or picked.
+
+## Good to know
+
+<Aside>
+At a Location with bins, the bins always add up to its stock: the sellable bins to its on-hand units, the quarantine bins to its damaged units. Sales, shipments and transfers take units from the bins by walking order, pick bins first.
+</Aside>
+
+- A bin with history can't be deleted. Make it inactive instead, once it is empty.
+- **Stop using bins** is refused while stock sits in more than one bin, unless you choose to forget the bins. The stock stays on hand.
+- A product's panel on **Stock in bins** sets its pick bin, with a minimum and maximum. When a pick leaves the bin at or below the minimum, a refill task appears under **Replenishment**.
+- **Counts due** lists the products in bins that are due a count: every 30, 90 or 365 days for class A, B or C products (by sales over the last 90 days). **Make a count of these** makes the count.
+
+## Related screens
+
+- [Pick lists](/store/warehouse/02-pick-lists/)
+- [The warehouse screens](/store/warehouse/05-warehouse-screens/)
+- [Stock](/store/inventory/01-stock/)
+- [Locations](/store/settings/04-locations/)

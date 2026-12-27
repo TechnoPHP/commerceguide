@@ -1,0 +1,54 @@
+---
+title: Shipping carriers
+description: Live courier rates, labels and tracking with your own Shiprocket or EasyPost account.
+sidebar:
+  order: 17
+---
+
+import ScreenInfo from '../../../../components/ScreenInfo.astro';
+import Shot from '../../../../components/Shot.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+<ScreenInfo where="Store → Settings → Integrations → Shiprocket (or EasyPost)" who="Store owners" permission="integrations.view (integrations.manage to change)" module="Shipping carriers" time="Fifteen minutes" />
+
+## What this screen is for
+
+With the **Shipping carriers** add-on, checkout shows live courier rates, and you buy labels and follow tracking from the order page, through your own carrier account. **Shiprocket** is for shipping within India; **EasyPost** covers USPS, UPS, FedEx, DHL and more.
+
+<Shot src="store/settings-integration-shiprocket.png" alt="Settings, Integrations, Shiprocket (shipping in India), Not set up. Provided by the platform (read-only): the webhook address. Enabled (not ticked), API user e-mail, API user password, Webhook token, Save. Test the connection, with Test connection." caption="Shiprocket." />
+
+<ol class="cg-callouts">
+	<li>The <strong>status</strong>.</li>
+	<li><strong>API user e-mail</strong>: an API user you make in Shiprocket (Settings → API → Configure), with its password.</li>
+	<li><strong>Webhook token</strong>: a token of your choice, entered in Shiprocket's webhook too, for tracking.</li>
+	<li><strong>Test connection</strong>.</li>
+</ol>
+
+## Steps: Shiprocket
+
+1. In Shiprocket, make an API user (Settings → API → Configure).
+2. Add each stock Location you ship from as a pickup address in Shiprocket, with exactly the same name as in the store.
+3. Here, enter the API user's email and password and a **Webhook token**, and select **Save**.
+4. Select **Test connection**, then tick **Enabled** and save.
+5. For tracking, add a webhook in Shiprocket (Settings → API → Webhooks) with the address shown and the same token.
+
+## Steps: EasyPost
+
+1. Enter your EasyPost API key. Test keys start with EZTK and make free test labels.
+2. For tracking, add a webhook in EasyPost (Account → Webhooks) with the address shown and a webhook secret, and enter the same secret here.
+
+## Example record
+
+> The demo store has no carrier account: both show **Not set up**, and shipping uses its own rates.
+
+## Good to know
+
+<Aside>
+Return labels also come from these carriers: a prepaid return label from a return's page.
+</Aside>
+
+## Related screens
+
+- [Integrations](/store/settings/13-integrations/)
+- [Shipping](/store/sales/03-shipping/)
+- [A return](/store/sales/06-return/)

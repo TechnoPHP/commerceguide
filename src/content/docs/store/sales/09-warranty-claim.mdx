@@ -1,0 +1,56 @@
+---
+title: A warranty claim
+description: Approve or reject a claim, mark the product received, and resolve it.
+sidebar:
+  order: 9
+---
+
+import ScreenInfo from '../../../../components/ScreenInfo.astro';
+import Shot from '../../../../components/Shot.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+<ScreenInfo where="Sales → Warranty claims → a claim" who="Store owners and order staff" permission="warranty.manage (orders.refund to refund)" module="Warranty" time="A few minutes" />
+
+## What this screen is for
+
+One claim: the product, its warranty, the customer, and the problem they describe. You decide here, step by step.
+
+<Shot src="store/sales-warranty-claim.png" alt="Claim WC-000001, Requested. Cloud Memory Foam Mattress, Queen, warranty until 2027-12-27, order 2026-000002. Vikram Nair, vikram.nair@example.com, Customer. Problem: The zip on the cover came apart after three weeks. The mattress itself is fine. A box Reason (to reject), and the buttons Approve and Reject." caption="A warranty claim." />
+
+<ol class="cg-callouts">
+	<li>The claim's <strong>status</strong>. Above it: the product, its warranty end date, and the order it came on.</li>
+	<li><strong>Problem</strong>: what the customer wrote.</li>
+	<li><strong>Approve</strong>: the customer is told to send the product in.</li>
+	<li><strong>Reason (to reject)</strong>: the customer sees this.</li>
+	<li><strong>Reject</strong> the claim.</li>
+</ol>
+
+## Steps
+
+1. Read the problem, and check the warranty date.
+2. Select **Approve**, or write a reason and select **Reject**.
+3. When the product arrives, select **Product received**.
+4. Under **Resolve**, choose the **Resolution**:
+   - **Repaired**: optionally the carrier and tracking number it went back with;
+   - **Free replacement (a new order)**: a new order for one unit, at no charge;
+   - **Refund**: the amount, refunded from the original order's payment.
+
+   Add a note if you like, and select **Resolve claim**.
+5. When everything is done, select **Close claim**.
+
+## Example record
+
+> Vikram's mattress is fine, but the cover's zip came apart after three weeks. If the cover is covered, approve the claim, receive the cover and send a repaired or new one back.
+
+## Good to know
+
+<Aside>
+You can resolve a claim once it is approved, even without receiving the product, for example to send a replacement part straight away.
+</Aside>
+
+- A refund needs the permission to refund orders.
+
+## Related screens
+
+- [Warranty claims](/store/sales/08-warranty-claims/)
+- [An order](/store/sales/02-order/)

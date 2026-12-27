@@ -1,0 +1,52 @@
+---
+title: Counts and lookups
+description: Count stock bin by bin on a phone, and look up what is in a bin or where a product is.
+sidebar:
+  order: 8
+---
+
+import ScreenInfo from '../../../../components/ScreenInfo.astro';
+import Shot from '../../../../components/Shot.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+<ScreenInfo where="Warehouse screens → Count, and Look up" who="Warehouse workers" permission="inventory.count to count; warehouse.view to look up" module="Warehouse bins" time="A minute per bin" />
+
+## What this screen is for
+
+**Count** counts an open stock count bin by bin. **Look up** answers "what is in this bin?" and "where is this product?".
+
+<Shot src="store/warehouse-lookup.png" alt="Look up on a phone at the Bhiwandi warehouse: a box Scan a bin or a product, and OK." caption="Look up." />
+
+<ol class="cg-callouts">
+	<li>Scan a bin or a product, or type its code, and select <strong>OK</strong>.</li>
+</ol>
+
+## Steps: a lookup
+
+1. Open **Look up**.
+2. Scan a bin to see its products and units, or scan a product's barcode or SKU to see the bins that hold it.
+
+## Steps: counting
+
+1. Start a count in the admin: from **Counts due** on Bins and zones, or from [Stock counts](/store/inventory/04-counts/) with zones or bins.
+2. On the phone, open **Count** and choose the count.
+3. Scan a bin, then scan each product in it and enter what you counted.
+4. When every bin is counted, select **Complete the count**. The differences are posted.
+
+## Example record
+
+> Scanning **A-01-3** shows 24 indigo cushion covers once lot BP-2612 is put away there.
+
+## Good to know
+
+<Aside>
+In a **blind** count the expected quantities are hidden while it is open, so counters count what they see.
+</Aside>
+
+- A product found in a bin it wasn't expected in is added to the count.
+- For products tracked by serial number, extra units are refused in a count: add them with a stock adjustment naming their serials, then complete the count.
+
+## Related screens
+
+- [Stock counts](/store/inventory/04-counts/)
+- [Bins and zones](/store/warehouse/01-bins/)

@@ -1,0 +1,51 @@
+---
+title: Amazon.in
+description: Link your Amazon.in listings to the store's products, send stock and prices, and bring the orders in.
+sidebar:
+  order: 6
+---
+
+import ScreenInfo from '../../../../components/ScreenInfo.astro';
+import Shot from '../../../../components/Shot.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+<ScreenInfo where="Integrations → Integrations hub → Amazon.in" who="Store owners and online sales staff" permission="integrations.sync" module="Integrations hub" time="An hour to set up" />
+
+## What this screen is for
+
+Your Amazon.in listings, matched to the store's products by **SKU**. The store sends their stock (and, if you choose, prices), brings the orders in, and tells Amazon.in when you ship or cancel.
+
+<Shot src="store/hub-amazon.png" alt="Integrations hub, Amazon.in tab. Amazon.in: Not switched on. Set it up in Settings → Integrations → Amazon.in. Listings: Show (All listings), SKU or title, Search. No listings yet: press Match listings, and your Amazon.in listings are linked to the store products with the same SKU." caption="Amazon.in." />
+
+<ol class="cg-callouts">
+	<li>The connection. Once it is on, it shows the orders and the last check, with <strong>Check for orders now</strong> and <strong>Match listings</strong>.</li>
+	<li><strong>Listings</strong>: each listing, its store product, and the stock and price sent.</li>
+	<li><strong>Show</strong>: all listings, linked ones, listings with no store product of that SKU, or inactive ones.</li>
+</ol>
+
+## Steps
+
+1. In Seller Central → Apps and Services → Develop Apps: register as a private developer, create an app with the roles Product Listing, Inventory and Order Tracking, and Direct-to-Consumer Shipping, then select "Authorize app" for a refresh token.
+2. In [Settings → Integrations](/store/settings/13-integrations/) → **Amazon.in**, enter the client ID and secret, the refresh token, your seller ID (the Merchant Token, under Settings → Account Info) and the start date. Choose the stock buffer (units kept back) and whether to send prices. Select **Test connection**, then switch it on.
+3. Here, select **Match listings**.
+4. Orders come in every 10 minutes, or select **Check for orders now**. They are numbered **AMZ-** followed by the marketplace's order number.
+
+## Example record
+
+> The demo store isn't connected to Amazon.in, so there are no listings.
+
+## Good to know
+
+<Aside>
+Listings are made in Amazon.in's own portal, never by the store. An order for a SKU no store product has waits on hold until a product has that SKU.
+</Aside>
+
+- Buyers don't get the store's emails or texts. Their name and address are kept on the order only, and removed 30 days after delivery.
+- The stock sent is what the storefront could sell, less the buffer.
+- Orders Amazon ships from its own warehouses (FBA) come in as records only: no stock moves.
+- Until Amazon grants buyer addresses, orders come without one and are shipped from Seller Central.
+
+## Related screens
+
+- [The integrations hub](/store/integrations-hub/01-hub/)
+- [Orders](/store/sales/01-orders/)

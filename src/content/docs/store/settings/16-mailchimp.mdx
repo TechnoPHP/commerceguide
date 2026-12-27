@@ -1,0 +1,51 @@
+---
+title: Mailchimp
+description: Send your subscribers, products, carts and orders to your Mailchimp audience.
+sidebar:
+  order: 16
+---
+
+import ScreenInfo from '../../../../components/ScreenInfo.astro';
+import Shot from '../../../../components/Shot.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+<ScreenInfo where="Store → Settings → Integrations → Mailchimp" who="Store owners and marketing staff" permission="integrations.view (integrations.manage to change)" module="Email marketing" time="Fifteen minutes" />
+
+## What this screen is for
+
+With the **Email marketing** add-on, the store sends your confirmed subscribers (with their segment tags), products, abandoned carts and orders to your Mailchimp audience, so Mailchimp's newsletters and automations can use them.
+
+<Shot src="store/settings-integration-mailchimp.png" alt="Settings, Integrations, Mailchimp, Not set up. A description of what is sent. Provided by the platform (read-only): the webhook address https://demohome.yourplatform.example/marketing/mailchimp/webhook/ followed by your webhook secret. Enabled (not ticked), Audience ID, API key (not set), Webhook secret (letters and digits, at least 16; part of the webhook address, not set), Save. Test the connection: Not tested since the last change, and Test connection." caption="Mailchimp." />
+
+<ol class="cg-callouts">
+	<li>The <strong>status</strong>: <em>Not set up</em> until it is filled in and tested.</li>
+	<li><strong>Provided by the platform</strong>: the webhook address to add in Mailchimp.</li>
+	<li><strong>Audience ID</strong>: the audience to use. The test lists your audiences and their IDs.</li>
+	<li><strong>API key</strong>: from Mailchimp → Profile → Extras → API keys.</li>
+	<li><strong>Webhook secret</strong>: at least 16 letters and digits of your choice. It becomes part of the webhook address.</li>
+	<li><strong>Test connection</strong>.</li>
+</ol>
+
+## Steps
+
+1. In Mailchimp, make an API key (Profile → Extras → API keys).
+2. Enter it under **API key**, and a **Webhook secret**, and select **Save**.
+3. Select **Test connection**. It lists your audiences: enter the ID of the one to use, save, and tick **Enabled**.
+4. In Mailchimp, add a webhook to the audience (Settings → Webhooks) with the address shown, and tick unsubscribes, cleaned addresses, and profile and email changes.
+
+## Example record
+
+> The demo store has no Mailchimp account connected: it shows **Not set up**.
+
+## Good to know
+
+<Aside>
+With the webhook in place, someone who unsubscribes in Mailchimp is unsubscribed in the store too.
+</Aside>
+
+- Only confirmed subscribers are sent.
+
+## Related screens
+
+- [Integrations](/store/settings/13-integrations/)
+- [Subscribers](/store/promotions-marketing/13-subscribers/)

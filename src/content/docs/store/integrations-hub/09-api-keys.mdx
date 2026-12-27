@@ -1,0 +1,61 @@
+---
+title: API keys
+description: Let another system read your orders and products, or update stock and prices, with its own key.
+sidebar:
+  order: 9
+---
+
+import ScreenInfo from '../../../../components/ScreenInfo.astro';
+import Shot from '../../../../components/Shot.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+<ScreenInfo where="Integrations → API keys" who="Store owners" permission="api_keys.manage" module="Integrations hub" time="A few minutes" />
+
+## What this screen is for
+
+An **API key** lets another system, such as a reporting tool or a supplier's software, call the store directly. Each key may only do what you allow, and you can revoke it at any time.
+
+<Shot src="store/hub-api-keys.png" alt="API keys, with a New key button. Other systems call https://your store/api/v1/store/… with Authorization: Bearer and the key, at most 120 calls a minute per key. The table: Reporting tool (example), key sk_Ex4mple7…, may read orders (lines, payments, shipments) and read products, variants, stock and prices, last used Never, Active, with Calls and Revoke." caption="API keys." />
+
+<ol class="cg-callouts">
+	<li><strong>New key</strong>: a name, what it may do, and an optional end date.</li>
+	<li><strong>Key</strong>: the first letters only, to tell keys apart.</li>
+	<li><strong>May</strong>: what the key is allowed to do.</li>
+	<li><strong>Calls</strong>: its recent calls.</li>
+	<li><strong>Revoke</strong>: the key stops working at once.</li>
+</ol>
+
+### What a key may do
+
+| Choice | Allows |
+|---|---|
+| **Read orders (lines, payments, shipments)** | Orders, oldest change first |
+| **Read customers** | Customers, with their group and company |
+| **Read products, variants, stock and prices** | Products and variants with price and stock per Location (no costs), and the stock Locations |
+| **Set or adjust stock by SKU and location** | Up to 100 items a call; if any is wrong, nothing changes |
+| **Set prices and costs by SKU** | Price, compare-at price and cost, kept in the price history |
+
+## Steps
+
+1. Select **New key**.
+2. Enter **Name (who uses it)**, tick what it may do, and an **Ends on** date if it is for a while only.
+3. Select **Make the key**. Copy the key now: it is shown once, and the store keeps only a fingerprint of it.
+4. Give the key to the other system's administrator.
+
+## Example record
+
+> **Reporting tool (example)** may read orders and products. It has never been used.
+
+## Good to know
+
+<Aside type="caution">
+Treat a key like a password. If it may have been seen by someone else, revoke it and make a new one.
+</Aside>
+
+- A key works only on your own store's domain. At most 20 keys can be active.
+- Each call is logged for 30 days.
+
+## Related screens
+
+- [The integrations hub](/store/integrations-hub/01-hub/)
+- [Imports](/store/integrations-hub/08-imports/)

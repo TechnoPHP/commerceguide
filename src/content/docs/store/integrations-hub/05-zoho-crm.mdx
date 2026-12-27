@@ -1,0 +1,51 @@
+---
+title: Zoho CRM
+description: Connect Zoho CRM, choose the deal stages, and send the store's values to your CRM's own fields.
+sidebar:
+  order: 5
+---
+
+import ScreenInfo from '../../../../components/ScreenInfo.astro';
+import Shot from '../../../../components/Shot.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+<ScreenInfo where="Integrations → Integrations hub → Zoho CRM" who="Store owners and sales managers" permission="integrations.sync (integrations.manage to connect and save)" module="Integrations hub" time="Half an hour" />
+
+## What this screen is for
+
+The store keeps Zoho CRM up to date, one way: customers become Contacts, companies Accounts, contact messages and dealer applications Leads, credit requests Tasks, and paid orders Deals. Changes made in the CRM don't come back.
+
+<Shot src="store/hub-zoho-crm.png" alt="Integrations hub, Zoho CRM tab. Connection: a Grant code box, Connect, Disconnect, and Send existing customers and companies. Mapping: Load stages and fields from Zoho CRM; Deal stage for paid orders; Stage when fully refunded or cancelled; Pipeline (if your CRM uses them); Lead source. Store values in your CRM's own fields: Number of orders, Total spent, Last order date, Customer group, Tags, Customer since, Account status in the store, GSTIN, Legal name, Dealer status, Credit limit, Payment terms, Order number, Items, Payment status, Fulfilment status, Order total, Kind of enquiry, GSTIN (dealer applications), Application status. Save mapping." caption="Zoho CRM." />
+
+<ol class="cg-callouts">
+	<li><strong>Grant code</strong>: from Zoho's API console, then <strong>Connect</strong>.</li>
+	<li><strong>Send existing customers and companies</strong>: sends those made before the start date too, at the pace your CRM allows.</li>
+	<li><strong>Mapping</strong>: the deal stages for paid and for refunded or cancelled orders, the pipeline and the lead source. <strong>Load stages and fields from Zoho CRM</strong> fills the lists.</li>
+	<li><strong>Store values in your CRM's own fields</strong>: for example <em>Total spent</em> into a field you made in the CRM. Values without a field go into the record's description.</li>
+	<li><strong>Save mapping</strong>.</li>
+</ol>
+
+## Steps
+
+1. In Zoho's API console create a **Self Client** (the one for Zoho Books can be used).
+2. In [Settings → Integrations](/store/settings/13-integrations/) → **Zoho CRM**, enter the client ID and secret, the data centre, your API credits per day and the start date, and switch it on. **Test connection** checks that your CRM has the fields the store sends.
+3. Generate a grant code with the scopes shown in Settings, paste it here and select **Connect**.
+4. Select **Load stages and fields from Zoho CRM**, choose the stages, and save the mapping.
+
+## Example record
+
+> A paid order becomes the Deal **Order 2026-000006**, stage *Closed Won*, linked to Arjun Mehta's Contact and his company's Account.
+
+## Good to know
+
+<Aside>
+Every customer is sent, with their marketing consent as *Email Opt Out*. Mention Zoho CRM in your privacy notice.
+</Aside>
+
+- Marketplace orders are never sent to the CRM.
+- A record the CRM refuses, for example for a mandatory field the store doesn't fill, fails with the field's name. It is sent again once the mapping is fixed.
+
+## Related screens
+
+- [The integrations hub](/store/integrations-hub/01-hub/)
+- [Customers](/store/customers/01-customers/)

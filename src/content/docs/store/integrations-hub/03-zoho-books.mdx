@@ -1,0 +1,54 @@
+---
+title: Zoho Books
+description: Connect Zoho Books and map your GST taxes, items and payment modes.
+sidebar:
+  order: 3
+---
+
+import ScreenInfo from '../../../../components/ScreenInfo.astro';
+import Shot from '../../../../components/Shot.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+<ScreenInfo where="Integrations → Integrations hub → Zoho Books" who="Store owners and accountants" permission="integrations.sync (integrations.manage to connect and save)" module="Integrations hub" time="Half an hour" />
+
+## What this screen is for
+
+Zoho Books gets each paid order as an invoice, its payments, and refunds as credit notes. Here you connect your Zoho organisation and tell the store which Zoho taxes, items and payment modes to use.
+
+<Shot src="store/hub-zoho-books.png" alt="Integrations hub, Zoho Books tab. Connection: First save the data centre, organisation ID, client ID and secret in Settings → Integrations → Zoho Books, then generate a grant code in Zoho's API console and paste it here within a few minutes. A Grant code box, Connect and Disconnect. Mapping: Load taxes and items from Zoho; Still to map: the Zoho item for sales, your GST state. Your GST state code (e.g. MH), Zoho item for sales (ID), Zoho item for shipping (ID). Taxes by GST rate, with Add a rate. Payment modes: each payment method (Online (Razorpay), Bank transfer, Cash, Cheque, UPI, Card (POS), Card terminal, On account, Other) with its Zoho payment mode and deposit account ID. Save mapping." caption="Zoho Books." />
+
+<ol class="cg-callouts">
+	<li><strong>Grant code</strong>: from Zoho's API console, pasted within a few minutes.</li>
+	<li><strong>Connect</strong>, or <strong>Disconnect</strong>.</li>
+	<li><strong>Mapping</strong>: <em>Still to map</em> lists what is missing.</li>
+	<li><strong>Load taxes and items from Zoho</strong>: fills the lists from your Zoho organisation.</li>
+	<li><strong>Taxes by GST rate</strong>: the Zoho tax for each rate, within your state and for other states.</li>
+	<li><strong>Payment modes</strong>: the Zoho payment mode and deposit account for each way of paying.</li>
+	<li><strong>Save mapping</strong>.</li>
+</ol>
+
+## Steps
+
+1. In Zoho's API console (api-console.zoho.in for India), create a **Self Client**.
+2. In [Settings → Integrations](/store/settings/13-integrations/) → **Zoho Books**, enter its client ID and secret, the data centre, your organisation ID and the start date, and switch it on.
+3. In the Self Client, generate a grant code with the scopes shown in Settings, paste it into **Grant code** here and select **Connect**.
+4. Select **Load taxes and items from Zoho**, enter your GST state code, choose the items and taxes, and the payment modes.
+5. Select **Save mapping**.
+
+## Example record
+
+> For a store in Maharashtra, the GST state code is **MH**: sales within Maharashtra get CGST and SGST, and sales to other states IGST.
+
+## Good to know
+
+<Aside>
+The store keeps the connection in its own secrets. The token is never shown, and can't be typed in: connect again to renew it.
+</Aside>
+
+- Refunds arrive in Zoho as credit notes; paying the refund out of the credit note is done in Zoho.
+- Zoho Books allows a number of calls a day by plan. The store stays under it.
+
+## Related screens
+
+- [The integrations hub](/store/integrations-hub/01-hub/)
+- [Tally](/store/integrations-hub/04-tally/)

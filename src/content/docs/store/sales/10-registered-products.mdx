@@ -1,0 +1,48 @@
+---
+title: Registered products
+description: Every product under warranty, registering one by hand, and opening a claim for a customer.
+sidebar:
+  order: 10
+---
+
+import ScreenInfo from '../../../../components/ScreenInfo.astro';
+import Shot from '../../../../components/Shot.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+<ScreenInfo where="Sales → Warranty claims → Registered products" who="Store owners and order staff" permission="warranty.view (warranty.manage to register)" module="Warranty" time="A minute" />
+
+## What this screen is for
+
+The products under warranty, with their customer and end date. Shipped products are registered by themselves. You can register one by hand, for example a product sold before the store opened online.
+
+<Shot src="store/sales-warranty-registrations.png" alt="Registered products. Register a product by hand: Product, Bought on, Quantity 1, Customer email, Customer name, Serial number, and Register. A search box (Email, product or serial) with Search. The table: Cloud Memory Foam Mattress, Queen, order 2026-000002, Vikram Nair, vikram.nair@example.com, bought 2026-12-27, warranty until 2027-12-27, Claim open." caption="Registered products." />
+
+<ol class="cg-callouts">
+	<li><strong>Register a product by hand</strong>: the product, the date it was bought, the quantity and the customer.</li>
+	<li><strong>Serial number</strong>, if the product has one.</li>
+	<li><strong>Register</strong>.</li>
+	<li><strong>Search</strong> by email, product or serial number.</li>
+	<li><strong>Warranty until</strong>: the date bought plus the product's warranty months.</li>
+	<li><strong>Claim open</strong>, or <strong>New claim</strong> to open one for the customer.</li>
+</ol>
+
+## Steps
+
+1. Choose the **Product** and enter **Bought on**, the **Quantity**, the **Customer email** and name, and a serial number if there is one.
+2. Select **Register**.
+3. To open a claim for a customer who calls you, find the product and select **New claim**.
+
+## Example record
+
+> Vikram Nair's **Cloud Memory Foam Mattress** was registered when it shipped on order 2026-000002. Its warranty runs to **2027-12-27**, and a claim is open.
+
+## Good to know
+
+<Aside>
+A serial number typed by hand shows as *not checked* unless this store shipped that unit.
+</Aside>
+
+## Related screens
+
+- [Warranty claims](/store/sales/08-warranty-claims/)
+- [A product](/store/catalog/02-product/)

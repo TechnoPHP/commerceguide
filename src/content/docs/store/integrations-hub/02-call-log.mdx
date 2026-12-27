@@ -1,0 +1,44 @@
+---
+title: Call log
+description: Every call the store made to a connected system, with its result.
+sidebar:
+  order: 2
+---
+
+import ScreenInfo from '../../../../components/ScreenInfo.astro';
+import Shot from '../../../../components/Shot.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+<ScreenInfo where="Integrations → Integrations hub → Call log" who="Store owners and accounts staff" permission="integrations.sync" module="Integrations hub" time="A glance" />
+
+## What this screen is for
+
+One line for every call to a connected system: what was asked, the answer's status, how long it took and a short message. Useful when a record fails.
+
+<Shot src="store/hub-logs.png" alt="Integrations hub, Call log tab: filters Connection (All) and Result (All, OK, Error or Rate limited)." caption="Call log." />
+
+<ol class="cg-callouts">
+	<li><strong>Connection</strong>: all, or one.</li>
+	<li><strong>Result</strong>: OK, Error, or Rate limited (the other system asked the store to slow down).</li>
+</ol>
+
+## Steps
+
+1. Choose the **Connection** and **Result: Error**.
+2. Read the message, fix the cause (often the mapping), and retry the record on the hub.
+
+## Example record
+
+> Nothing is connected in the demo store, so the log is empty.
+
+## Good to know
+
+<Aside>
+The log keeps no content and no passwords or tokens: only the operation, status, time and a short message. Lines are kept 30 days.
+</Aside>
+
+- When a system says to slow down, the connection pauses for a while and carries on by itself.
+
+## Related screens
+
+- [The integrations hub](/store/integrations-hub/01-hub/)

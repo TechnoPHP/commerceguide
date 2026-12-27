@@ -1,0 +1,58 @@
+---
+title: Pick lists
+description: The orders waiting to be picked at a warehouse, and the lists that send pickers round the shelves.
+sidebar:
+  order: 2
+---
+
+import ScreenInfo from '../../../../components/ScreenInfo.astro';
+import Shot from '../../../../components/Shot.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+<ScreenInfo where="Catalog → Inventory → Pick lists" who="Store owners and warehouse managers" permission="warehouse.view (warehouse.work to make lists)" module="Warehouse bins" time="A few minutes" />
+
+## What this screen is for
+
+A **pick list** sends a picker round the shelves once for one or more orders. Each unit is planned to a bin in walking order: pick shelves first, then bulk, then receiving.
+
+<Shot src="store/inventory-pick-lists.png" alt="Pick lists at the Bhiwandi warehouse. To pick: orders 2026-000007 for Ananya Iyer (Late, 1 unit), 2026-000008 for Rahul Verma (Late, 2 units) and 2026-000009 for Meera Kapoor (1 unit), all Standard delivery, with the time each has waited, and the buttons Make a list of 0 chosen and Make a list of the next orders. Lists (Active): P-000001, open, no picker yet, 1 order, 0 of 2 picked, with Print and Cancel." caption="Pick lists." />
+
+<ol class="cg-callouts">
+	<li><strong>Dashboard</strong> and <strong>Open the warehouse screens</strong>.</li>
+	<li><strong>To pick</strong>: open orders with stock reserved at this warehouse, not on a list yet, oldest first. <em>Late</em> means waiting longer than <strong>Ship within</strong>.</li>
+	<li><strong>Make a list of the next orders</strong>: the next orders, as many as <strong>Orders per list</strong>. Or tick orders and select <strong>Make a list of … chosen</strong>.</li>
+	<li><strong>Waiting since</strong>: when the order was placed, or released from a hold.</li>
+	<li><strong>Lists</strong>: active, done or cancelled.</li>
+	<li><strong>Picked</strong>: units picked of the units planned.</li>
+	<li><strong>Print</strong> the list for picking on paper, or <strong>Cancel</strong> it.</li>
+</ol>
+
+## Steps
+
+1. Choose the **Location**.
+2. Select **Make a list of the next orders**, or tick the orders and select **Make a list of … chosen**.
+3. The picker opens **Pick** on the [warehouse screens](/store/warehouse/06-pick-and-pack/) and starts the list.
+
+## Example record
+
+> **P-000001** holds Arjun Mehta's paid order: an Oslo coffee table and a brass table lamp, 2 units. Three more orders wait to be picked, two of them late.
+
+## Where it is useful
+
+- **Batch picking**: one walk round the warehouse for ten small orders.
+- **A rush order**: tick just that order and make a list of it.
+
+## Good to know
+
+<Aside>
+An order is on one active list at a time, and its order page shows the list. Pickup orders and counter sales never come here, and backordered units wait until they are in stock.
+</Aside>
+
+- A cancelled list sends its picked units back to Putaway, marked *Put back*.
+- If a bin is short, the picker says how many were there. The rest is planned from the next bin that holds the product; if none does, the order ships without them, and the bin becomes due for counting.
+
+## Related screens
+
+- [Warehouse dashboard](/store/warehouse/03-warehouse-dashboard/)
+- [Pick and pack](/store/warehouse/06-pick-and-pack/)
+- [An order](/store/sales/02-order/)

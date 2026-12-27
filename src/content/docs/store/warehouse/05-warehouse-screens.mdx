@@ -1,0 +1,60 @@
+---
+title: The warehouse screens
+description: The full-screen warehouse app for phones and handheld scanners, and how scanning works.
+sidebar:
+  order: 5
+---
+
+import ScreenInfo from '../../../../components/ScreenInfo.astro';
+import Shot from '../../../../components/Shot.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+<ScreenInfo where="Catalog → Inventory → Warehouse screens (or Open the warehouse screens)" who="Warehouse workers" permission="warehouse.view (warehouse.work for the work, inventory.count to count)" module="Warehouse bins" time="A glance" />
+
+## What this screen is for
+
+The warehouse screens fill the screen, like the till, and are made for a phone or a handheld scanner. The menu opens each task at the Location kept on this device.
+
+<Shot src="store/warehouse-menu.png" alt="The warehouse screens on a phone: a dark top bar with Admin, Warehouse and Bhiwandi warehouse, then large buttons: Pick (Orders, bin by bin), Pack (Check the items and ship), Put away with a 40 units badge (Stock waiting in receiving, or to put back), Move (From one bin to another), Replenish (Refill pick bins from bulk), Assemble (Make kits or take them apart), Count (Counts by bin) and Look up (What is in a bin, where a product is)." caption="The warehouse screens on a phone." />
+
+<ol class="cg-callouts">
+	<li><strong>Pick</strong>: orders, bin by bin. See <a href="/store/warehouse/06-pick-and-pack/">Pick and pack</a>.</li>
+	<li><strong>Pack</strong>: check every item, then ship.</li>
+	<li><strong>Put away</strong>: stock waiting in receiving, or to put back. The badge shows how many units wait.</li>
+	<li><strong>Move</strong>: from one bin to another. See <a href="/store/warehouse/07-putaway-and-move/">Putaway and moves</a>.</li>
+	<li><strong>Replenish</strong>: refill pick bins from bulk.</li>
+	<li><strong>Count</strong>: counts by bin. See <a href="/store/warehouse/08-count-and-look-up/">Counts and lookups</a>.</li>
+	<li><strong>Look up</strong>: what is in a bin, and where a product is.</li>
+</ol>
+
+**Assemble** makes kits from their components, or takes them apart. The top bar's Location button changes the Location on this device; **Admin** goes back to the admin.
+
+## Steps
+
+1. Open the warehouse screens on the device, and sign in if asked.
+2. The first time, choose the Location you work at. With only one Location using bins, it is chosen for you.
+3. Select the task.
+
+## Scanning
+
+- **A scanner** that types the code and presses Enter works in every scan box.
+- **Typing** the code works too.
+- **The camera**: where the browser can read barcodes (for example Chrome on Android), a camera button scans with the phone.
+- A wrong scan beeps and says what was expected, for example "That is not Brass Table Lamp".
+
+## Example record
+
+> On a phone at the **Bhiwandi warehouse**, the menu shows **40 units** to put away: the two new lots of cushion covers.
+
+## Good to know
+
+<Aside>
+Bin labels and product labels print from the admin: Bins and zones has the bin labels.
+</Aside>
+
+- Each worker's role decides which tasks appear: picking, packing, putaway, moves and refills need *warehouse.work*; counting needs *inventory.count*; Look up needs only *warehouse.view*.
+
+## Related screens
+
+- [Bins and zones](/store/warehouse/01-bins/)
+- [Warehouse worker](/roles/warehouse/)

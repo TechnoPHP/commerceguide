@@ -1,0 +1,57 @@
+---
+title: Lots and serials
+description: Find a lot or a serial number, see where it went, and keep an eye on stock about to expire.
+sidebar:
+  order: 4
+---
+
+import ScreenInfo from '../../../../components/ScreenInfo.astro';
+import Shot from '../../../../components/Shot.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+<ScreenInfo where="Catalog → Inventory → Lots and serials" who="Store owners and warehouse managers" permission="warehouse.view (data.export for the recall list)" module="Warehouse bins" time="A glance" />
+
+## What this screen is for
+
+Some products are tracked by **lot** (a batch, such as a print run or a production date, often with an expiry date) or by **serial number** (one number per unit). This screen finds a lot or a serial, and lists the lots about to expire.
+
+<Shot src="store/inventory-lots.png" alt="Lots and serials: a box Find a lot (code) with OK and a box Find a serial number with OK. Expiring within 30 days, for every Location: Nothing expires soon. Expired, set aside as damaged: Nothing expired is in stock." caption="Lots and serials." />
+
+<ol class="cg-callouts">
+	<li><strong>Find a lot (code)</strong>: where the lot is now, where it came from, and the <strong>recall list</strong>, the orders it shipped on.</li>
+	<li><strong>Find a serial number</strong>: where that unit is, its history, and its warranty.</li>
+	<li><strong>Expiring within 30 days</strong>: the lots with units expiring within the alert days, for every Location or one.</li>
+	<li><strong>Expired, set aside as damaged</strong>: expired units, which the store has moved to damaged stock.</li>
+</ol>
+
+## Steps
+
+1. Switch tracking on in the product editor: **Lots, serial numbers and kits**, then **By lot** or **By serial number**. For lots, tick **Lots have an expiry date** if they have one, and select **Save tracking**.
+2. Receive stock with the lot code (and expiry date) or the serial numbers: on the purchase order, or with a stock adjustment.
+3. To trace a batch, enter its code in **Find a lot** and select **OK**. **Download the recall list (CSV)** if you need to contact the customers.
+
+## Example record
+
+> The **Block-Print Cushion Cover** is tracked by lot, without expiry dates. Its stock from before tracking is in lot **UNKNOWN**; the new print batches **BP-2612** (24 indigo) and **BP-2701** (16 rust) came in at the Bhiwandi warehouse.
+
+## Where it is useful
+
+- **A faulty batch**: find every customer who got it.
+- **Food and cosmetics**: the first-expiring lot goes out first, and expired stock is set aside by itself.
+- **Electronics**: a serial number per unit for warranty claims.
+
+## Good to know
+
+<Aside>
+A product with stock can be switched to lots: its stock goes into the lot UNKNOWN. It can't be switched to serial numbers while it has stock, because serial numbers can't be made up. Sell or move out the stock first, or use a new product.
+</Aside>
+
+- When units leave, the lots you name go first, then the lot that expires first, then the oldest received.
+- Serial numbers are needed for every unit when staff ship an order, pack it or sell it at the counter.
+- Customer names on the recall list are shown only to staff who may view customers.
+
+## Related screens
+
+- [A product](/store/catalog/02-product/)
+- [A purchase order](/store/purchasing/02-purchase-order/)
+- [Warehouse dashboard](/store/warehouse/03-warehouse-dashboard/)
