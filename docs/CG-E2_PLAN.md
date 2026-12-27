@@ -1,6 +1,6 @@
 # CG-E2 — Plan: the store's admin, part 3b (the add-ons)
 
-**Status:** planned 2026-12-27, waiting for approval. Part 2 of CG-E ([CG-E_PLAN.md](CG-E_PLAN.md), Q1 (a): the six add-ons on for the demo store, no charge; Q4 (a): CG-E2 after CG-E1). CG-E1 is done ([CG-E1_RECORD.md](CG-E1_RECORD.md)). Work is logged in [CG-E_LOG.md](CG-E_LOG.md).
+**Status:** planned 2026-12-27. **Approved 2026-12-27** ("approved": the (a) answer to every question: Q1 bins at the Bhiwandi warehouse only; Q2 lots on the Block-Print Cushion Cover, serials explained without a record; Q3 the warranty claim requested, waiting). Part 2 of CG-E ([CG-E_PLAN.md](CG-E_PLAN.md), Q1 (a): the six add-ons on for the demo store, no charge; Q4 (a): CG-E2 after CG-E1). CG-E1 is done ([CG-E1_RECORD.md](CG-E1_RECORD.md)). Work is logged in [CG-E_LOG.md](CG-E_LOG.md).
 
 ## 1. The screens (found in the store app's `routes.tsx` and `navigation.ts`)
 

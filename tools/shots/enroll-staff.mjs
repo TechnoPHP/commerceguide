@@ -14,7 +14,8 @@
 //   with the guide's answers, then "Confirm & create store". No payment is taken. This provisions the store:
 //   one empty folder in the S3 bucket the local Enroll is set to (CG-B: a private test bucket), a store
 //   database on the local MySQL, and an attempt to add its address to the hosts file.
-// - --addons: ticks Inventory and warehouses, Point of sale and (CG-D Q1 (a)) Procurement and suppliers, with
+// - --addons: ticks Inventory and warehouses, Point of sale, (CG-D Q1 (a)) Procurement and suppliers and (CG-E Q1 (a))
+//   Warehouse bins, Warranty, Integrations hub, Several stores, Email marketing and Shipping carriers, with
 //   their features, on the demo store's Edit store -> Modules tab and saves that tab (no invoice; the store app
 //   gets the modules with the next push, or Enroll's `bin/cake registry resync --store <uuid>`).
 // - The tour only opens screens and tabs: it never presses a save, delete, retry or run button. Every filled field
@@ -135,7 +136,9 @@ try {
 		await open(page, edit);
 		await page.click('a.tab-link[data-tab="modules"]');
 		let added = 0;
-		for (const name of ['Inventory and warehouses', 'Point of sale', 'Procurement and suppliers']) {
+		for (const name of ['Inventory and warehouses', 'Point of sale', 'Procurement and suppliers',
+			// CG-E2 (CG-E Q1 (a)): the six add-ons the demo store didn't have.
+			'Warehouse bins', 'Warranty', 'Integrations hub', 'Several stores', 'Email marketing', 'Shipping carriers']) {
 			const box = page.locator('.tab-panel.is-active label').filter({ hasText: new RegExp(`^\\s*${name}\\s*$`) }).locator('input.module-check');
 			if (!(await box.count())) throw new Error(`No module "${name}" on the Modules tab.`);
 			if (!(await box.isChecked())) { await box.check(); added++; }
