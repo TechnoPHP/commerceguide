@@ -1,0 +1,60 @@
+---
+title: Approval settings
+description: Who approves purchases, credit, refunds, adjustments and till discounts, and from which amount.
+sidebar:
+  order: 2
+---
+
+import ScreenInfo from '../../../../components/ScreenInfo.astro';
+import Shot from '../../../../components/Shot.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+<ScreenInfo where="Store → Settings → Approvals" who="Store owners" permission="settings.view (approvals.manage to change)" time="A few minutes per kind" />
+
+## What this screen is for
+
+For each kind of request, the **levels** it goes through: from which amount a level applies, who approves at that level and how many of them must agree. A request takes every level whose amount it is above, one after the other.
+
+<Shot src="store/approvals-settings.png" alt="Settings, Approvals tab. Requisitions, Default: no levels, everyone who can approve decides. Purchase orders, Default: level 1, Purchasing approvers, above 0.00, 1 approver, anyone who can approve. Credit requests: level 1, Credit check, above 0.00, anyone who can approve; level 2, Owner for large limits, above 300000.00, the Super Admin (Owner) role; with Add level, Save credit requests and Back to the default. Refunds, Order adjustments and Till discounts, Default, with no levels." caption="Approval settings." />
+
+<ol class="cg-callouts">
+	<li><strong>Requisitions</strong>: every submitted requisition needs approval. The amount is its estimated cost.</li>
+	<li><strong>Default</strong>: no levels of your own are saved for this kind; the built-in rule applies.</li>
+	<li><strong>Purchase orders</strong>: a purchase order above the first level waits; below it, it is approved when submitted.</li>
+	<li><strong>Credit requests</strong>: every credit request needs someone other than the person who asked. The amount is the credit limit asked for.</li>
+	<li><strong>A level</strong>: its name, the amount it starts <strong>Above</strong>, <strong>Approvers needed</strong>, and who approves: <em>Anyone who can approve this</em>, some <em>roles</em> or named <em>people</em>.</li>
+	<li><strong>Back to the default</strong> drops your own levels for this kind.</li>
+	<li><strong>Refunds</strong>, then <strong>Order adjustments</strong> and <strong>Till discounts</strong>: nothing waits until you add a level.</li>
+</ol>
+
+## Steps
+
+1. Find the kind of request and select **Add level**.
+2. Name the level and enter the amount it starts **Above**.
+3. Choose who approves and how many are needed.
+4. Select **Save** for that kind, such as **Save credit requests**.
+
+## Example record
+
+> In **Demo Home & Living**, any credit request goes to **Credit check**, which anyone who can approve credit may decide. A limit above **300,000.00** also needs **Owner for large limits**, decided by the Super Admin (Owner).
+
+## Where it is useful
+
+- **A growing team:** small refunds decided by any manager, large ones by the owner.
+- **Dealer credit:** a second level for large limits.
+
+## Good to know
+
+<Aside>
+Approvers must also have the permission for that kind of request, such as approving credit. Requests already waiting keep the levels they were given.
+</Aside>
+
+- Automatic refunds, till refunds and warranty refunds never wait.
+- Order adjustments wait only when they lower an order's total.
+- Till discounts wait when a cashier without "Give large manual discounts" goes above the [POS limit](/store/pos/04-registers/).
+- The approvals inside a dealer company are set in [B2B approvals](/store/b2b/07-b2b-approvals/).
+
+## Related screens
+
+- [Approvals](/store/approvals/01-approvals/)
+- [Procurement settings](/store/purchasing/13-procurement-settings/)

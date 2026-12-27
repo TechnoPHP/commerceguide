@@ -1,0 +1,60 @@
+---
+title: Approvals
+description: Everything that waits for a second person's decision, in one inbox.
+sidebar:
+  order: 1
+---
+
+import ScreenInfo from '../../../../components/ScreenInfo.astro';
+import Shot from '../../../../components/Shot.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+<ScreenInfo where="Approvals" who="Everyone who approves, and everyone who asks for approval" permission="Any store admin (approvals.view for the All tab)" time="A minute a request" />
+
+## What this screen is for
+
+Some things your team does need a second person's yes: requisitions, purchase orders, credit for a dealer, refunds, order adjustments and large till discounts. Each request waits here for the people who may approve it, level by level. You approve or reject it with a reason, and the person who asked is told.
+
+<Shot src="store/approvals-inbox.png" alt="Approvals: tabs Waiting for you, Your requests, Decided by you and All; a Show filter set to Everything; two requests waiting: Requisition R-000001, Restock for Cushion week, 16500.00, asked by Asha Demo, at level 1, Everyone who can approve, waiting for Asha Demo; and Credit for Kaveri Interiors (example), limit 150000.00, terms Net 30, Contract KI-2027-01, 150000.00, at level 1, Credit check; each with Approve, Reject and Withdraw. Under them, Your stand-in with Stand-in, From and Until, and Save stand-in." caption="Approvals." />
+
+<ol class="cg-callouts">
+	<li><strong>Waiting for you</strong>: the requests you can decide now.</li>
+	<li><strong>Your requests</strong>: the ones you asked for. <strong>Decided by you</strong>: the ones you approved or rejected. <strong>All</strong>: every request, for staff who may see them all.</li>
+	<li><strong>Show</strong>: everything, or one kind, such as <em>Credit requests</em> or <em>Refunds</em>.</li>
+	<li><strong>The request</strong>: what it is, with a link to it, its amount and when it was asked.</li>
+	<li><strong>Status</strong> and who asked. Under it, each level and who it waits for.</li>
+	<li><strong>Approve</strong>, <strong>Reject</strong> (with the reason, which the person who asked sees) or <strong>Withdraw</strong> your own request.</li>
+	<li><strong>Your stand-in</strong>: someone who may decide in your place while you are away, between two dates.</li>
+</ol>
+
+## Steps
+
+1. Open **Waiting for you**.
+2. Select the request's name to see it in full, if you need to.
+3. Select **Approve**, or **Reject** and write why.
+
+## Example record
+
+> Two requests wait for **Asha Demo**: requisition **R-000001** for 16,500.00, and the credit for **Kaveri Interiors (example)**, 150,000.00 on Net 30 terms, from contract KI-2027-01. Asha is the only person in the demo store, so she is the one who can approve.
+
+## Where it is useful
+
+- **Every morning:** clear **Waiting for you**.
+- **Going on leave:** name a stand-in for those days.
+- **Chasing your own request:** **Your requests** shows where it waits.
+
+## Good to know
+
+<Aside>
+Nobody approves their own request unless nobody else can. In a store where the owner works alone, the owner approves.
+</Aside>
+
+- Approvers are reminded after 24 hours. After 72 hours, the next level (or everyone who can approve) may decide too.
+- A stand-in's decisions show both names.
+- The email that tells you something waits links straight to the request.
+
+## Related screens
+
+- [Approval settings](/store/approvals/02-approval-settings/)
+- [Requisitions](/store/purchasing/04-requisitions/)
+- [A dealer company](/store/b2b/02-dealer/)
