@@ -161,4 +161,4 @@ The guide is large (about 200 screens), so it is done in parts. Each part is app
 | Q4 | Folder and repository | (a) **`htdocs/commerceguide` with its own git repository** (recommended; you create the GitHub remote). (b) Inside the store app's repository. |
 | Q5 | Names shown to readers | The guide must not say "Shopify" (PHASE_TRACKER: the public product name is open). What should it call the store app and Enroll? Until you decide, "the Store app" and "Enroll". |
 | Q6 | Subdomain | For example `guide.<platform domain>`; used only for links and the deploy steps. |
-| Q7 | Language | (a) **English first** (recommended); the tool can add Hindi later. (b) English and Hindi from the start. |
+| Q7 | Language | (a) **English first** (recommended); the tool can add Hindi later. (b) English and Hindi from the start. **Decided 2026-12-28: English only. No Hindi version.** |
