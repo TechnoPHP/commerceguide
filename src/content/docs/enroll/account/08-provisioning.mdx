@@ -15,10 +15,10 @@ import { Aside } from '@astrojs/starlight/components';
 
 It shows the setup of a new store, task by task. It's the same information as [Step 7 · Store created](/enroll/sign-up/09-store-created/), and you can come back to it any time from **My Stores**.
 
-<Shot src="enroll/account-store-provisioning.png" alt="Provisioning: a progress bar with a percentage, four setup tasks each marked Waiting or Done, and the store's details." caption="Setup progress." />
+<Shot src="enroll/account-store-provisioning.png" alt="Provisioning complete at 100%, All done!: the four setup tasks Database, Assets and CDN, SSL Certificate (Secure connection, HTTPS) and Application Deployment, all Done, the store's details and a Go to store button." caption="Setup progress, finished." />
 
 <ol class="cg-callouts">
-	<li>The progress bar and percentage. The page refreshes by itself every 10 seconds. The figure counts six steps: the store's settings, the four tasks below and the store going live. So with only the SSL certificate waiting, it shows 83%, as in this picture; it reaches 100% when the store is live.</li>
+	<li>The progress bar and percentage. Until setup is finished the page refreshes by itself every 10 seconds. The figure counts six steps: the store's settings, the four tasks below and the store going live. At 100%, as in this picture, it says <strong>All done!</strong></li>
 	<li>The four setup tasks, each <strong>Waiting</strong> or <strong>Done</strong>.</li>
 	<li><strong>Store details</strong>: name, domain and Store ID.</li>
 </ol>
@@ -29,7 +29,7 @@ It shows the setup of a new store, task by task. It's the same information as [S
 |---|---|
 | Database | Your store's own database is created |
 | Assets & CDN | The space for your store's images and files is prepared |
-| SSL Certificate | The secure (https) certificate for your domain |
+| SSL Certificate | Your store's secure (https) connection. Enroll checks that your store's address opens securely; it's usually done within a few minutes of the deployment, and is checked again every few minutes until it is. With your own domain, it's done once your domain points to your store. |
 | Application Deployment | Your store's website is switched on at its domain |
 
 ## Where it is useful

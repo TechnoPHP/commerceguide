@@ -2,6 +2,7 @@
 //
 //   npm run shots:enroll-owner      (ENROLL_URL defaults to http://enrollnow.local)
 //   ONLY=sign-in npm run shots:enroll-owner   (just the sign-in picture, filled in; nobody signs in)
+//   ONLY=progress npm run shots:enroll-owner  (just Step 7 and Setup progress; signs in, sends no codes)
 //
 // - Signs in as the newest demo owner that `npm run shots:enroll` created (asha.owner+<run>@example.com,
 //   the demo password), or as OWNER_EMAIL if it is set. Every picture shows asha.owner@example.com.
@@ -30,8 +31,8 @@ const browser = await chromium.launch();
 const page = await (await browser.newContext({ viewport: { width: 1440, height: 900 } })).newPage();
 try {
 	// Forgot password: the three screens (the last one is filled in but never saved).
-	// ONLY=sign-in skips them (they email codes) and stops after the sign-in picture.
-	if (process.env.ONLY !== 'sign-in') {
+	// Any ONLY option skips them (they email codes); ONLY=sign-in stops after the sign-in picture.
+	if (!process.env.ONLY) {
 		await open(page, '/forgot-password');
 		await page.fill('input[name=email]', demo.email);
 		await shot(page, 'account-forgot-1-email.png', ['input[name=email]', 'form button.btn-primary@corner', '.auth-links a@right'], '.card');
@@ -55,7 +56,7 @@ try {
 	await page.fill('input[name=email]', demo.email);
 	await page.fill('input[name=password]', password);
 	// Store app CR-31: the whole page (the pitch beside the form).
-	await shot(page, 'account-sign-in.png', ['input[name=email]', 'input[name=password]', 'form button.btn-primary@corner', 'a[href$="/forgot-password"]@right']);
+	if (!process.env.ONLY || process.env.ONLY === 'sign-in') await shot(page, 'account-sign-in.png', ['input[name=email]', 'input[name=password]', 'form button.btn-primary@corner', 'a[href$="/forgot-password"]@right']);
 	if (process.env.ONLY === 'sign-in') {
 		await browser.close();
 		process.exit(0);
@@ -67,27 +68,31 @@ try {
 	// The account's own pages.
 	await open(page, '/user/dashboard');
 	const store = await page.locator('.card > a[href*="/user/stores/"]').first().getAttribute('href').catch(() => null);
-	await shot(page, 'account-dashboard.png', ['.admin-nav-link.is-active@right', '.admin-page-header h1@right', '.card .eyebrow', 'h3', '.admin-topbar .btn-primary']);
+	// Store app CR-36: ONLY=progress takes just Step 7 and Setup progress (the setup figure).
+	const all = process.env.ONLY !== 'progress';
+	if (all) {
+		await shot(page, 'account-dashboard.png', ['.admin-nav-link.is-active@right', '.admin-page-header h1@right', '.card .eyebrow', 'h3', '.admin-topbar .btn-primary']);
 
-	await open(page, '/user/stores');
-	await shot(page, 'account-my-stores.png', ['.page-actions .btn-primary', '.option-cards-grid .card, .empty-state']);
+		await open(page, '/user/stores');
+		await shot(page, 'account-my-stores.png', ['.page-actions .btn-primary', '.option-cards-grid .card, .empty-state']);
 
-	await open(page, '/user/billing');
-	await shot(page, 'account-billing.png', ['.card-header a, .empty-state', '.card-header .btn-secondary@right', '.flash-warning', '.data-table']);
+		await open(page, '/user/billing');
+		await shot(page, 'account-billing.png', ['.card-header a, .empty-state', '.card-header .btn-secondary@right', '.flash-warning', '.data-table']);
 
-	await open(page, '/user/notifications');
-	await shot(page, 'account-notifications.png', ['.empty-state']);
+		await open(page, '/user/notifications');
+		await shot(page, 'account-notifications.png', ['.empty-state']);
 
-	await open(page, '/user/support');
-	await shot(page, 'account-support.png', ['.card-body .btn-primary@corner']);
+		await open(page, '/user/support');
+		await shot(page, 'account-support.png', ['.card-body .btn-primary@corner']);
 
-	await open(page, '/user/settings');
-	await shot(page, 'account-settings-profile.png', ['.tab-link[data-tab=profile]', '#first_name', 'input[name=email]', 'input[name=phone]', '#tab-profile .btn-primary@corner']);
-	await page.click('.tab-link[data-tab=password]');
-	await page.fill('#current_password', demo.password);
-	await page.fill('#tab-password input[name=password]', demo.password);
-	await page.fill('#tab-password #password_confirmation', demo.password);
-	await shot(page, 'account-settings-password.png', ['.tab-link[data-tab=password]@right', '#current_password', '#tab-password input[name=password]', '#tab-password #password_confirmation', '#tab-password .btn-primary@corner']);
+		await open(page, '/user/settings');
+		await shot(page, 'account-settings-profile.png', ['.tab-link[data-tab=profile]', '#first_name', 'input[name=email]', 'input[name=phone]', '#tab-profile .btn-primary@corner']);
+		await page.click('.tab-link[data-tab=password]');
+		await page.fill('#current_password', demo.password);
+		await page.fill('#tab-password input[name=password]', demo.password);
+		await page.fill('#tab-password #password_confirmation', demo.password);
+		await shot(page, 'account-settings-password.png', ['.tab-link[data-tab=password]@right', '#current_password', '#tab-password input[name=password]', '#tab-password #password_confirmation', '#tab-password .btn-primary@corner']);
+	}
 
 	// Step 7 · Store created, as the owner sees it (after the store is set up).
 	await open(page, '/onboarding/confirmed');
@@ -105,19 +110,21 @@ try {
 		console.warn('The demo owner has no store yet: the store screens are skipped (see CG-B B4).');
 	} else {
 		const s = store.replace(/\/$/, '');
-		await open(page, s);
-		await shot(page, 'account-store.png', ['.page-actions .btn-secondary', '.page-actions .btn-primary@right', '.flex.flex-gap-sm.mb-3', '.two-col .card', '.two-col .card:nth-child(2)', '.admin-content > .card:last-child .card-header']);
-		await open(page, `${s}/edit`);
-		await shot(page, 'account-store-edit-details.png', ['.tab-link[data-tab=details]', '#name', 'input[name=email]', '#tab-details .btn-primary@corner']);
-		await page.click('.tab-link[data-tab=modules]');
-		await shot(page, 'account-store-edit-modules.png', ['.tab-link[data-tab=modules]@right', '#tab-modules .eyebrow', '#tab-modules .eyebrow:nth-of-type(2)', '#tab-modules form button@right']);
-		await open(page, `${s}/billing`);
-		await shot(page, 'account-store-billing.png', ['.card.mb-3 .card-body@corner', '.billing-toggle', '.plan-card.is-selected', '#billingPlanForm > button.btn-primary@corner', '.card.mb-3 .btn-secondary@right']);
-		await open(page, `${s}/pay`);
-		if (page.url().endsWith('/pay')) {
-			await shot(page, 'account-store-pay.png', ['.card-header', '.details-list li:last-child', 'form button.btn-primary@corner']);
-		} else {
-			console.warn('skipped account-store-pay.png: the store has no open invoice');
+		if (all) {
+			await open(page, s);
+			await shot(page, 'account-store.png', ['.page-actions .btn-secondary', '.page-actions .btn-primary@right', '.flex.flex-gap-sm.mb-3', '.two-col .card', '.two-col .card:nth-child(2)', '.admin-content > .card:last-child .card-header']);
+			await open(page, `${s}/edit`);
+			await shot(page, 'account-store-edit-details.png', ['.tab-link[data-tab=details]', '#name', 'input[name=email]', '#tab-details .btn-primary@corner']);
+			await page.click('.tab-link[data-tab=modules]');
+			await shot(page, 'account-store-edit-modules.png', ['.tab-link[data-tab=modules]@right', '#tab-modules .eyebrow', '#tab-modules .eyebrow:nth-of-type(2)', '#tab-modules form button@right']);
+			await open(page, `${s}/billing`);
+			await shot(page, 'account-store-billing.png', ['.card.mb-3 .card-body@corner', '.billing-toggle', '.plan-card.is-selected', '#billingPlanForm > button.btn-primary@corner', '.card.mb-3 .btn-secondary@right']);
+			await open(page, `${s}/pay`);
+			if (page.url().endsWith('/pay')) {
+				await shot(page, 'account-store-pay.png', ['.card-header', '.details-list li:last-child', 'form button.btn-primary@corner']);
+			} else {
+				console.warn('skipped account-store-pay.png: the store has no open invoice');
+			}
 		}
 		await open(page, `${s}/provisioning`);
 		await shot(page, 'account-store-provisioning.png', ['.provision-summary', '.checklist', '.details-list']);

@@ -2,6 +2,15 @@
 
 The guide pages and pictures changed because a screen in Enroll or the store app changed, newest first.
 
+## 2026-12-28 — Enroll's setup reaches 100% (store app CR-36)
+
+- **Pictures:** `enroll/account-store-provisioning.png` and `enroll/signup-09-created.png` retaken at 100% (they showed 83%, the SSL step waiting). Taken with a new option, `ONLY=progress npm run shots:enroll-owner`: it signs in and takes only these two (no codes are emailed). The store belongs to `asha.owner+my2xxdq4@example.com`, not the newest demo owner, so it was run with `OWNER_EMAIL` set to that address.
+- **Pages:**
+  - [Setup progress](../src/content/docs/enroll/account/08-provisioning.mdx): the figure at 100% ("All done!"), and how the SSL step completes, own domains included;
+  - [Step 7](../src/content/docs/enroll/sign-up/09-store-created.mdx): alt text and caption.
+- **Not changed:** the team page `enroll/team/05-edit-store` still says 83% with SSL waiting. The guide doesn't cover the team's pages, so it is left for the user to decide.
+- **What's new:** added to version 1.2.
+
 ## 2026-12-28 — the store's first letter as its tab icon (store app CR-32)
 
 - **Page:** [Store design](../src/content/docs/store/content/01-design.mdx), a line under Good to know: the letter until a favicon is uploaded, and always in the admin's tab.
