@@ -2,6 +2,12 @@
 
 The guide pages and pictures changed because a screen in Enroll or the store app changed, newest first.
 
+## 2026-12-28 — the store's first letter as its tab icon (store app CR-32)
+
+- **Page:** [Store design](../src/content/docs/store/content/01-design.mdx), a line under Good to know: the letter until a favicon is uploaded, and always in the admin's tab.
+- **Pictures:** none (a tab icon isn't in any picture).
+- **What's new:** added to version 1.2.
+
 ## 2026-12-28 — Enroll's new sign-in and Create your account pages (store app CR-31)
 
 - **Pictures:** `enroll/account-sign-in.png` and `enroll/signup-01-account.png` retaken from the local Enroll, as whole pages (the pitch beside the form). Taken with two new options:
