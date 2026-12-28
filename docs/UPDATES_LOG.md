@@ -2,6 +2,17 @@
 
 The guide pages and pictures changed because a screen in Enroll or the store app changed, newest first.
 
+## 2026-12-28 — Enroll's new sign-in and Create your account pages (store app CR-31)
+
+- **Pictures:** `enroll/account-sign-in.png` and `enroll/signup-01-account.png` retaken from the local Enroll, as whole pages (the pitch beside the form). Taken with two new options:
+  - `ONLY=sign-in npm run shots:enroll-owner`: no forgot-password codes are emailed and nobody signs in;
+  - `ONLY=account npm run shots:enroll`: the form is filled in and never sent, so no demo user is created.
+- **Pages:**
+  - [Sign in](../src/content/docs/enroll/account/01-sign-in.mdx): Show, and the link's new name, Create your account;
+  - [Create your account](../src/content/docs/enroll/sign-up/01-create-account.mdx): Show, the two live ticks, and the errors under each field (the old single message is gone).
+- **Unchanged:** the forgot-password and Verify your email pictures (those pages kept their card).
+- **What's new:** added to version 1.2.
+
 ## 2026-12-28 — the store admin's new sign-in page (store app CR-30)
 
 - **Picture:** `store/store-sign-in.png` retaken from the local demo store. It now shows the whole page, because the sign-in has two panels (the store's brand and the form) instead of a card. Taken with `ONLY=sign-in npm run shots:store-owner`, a new option that takes only this picture: no one signs in and no password is reset.

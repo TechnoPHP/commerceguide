@@ -1,6 +1,7 @@
 // Screenshots of the store owner's Enroll account (CG-B), taken from the LOCAL Enroll only.
 //
 //   npm run shots:enroll-owner      (ENROLL_URL defaults to http://enrollnow.local)
+//   ONLY=sign-in npm run shots:enroll-owner   (just the sign-in picture, filled in; nobody signs in)
 //
 // - Signs in as the newest demo owner that `npm run shots:enroll` created (asha.owner+<run>@example.com,
 //   the demo password), or as OWNER_EMAIL if it is set. Every picture shows asha.owner@example.com.
@@ -29,28 +30,36 @@ const browser = await chromium.launch();
 const page = await (await browser.newContext({ viewport: { width: 1440, height: 900 } })).newPage();
 try {
 	// Forgot password: the three screens (the last one is filled in but never saved).
-	await open(page, '/forgot-password');
-	await page.fill('input[name=email]', demo.email);
-	await shot(page, 'account-forgot-1-email.png', ['input[name=email]', 'form button.btn-primary@corner', '.auth-links a@right'], '.card');
-	await page.fill('input[name=email]', owner);
-	await next(page);
-	await page.fill('input[name=otp]', '482915');
-	await shot(page, 'account-forgot-2-code.png', ['input[name=otp]', 'form button.btn-primary@corner', '.auth-links button@right'], '.card');
-	await page.fill('input[name=otp]', latestCode(owner));
-	await next(page);
-	if (page.url().includes('/forgot-password/reset')) {
-		await page.fill('input[name=password]', demo.password);
-		await page.fill('#password_confirmation', demo.password);
-		await shot(page, 'account-forgot-3-new-password.png', ['input[name=password]', '#password_confirmation', 'form button.btn-primary@corner'], '.card');
-	} else {
-		console.warn('skipped account-forgot-3-new-password.png: the code was not accepted');
+	// ONLY=sign-in skips them (they email codes) and stops after the sign-in picture.
+	if (process.env.ONLY !== 'sign-in') {
+		await open(page, '/forgot-password');
+		await page.fill('input[name=email]', demo.email);
+		await shot(page, 'account-forgot-1-email.png', ['input[name=email]', 'form button.btn-primary@corner', '.auth-links a@right'], '.card');
+		await page.fill('input[name=email]', owner);
+		await next(page);
+		await page.fill('input[name=otp]', '482915');
+		await shot(page, 'account-forgot-2-code.png', ['input[name=otp]', 'form button.btn-primary@corner', '.auth-links button@right'], '.card');
+		await page.fill('input[name=otp]', latestCode(owner));
+		await next(page);
+		if (page.url().includes('/forgot-password/reset')) {
+			await page.fill('input[name=password]', demo.password);
+			await page.fill('#password_confirmation', demo.password);
+			await shot(page, 'account-forgot-3-new-password.png', ['input[name=password]', '#password_confirmation', 'form button.btn-primary@corner'], '.card');
+		} else {
+			console.warn('skipped account-forgot-3-new-password.png: the code was not accepted');
+		}
 	}
 
 	// Sign in.
 	await open(page, '/login');
 	await page.fill('input[name=email]', demo.email);
 	await page.fill('input[name=password]', password);
-	await shot(page, 'account-sign-in.png', ['input[name=email]', 'input[name=password]', 'form button.btn-primary@corner', '.auth-links a@right'], '.card');
+	// Store app CR-31: the whole page (the pitch beside the form).
+	await shot(page, 'account-sign-in.png', ['input[name=email]', 'input[name=password]', 'form button.btn-primary@corner', 'a[href$="/forgot-password"]@right']);
+	if (process.env.ONLY === 'sign-in') {
+		await browser.close();
+		process.exit(0);
+	}
 	await page.fill('input[name=email]', owner);
 	await next(page);
 	if (!page.url().includes('/user')) throw new Error(`Sign-in failed for the demo owner (now at ${page.url()}).`);

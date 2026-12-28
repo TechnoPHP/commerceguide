@@ -1,6 +1,7 @@
 // Screenshots of Enroll's sign-up (CG-A), taken from the LOCAL Enroll only.
 //
 //   npm run shots:enroll            (ENROLL_URL defaults to http://enrollnow.local)
+//   ONLY=account npm run shots:enroll   (just Create your account, filled in; nothing is sent)
 //
 // - Signs up a demo owner ("Asha Demo") with a new example.com address each run, reads the
 //   verification code from the local Enroll log, then walks steps 1–6 with demo answers.
@@ -34,7 +35,12 @@ try {
 	await page.fill('input[name=phone]', demo.phone);
 	await page.fill('input[name=password]', demo.password);
 	await page.fill('#password_confirmation', demo.password);
-	await shot(page, 'signup-01-account.png', ['#first_name', 'input[name=email]', 'input[name=phone]', 'input[name=password]', 'form button.btn-primary@corner'], '.card');
+	// Store app CR-31: the whole page (the pitch beside the form).
+	await shot(page, 'signup-01-account.png', ['#first_name', 'input[name=email]', 'input[name=phone]', 'input[name=password]', 'form button.btn-primary@corner']);
+	if (process.env.ONLY === 'account') {
+		await browser.close();
+		process.exit(0);
+	}
 	await page.fill('input[name=email]', demo.runEmail);
 	await next(page);
 
