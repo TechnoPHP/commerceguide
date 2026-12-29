@@ -2,6 +2,17 @@
 
 The guide pages and pictures changed because a screen in Enroll or the store app changed, newest first.
 
+## 2026-12-29 — straight to the dashboard after paying (store app CR-47)
+
+- **Pages:**
+  - [Review and pay](../src/content/docs/enroll/sign-up/08-review-and-pay.mdx): step 4 (the dashboard with the message, the store **Setting up**, **View progress**), the caution (paid but didn't come back: open the dashboard), Next;
+  - [Store created](../src/content/docs/enroll/sign-up/09-store-created.mdx): now for a store the Enroll team creates, or when setup couldn't start after paying;
+  - [Your dashboard](../src/content/docs/enroll/account/02-dashboard.mdx): the message after paying and the **Setting up** card;
+  - [Setup progress](../src/content/docs/enroll/account/08-provisioning.mdx): reached from **View progress** too;
+  - [FAQ](../src/content/docs/help/faq.mdx), "I paid, but my store isn't ready".
+- **Pictures:** not retaken. A **Setting up** card needs a store just paid for, and local Enroll has none since the local wipe; `enroll/account-dashboard.png` (an active store) is still right.
+- **What's new:** added as version 1.4 (the owner's side).
+
 ## 2026-12-29 — "Is demo store" and "Is under maintenance" (store app CR-42)
 
 - **Picture:** `enroll/staff-edit-basic.png` retaken from the local Enroll with the two new boxes and a new marker for them (marker 3; Save is now 4). Taken with a new option, `ONLY=staff-edit-basic npm run shots:enroll-staff` (any `staff-edit-<tab>` works): it walks to the demo store's Edit store page and takes only that tab. Run with `OWNER_EMAIL=asha.owner+my2xxdq4@example.com` (the owner of the demo store).
