@@ -2,6 +2,12 @@
 
 The guide pages and pictures changed because a screen in Enroll or the store app changed, newest first.
 
+## 2026-12-29 — the store page breaks the price down (store app CR-48)
+
+- **Page:** [A store](../src/content/docs/enroll/account/04-store.mdx): the new boxes (About this store, What you pay, Modules in groups, First payment, invoices that open to their lines), a second example with the setup fee.
+- **Picture:** `enroll/account-store.png` not retaken yet: the page notes it. It needs the demo store, and the guide's scripts wait until the guide's team account may come back in local Enroll.
+- **What's new:** added to version 1.4 (the owner's side).
+
 ## 2026-12-29 — straight to the dashboard after paying (store app CR-47)
 
 - **Pages:**
