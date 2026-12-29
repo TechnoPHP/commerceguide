@@ -6,6 +6,7 @@
 //   npm run shots:enroll-staff -- --review-only      the staff review picture only: the create steps up to Review, never confirmed
 //   npm run shots:enroll-staff -- --addons           give the demo store its add-ons first (CR-09, CG-D), then the pictures
 //   npm run shots:enroll-staff -- --addons-only      the add-ons only, no pictures
+//   ONLY=staff-modules npm run shots:enroll-staff    only the list and form pictures whose name contains the text (CR-39)
 //
 // - Signs in as the local guide staff account (guide.staff@example.com, super-admin). The helper
 //   enroll-helper.php gives it a NEW random password each run, passed only through a pipe: it is never
@@ -43,6 +44,7 @@ const run = owner.match(/\+([a-z0-9]+)@/)?.[1] ?? 'demo';
 const runSubdomain = `demohome-${run}`;
 const swaps = [[owner, demo.email], [runSubdomain, demo.subdomain], [staff.email, 'guide.staff@example.com']];
 const shot = (page, name, marks = [], clip = null) => take(page, OUT, name, EXPLORE ? [] : marks, { clip: EXPLORE ? null : clip, swaps });
+const ONLY = process.env.ONLY || '';
 const open = (page, path) => page.goto(`${BASE}${path}`, { waitUntil: 'networkidle' });
 
 // Markers for the list and form screens (the default: the header's buttons and the first row).
@@ -73,7 +75,7 @@ try {
 
 	const REVIEW_ONLY = process.argv.includes('--review-only');
 	if (process.argv.includes('--create-store') || REVIEW_ONLY) {
-		await open(page, `/admin/stores/create-for/${helper('owner-id', owner)}`);
+		await open(page, `/admin/stores/create-for/${helper('owner-key', owner)}`);
 		if (!page.url().includes('/onboarding/purpose')) throw new Error(`"Create for a client" did not open Step 1 (now at ${page.url()}).`);
 
 		// Step 1 · About the business: the first card of each question, "Yes" (or the second option) in each list.
@@ -131,7 +133,7 @@ try {
 	if (process.argv.includes('--addons') || ADDONS_ONLY) {
 		// CR-09 (Q5 (a)): the demo store gets its two add-ons on the team's Edit store -> Modules tab,
 		// with every feature of each, and no invoice. The only save this script presses outside --create-store.
-		await open(page, `/admin/stores?user_id=${helper('owner-id', owner)}`);
+		await open(page, `/admin/stores?user_id=${helper('owner-key', owner)}`);
 		const edit = await page.locator('.data-table tbody tr:first-child a[href$="/edit"]').first().getAttribute('href');
 		await open(page, edit);
 		await page.click('a.tab-link[data-tab="modules"]');
@@ -189,54 +191,57 @@ try {
 	const header = '.admin-page-header';
 	const firstRow = '.data-table tbody tr:first-child';
 
-	await page.context().clearCookies();
-	await open(page, '/admin/login');
-	await shot(page, 'staff-login.png', ['input[name=email]', 'input[name=password]', 'form button.btn-primary']);
-	await page.fill('input[name=email]', staff.email);
-	await page.fill('input[name=password]', staff.password);
-	await next(page);
+	// With ONLY set, the sign-in, dashboard and store screens are skipped (CR-39).
+	if (!ONLY) {
+		await page.context().clearCookies();
+		await open(page, '/admin/login');
+		await shot(page, 'staff-login.png', ['input[name=email]', 'input[name=password]', 'form button.btn-primary']);
+		await page.fill('input[name=email]', staff.email);
+		await page.fill('input[name=password]', staff.password);
+		await next(page);
 
-	await open(page, '/admin/dashboard');
-	await demoRows('.data-table', ['Demo Home']);
-	await shot(page, 'staff-dashboard.png', ['.admin-nav-group@right', '.kpi-grid@corner', '.two-col .card@corner', 'a[href*="export"]@corner']);
+		await open(page, '/admin/dashboard');
+		await demoRows('.data-table', ['Demo Home']);
+		await shot(page, 'staff-dashboard.png', ['.admin-nav-group@right', '.kpi-grid@corner', '.two-col .card@corner', 'a[href*="export"]@corner']);
 
-	// Stores, for the demo owner only (the list filter), then the demo store itself.
-	await open(page, `/admin/stores?user_id=${helper('owner-id', owner)}`);
-	await shot(page, 'staff-stores.png', ['.page-actions@corner', '.admin-content .card@corner', firstRow + '@corner', firstRow + ' a[href$="/edit"]@right']);
-	await Promise.all([page.waitForLoadState('networkidle'), page.locator(`${firstRow} a:has(.fa-eye)`).first().click()]);
-	await page.waitForLoadState('networkidle');
-	await shot(page, 'staff-store.png', [header + ' .page-actions@corner', '.kpi-grid@corner', '.details-list@corner', '.card.mb-3 .card-body@corner']);
-	await Promise.all([page.waitForLoadState('networkidle'), page.locator('a:has(.fa-pen)').first().click()]);
-	await page.waitForLoadState('networkidle');
-	for (const t of ['basic', 'plan', 'modules', 'domains', 'tenant', 'pipeline', 'store-admins', 'store-roles', 'store-jobs']) {
-		if (!(await page.locator(`a.tab-link[data-tab="${t}"]`).count())) continue;
-		await tab(t);
-		if (t === 'tenant') await exampleFields(".tab-panel.is-active");
-		const tabMark = `a.tab-link[data-tab="${t}"]@corner`;
-		const byText = async (text, id) => {
-			const el = page.locator('.tab-panel.is-active').getByText(text, { exact: true }).first();
-			if (await el.count()) await el.evaluate((e, v) => e.closest('a, button, th, td, h3, label, div')?.setAttribute('data-cg', v), id);
-		};
-		let marks = [tabMark, '.tab-panel.is-active form', '.tab-panel.is-active button.btn-primary@right'];
-		if (t === 'domains') {
-			await byText('Add live domain', 'a'); await byText('Edit domain', 'b'); await byText('Deactivate', 'c');
-			marks = [tabMark, '[data-cg="a"]@corner', '.tab-panel.is-active .badge@corner', '[data-cg="b"]', '[data-cg="c"]@corner'];
-		} else if (t === 'store-jobs') {
-			await byText('Run all jobs', 'a');
-			marks = [tabMark, '[data-cg="a"]@right', '.tab-panel.is-active .data-table thead@corner', '.tab-panel.is-active .data-table tbody tr:first-child button@corner'];
-		} else if (t === 'store-admins' || t === 'store-roles') {
-			marks = [tabMark, '.tab-panel.is-active table@corner', '.tab-panel.is-active form:last-of-type button.btn-primary@right'];
+		// Stores, for the demo owner only (the list filter), then the demo store itself.
+		await open(page, `/admin/stores?user_id=${helper('owner-key', owner)}`);
+		await shot(page, 'staff-stores.png', ['.page-actions@corner', '.admin-content .card@corner', firstRow + '@corner', firstRow + ' a[href$="/edit"]@right']);
+		await Promise.all([page.waitForLoadState('networkidle'), page.locator(`${firstRow} a:has(.fa-eye)`).first().click()]);
+		await page.waitForLoadState('networkidle');
+		await shot(page, 'staff-store.png', [header + ' .page-actions@corner', '.kpi-grid@corner', '.details-list@corner', '.card.mb-3 .card-body@corner']);
+		await Promise.all([page.waitForLoadState('networkidle'), page.locator('a:has(.fa-pen)').first().click()]);
+		await page.waitForLoadState('networkidle');
+		for (const t of ['basic', 'plan', 'modules', 'domains', 'tenant', 'pipeline', 'store-admins', 'store-roles', 'store-jobs']) {
+			if (!(await page.locator(`a.tab-link[data-tab="${t}"]`).count())) continue;
+			await tab(t);
+			if (t === 'tenant') await exampleFields(".tab-panel.is-active");
+			const tabMark = `a.tab-link[data-tab="${t}"]@corner`;
+			const byText = async (text, id) => {
+				const el = page.locator('.tab-panel.is-active').getByText(text, { exact: true }).first();
+				if (await el.count()) await el.evaluate((e, v) => e.closest('a, button, th, td, h3, label, div')?.setAttribute('data-cg', v), id);
+			};
+			let marks = [tabMark, '.tab-panel.is-active form', '.tab-panel.is-active button.btn-primary@right'];
+			if (t === 'domains') {
+				await byText('Add live domain', 'a'); await byText('Edit domain', 'b'); await byText('Deactivate', 'c');
+				marks = [tabMark, '[data-cg="a"]@corner', '.tab-panel.is-active .badge@corner', '[data-cg="b"]', '[data-cg="c"]@corner'];
+			} else if (t === 'store-jobs') {
+				await byText('Run all jobs', 'a');
+				marks = [tabMark, '[data-cg="a"]@right', '.tab-panel.is-active .data-table thead@corner', '.tab-panel.is-active .data-table tbody tr:first-child button@corner'];
+			} else if (t === 'store-admins' || t === 'store-roles') {
+				marks = [tabMark, '.tab-panel.is-active table@corner', '.tab-panel.is-active form:last-of-type button.btn-primary@right'];
+			}
+			if (t === 'store-roles') {
+				// The permission list is very long: the picture shows the window only.
+				marks = [tabMark, '.tab-panel.is-active table@corner', '.tab-panel.is-active input[type=text]'];
+				await exampleValues(page, swaps); await mark(page, marks);
+				await page.screenshot({ path: join(OUT, 'staff-edit-store-roles.png') });
+				await page.evaluate(() => document.querySelectorAll('.cg-mark').forEach((n) => n.remove()));
+				console.log('saved staff-edit-store-roles.png');
+				continue;
+			}
+			await shot(page, `staff-edit-${t}.png`, marks);
 		}
-		if (t === 'store-roles') {
-			// The permission list is very long: the picture shows the window only.
-			marks = [tabMark, '.tab-panel.is-active table@corner', '.tab-panel.is-active input[type=text]'];
-			await exampleValues(page, swaps); await mark(page, marks);
-			await page.screenshot({ path: join(OUT, 'staff-edit-store-roles.png') });
-			await page.evaluate(() => document.querySelectorAll('.cg-mark').forEach((n) => n.remove()));
-			console.log('saved staff-edit-store-roles.png');
-			continue;
-		}
-		await shot(page, `staff-edit-${t}.png`, marks);
 	}
 
 	for (const [path, name] of [
@@ -253,6 +258,7 @@ try {
 		['/admin/roles', 'staff-roles.png'], ['/admin/roles/create', 'staff-role-form.png'],
 		['/admin/users', 'staff-users.png'], ['/admin/users/create', 'staff-user-form.png'],
 	]) {
+		if (ONLY && !name.includes(ONLY)) continue;
 		await open(page, path);
 		if (/spinup|trashed|users$/.test(path)) await demoRows('.data-table', demoOnly);
 		// Every store's invoices and payment calls: only the demo store's rows stay.
@@ -264,12 +270,14 @@ try {
 		await shot(page, name, marks);
 	}
 
-	await open(page, '/admin/settings');
-	for (const t of ['profile', 'password', 'cache', 'mail', 'razorpay', 's3', 'cloudflare', 'sso', 'provisioning']) {
-		if (!(await page.locator(`a.tab-link[data-tab="${t}"]`).count())) continue;
-		await tab(t);
-		if (!['profile', 'password'].includes(t)) await exampleFields(".tab-panel.is-active");
-		await shot(page, `staff-settings-${t}.png`, [`a.tab-link[data-tab="${t}"]@corner`, `.tab-panel.is-active form`, `.tab-panel.is-active button.btn-primary@right`]);
+	if (!ONLY) {
+		await open(page, '/admin/settings');
+		for (const t of ['profile', 'password', 'cache', 'mail', 'razorpay', 's3', 'cloudflare', 'sso', 'provisioning']) {
+			if (!(await page.locator(`a.tab-link[data-tab="${t}"]`).count())) continue;
+			await tab(t);
+			if (!['profile', 'password'].includes(t)) await exampleFields(".tab-panel.is-active");
+			await shot(page, `staff-settings-${t}.png`, [`a.tab-link[data-tab="${t}"]@corner`, `.tab-panel.is-active form`, `.tab-panel.is-active button.btn-primary@right`]);
+		}
 	}
 } finally {
 	await browser.close();

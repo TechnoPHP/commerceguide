@@ -9,8 +9,9 @@ declare(strict_types=1);
  *   php enroll-helper.php <enroll root> setting-get              the bucket name and region (not secrets)
  *   php enroll-helper.php <enroll root> setting-set <bucket> [region]
  *   php enroll-helper.php <enroll root> hosts                    the store app's registry host, and whether it is configured
- *   php enroll-helper.php <enroll root> owner-id <email>          the account number of a demo owner (the staff
- *                                                                "create for a client" address needs it)
+ *   php enroll-helper.php <enroll root> owner-key <email>         the account key (uuid) of a demo owner: the staff
+ *                                                                "create for a client" address and the Stores filter
+ *                                                                need it (store app CR-37: no ids in URLs)
  *   php enroll-helper.php <enroll root> demo-no-charge <email>   CR-09: the demo owner's team-made store gets its
  *                                                                first invoice paid with no charge, as new ones are
  *   php enroll-helper.php <enroll root> staff-login              JSON {email,password}: a NEW random password
@@ -103,7 +104,7 @@ switch ($command) {
         ]), "\n";
         break;
 
-    case 'owner-id':
+    case 'owner-key':
         $email = (string)($argv[3] ?? '');
         if (!preg_match('/^asha\.owner(\+[a-z0-9]+)?@example\.com$/', $email)) {
             fwrite(STDERR, "Only the guide's demo owners: {$email}\n");
@@ -114,7 +115,7 @@ switch ($command) {
             fwrite(STDERR, "No such owner: {$email}\n");
             exit(4);
         }
-        echo $user->id, "\n";
+        echo $user->uuid, "\n";
         break;
 
     case 'demo-no-charge':

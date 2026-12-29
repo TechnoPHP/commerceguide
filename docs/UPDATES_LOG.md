@@ -2,6 +2,13 @@
 
 The guide pages and pictures changed because a screen in Enroll or the store app changed, newest first.
 
+## 2026-12-29 — a Price column on Enroll's Modules list (store app CR-39)
+
+- **Picture:** `enroll/staff-modules.png` retaken from the local Enroll. It shows the new Price column: "Included" for core modules, the monthly and yearly prices for a priced addon (Tax), "Free" for the rest. Taken with a new option, `ONLY=staff-modules npm run shots:enroll-staff`: it signs in and takes only the list and form pictures whose name contains the text.
+- **Page:** [Catalogue](../src/content/docs/enroll/team/08-catalogue.mdx), the Modules list: alt text, and what the Price column shows.
+- **Script:** after store app CR-37 (no ids in Enroll's URLs), `enroll-helper.php` gives the demo owner's uuid (`owner-key`, was `owner-id`), which the "create for a client" address and the Stores filter now need.
+- **What's new:** not added. It is a team screen, and What's new is for store owners.
+
 ## 2026-12-28 — Enroll's setup reaches 100% (store app CR-36)
 
 - **Pictures:** `enroll/account-store-provisioning.png` and `enroll/signup-09-created.png` retaken at 100% (they showed 83%, the SSL step waiting). Taken with a new option, `ONLY=progress npm run shots:enroll-owner`: it signs in and takes only these two (no codes are emailed). The store belongs to `asha.owner+my2xxdq4@example.com`, not the newest demo owner, so it was run with `OWNER_EMAIL` set to that address.
