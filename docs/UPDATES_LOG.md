@@ -2,6 +2,12 @@
 
 The guide pages and pictures changed because a screen in Enroll or the store app changed, newest first.
 
+## 2026-12-29 — Hindi the only Indian regional language (store app CR-49)
+
+- **Page:** [Languages](../src/content/docs/store/settings/06-languages.mdx): alt text no longer counts the languages; Good to know lists the 11 a store can offer.
+- **Picture:** `store/settings-languages.png` not retaken yet: it still shows the 8 removed languages (Bengali, Tamil, Telugu, Marathi, Gujarati, Kannada, Malayalam, Punjabi). The guide's scripts wait until the guide's team account may come back in local Enroll.
+- **What's new:** not added. No owner task changes.
+
 ## 2026-12-29 — the store page breaks the price down (store app CR-48)
 
 - **Page:** [A store](../src/content/docs/enroll/account/04-store.mdx): the new boxes (About this store, What you pay, Modules in groups, First payment, invoices that open to their lines), a second example with the setup fee.
