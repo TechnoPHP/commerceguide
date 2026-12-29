@@ -7,6 +7,7 @@
 //   npm run shots:enroll-staff -- --addons           give the demo store its add-ons first (CR-09, CG-D), then the pictures
 //   npm run shots:enroll-staff -- --addons-only      the add-ons only, no pictures
 //   ONLY=staff-modules npm run shots:enroll-staff    only the list and form pictures whose name contains the text (CR-39)
+//   ONLY=staff-edit-basic npm run shots:enroll-staff only that Edit store tab's picture (CR-42); any staff-edit-<tab> works
 //
 // - Signs in as the local guide staff account (guide.staff@example.com, super-admin). The helper
 //   enroll-helper.php gives it a NEW random password each run, passed only through a pipe: it is never
@@ -192,28 +193,33 @@ try {
 	const firstRow = '.data-table tbody tr:first-child';
 
 	// With ONLY set, the sign-in, dashboard and store screens are skipped (CR-39).
-	if (!ONLY) {
-		await page.context().clearCookies();
-		await open(page, '/admin/login');
-		await shot(page, 'staff-login.png', ['input[name=email]', 'input[name=password]', 'form button.btn-primary']);
-		await page.fill('input[name=email]', staff.email);
-		await page.fill('input[name=password]', staff.password);
-		await next(page);
+	// CR-42: ONLY=staff-edit-<tab> walks to the demo store's Edit store page and takes that tab only.
+	const EDIT_ONLY = ONLY.startsWith('staff-edit-');
+	if (!ONLY || EDIT_ONLY) {
+		if (!ONLY) {
+			await page.context().clearCookies();
+			await open(page, '/admin/login');
+			await shot(page, 'staff-login.png', ['input[name=email]', 'input[name=password]', 'form button.btn-primary']);
+			await page.fill('input[name=email]', staff.email);
+			await page.fill('input[name=password]', staff.password);
+			await next(page);
 
-		await open(page, '/admin/dashboard');
-		await demoRows('.data-table', ['Demo Home']);
-		await shot(page, 'staff-dashboard.png', ['.admin-nav-group@right', '.kpi-grid@corner', '.two-col .card@corner', 'a[href*="export"]@corner']);
+			await open(page, '/admin/dashboard');
+			await demoRows('.data-table', ['Demo Home']);
+			await shot(page, 'staff-dashboard.png', ['.admin-nav-group@right', '.kpi-grid@corner', '.two-col .card@corner', 'a[href*="export"]@corner']);
+		}
 
 		// Stores, for the demo owner only (the list filter), then the demo store itself.
 		await open(page, `/admin/stores?user_id=${helper('owner-key', owner)}`);
-		await shot(page, 'staff-stores.png', ['.page-actions@corner', '.admin-content .card@corner', firstRow + '@corner', firstRow + ' a[href$="/edit"]@right']);
+		if (!ONLY) await shot(page, 'staff-stores.png', ['.page-actions@corner', '.admin-content .card@corner', firstRow + '@corner', firstRow + ' a[href$="/edit"]@right']);
 		await Promise.all([page.waitForLoadState('networkidle'), page.locator(`${firstRow} a:has(.fa-eye)`).first().click()]);
 		await page.waitForLoadState('networkidle');
-		await shot(page, 'staff-store.png', [header + ' .page-actions@corner', '.kpi-grid@corner', '.details-list@corner', '.card.mb-3 .card-body@corner']);
+		if (!ONLY) await shot(page, 'staff-store.png', [header + ' .page-actions@corner', '.kpi-grid@corner', '.details-list@corner', '.card.mb-3 .card-body@corner']);
 		await Promise.all([page.waitForLoadState('networkidle'), page.locator('a:has(.fa-pen)').first().click()]);
 		await page.waitForLoadState('networkidle');
 		for (const t of ['basic', 'plan', 'modules', 'domains', 'tenant', 'pipeline', 'store-admins', 'store-roles', 'store-jobs']) {
 			if (!(await page.locator(`a.tab-link[data-tab="${t}"]`).count())) continue;
+			if (EDIT_ONLY && !`staff-edit-${t}.png`.includes(ONLY)) continue;
 			await tab(t);
 			if (t === 'tenant') await exampleFields(".tab-panel.is-active");
 			const tabMark = `a.tab-link[data-tab="${t}"]@corner`;
@@ -222,7 +228,10 @@ try {
 				if (await el.count()) await el.evaluate((e, v) => e.closest('a, button, th, td, h3, label, div')?.setAttribute('data-cg', v), id);
 			};
 			let marks = [tabMark, '.tab-panel.is-active form', '.tab-panel.is-active button.btn-primary@right'];
-			if (t === 'domains') {
+			if (t === 'basic') {
+				// CR-42: the Demo / Maintenance flags get their own marker, before Save.
+				marks = [tabMark, '.tab-panel.is-active form', '.tab-panel.is-active label:has(#is_demo)@right', '.tab-panel.is-active button.btn-primary@right'];
+			} else if (t === 'domains') {
 				await byText('Add live domain', 'a'); await byText('Edit domain', 'b'); await byText('Deactivate', 'c');
 				marks = [tabMark, '[data-cg="a"]@corner', '.tab-panel.is-active .badge@corner', '[data-cg="b"]', '[data-cg="c"]@corner'];
 			} else if (t === 'store-jobs') {

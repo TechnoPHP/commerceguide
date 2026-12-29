@@ -2,6 +2,15 @@
 
 The guide pages and pictures changed because a screen in Enroll or the store app changed, newest first.
 
+## 2026-12-29 — "Is demo store" and "Is under maintenance" (store app CR-42)
+
+- **Picture:** `enroll/staff-edit-basic.png` retaken from the local Enroll with the two new boxes and a new marker for them (marker 3; Save is now 4). Taken with a new option, `ONLY=staff-edit-basic npm run shots:enroll-staff` (any `staff-edit-<tab>` works): it walks to the demo store's Edit store page and takes only that tab. Run with `OWNER_EMAIL=asha.owner+my2xxdq4@example.com` (the owner of the demo store).
+- **Pages:**
+  - [Edit a store](../src/content/docs/enroll/team/05-edit-store.mdx), Basic Info: alt text, and a callout for the two flags and their badges;
+  - [Storefront](../src/content/docs/store/settings/03-storefront.mdx), Good to know: maintenance set by the platform, and a demo store.
+- **Not retaken:** the store app's pictures. The flags are off in the demo store, so its screens look the same.
+- **What's new:** added as version 1.3 (the owner's side).
+
 ## 2026-12-29 — no tabs on Enroll's Plan Types and Plans pages (store app CR-41)
 
 - **Pictures:** `enroll/staff-plan-types.png` and `enroll/staff-plans.png` retaken from the local Enroll, without the Plan Types / Plans tabs above the title (the sidebar links to both). Taken with `ONLY=staff-plan-types` and `ONLY=staff-plans npm run shots:enroll-staff`.
