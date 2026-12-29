@@ -2,6 +2,12 @@
 
 The guide pages and pictures changed because a screen in Enroll or the store app changed, newest first.
 
+## 2026-12-29 — no tabs on Enroll's Plan Types and Plans pages (store app CR-41)
+
+- **Pictures:** `enroll/staff-plan-types.png` and `enroll/staff-plans.png` retaken from the local Enroll, without the Plan Types / Plans tabs above the title (the sidebar links to both). Taken with `ONLY=staff-plan-types` and `ONLY=staff-plans npm run shots:enroll-staff`.
+- **Page:** [Catalogue](../src/content/docs/enroll/team/08-catalogue.mdx): no text change (it never mentioned the tabs).
+- **What's new:** not added. It is a team screen.
+
 ## 2026-12-29 — a Price column on Enroll's Modules list (store app CR-39)
 
 - **Picture:** `enroll/staff-modules.png` retaken from the local Enroll. It shows the new Price column: "Included" for core modules, the monthly and yearly prices for a priced addon (Tax), "Free" for the rest. Taken with a new option, `ONLY=staff-modules npm run shots:enroll-staff`: it signs in and takes only the list and form pictures whose name contains the text.
