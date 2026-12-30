@@ -7,7 +7,7 @@ The steps below use `guide.yourplatform.example` for the guide's address; use yo
 ## 1. Before the first deploy (once)
 
 1. **Choose the address**, for example `guide.yourplatform.example`. Create a DNS `A` (or `CNAME`) record for it that points to the web server.
-2. **Set the address in `astro.config.mjs`.** Add `site` at the top of `defineConfig({ … })`:
+2. **Set the address in `astro.config.mjs`** (done for `https://guide.saleswim.com`, CG-I). It is `site` at the top of `defineConfig({ … })`:
 
    ```js
    export default defineConfig({
@@ -60,7 +60,25 @@ Static files need no Apache restart.
   - in the store app and in Enroll, set `GUIDE_URL=https://guide.yourplatform.example` (in `config/.env`, or a `config/guide_local.php` like the development one);
   - open one admin screen in each app and check that its **?** opens the right page.
 
+## 5. Search engines and AI tools (CG-I)
+
+The guide's address is set: `site: 'https://guide.saleswim.com'` in `astro.config.mjs`. Each build then makes:
+- a canonical link and `og:url` on every page, and the share picture (`/og-image.png`, made by `npm run og-image` from the dashboard picture);
+- `sitemap-index.xml` and `sitemap-0.xml`;
+- JSON-LD on every page (WebSite, WebPage, breadcrumbs), FAQPage on *Questions and problems*, HowTo on *Get started*;
+- `llms.txt` (a map of the guide for AI tools) and `llms-full.txt` (the whole guide as text), by `tools/llms-txt.mjs` after `astro build`.
+
+`robots.txt` (from `public/`) lets every crawler in and points to the sitemap.
+
+**After the first release with these (once, with your own accounts):**
+1. Open `https://guide.saleswim.com/robots.txt`, `/sitemap-index.xml` and `/llms.txt`: each must load.
+2. **Google Search Console:** add the property `https://guide.saleswim.com` (a DNS TXT record proves it is yours), then *Sitemaps* → submit `sitemap-index.xml`. *URL inspection* on the home page → *Request indexing*.
+3. **Bing Webmaster Tools:** add the site (it can import it from Search Console) and submit the same sitemap. Bing's index also feeds ChatGPT search and Copilot.
+4. Check a page's structured data with Google's *Rich Results Test* and the share picture with a link preview (for example paste the address in WhatsApp).
+
 ## Notes
+
+- **Production serves `dist/` from git:** `dist/` is committed, and the server's document root is `commerceguide/dist`, so `git pull` there is the whole release (no Node.js on the server). Build and commit `dist/` with every guide change.
 
 - **Search** is Pagefind, built into `dist/pagefind/`. Its `.wasm` file needs the `application/wasm` type, which the example host sets.
 - **Caching:** the files under `/_astro/` have a content hash in their names, so the example host lets browsers keep them for a year. HTML pages are always checked again, so a new release shows at once.

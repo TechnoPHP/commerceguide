@@ -3,8 +3,10 @@ import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 
 // CommerceGuide: the user guides of Enroll and the eCommerce Store.
-// The site has no fixed domain (it is mapped to a subdomain later), so every link is relative to the site root.
+// Links inside the guide stay relative to the site root; `site` below is used only for canonical links, og:url and the sitemap.
 export default defineConfig({
+	// CG-I: the guide's address on production: canonical links, og:url and the sitemap.
+	site: 'https://guide.saleswim.com',
 	integrations: [
 		starlight({
 			title: 'eCommerce Guide',
@@ -12,6 +14,9 @@ export default defineConfig({
 			logo: { src: './src/assets/logo.svg' },
 			favicon: '/favicon.svg',
 			customCss: ['./src/styles/guide.css'],
+			// CG-H: the home page's hero (only the home page has a hero).
+			// CG-I: the head with the share picture and JSON-LD.
+			components: { Hero: './src/components/HomeHero.astro', Head: './src/components/SeoHead.astro' },
 			lastUpdated: false,
 			pagination: true,
 			tableOfContents: { minHeadingLevel: 2, maxHeadingLevel: 3 },

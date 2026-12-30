@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "astro dev",
     "start": "astro dev",
-    "build": "astro build",
+    "build": "astro build && node tools/llms-txt.mjs",
     "preview": "astro preview",
     "astro": "astro",
     "shots:enroll": "node tools/shots/enroll-signup.mjs",
@@ -15,7 +15,9 @@
     "check:pages": "node tools/check-pages.mjs",
     "shots:store-owner": "node tools/shots/store-owner.mjs",
     "shots:store": "node tools/shots/store-admin.mjs",
-    "help-links": "node tools/help-links.mjs"
+    "help-links": "node tools/help-links.mjs",
+    "og-image": "node tools/og-image.mjs",
+    "llms-txt": "node tools/llms-txt.mjs"
   },
   "dependencies": {
     "@astrojs/starlight": "^0.43.4",

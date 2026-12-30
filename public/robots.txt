@@ -1,0 +1,5 @@
+# eCommerce Guide (CG-I): every crawler is welcome, search engines and AI tools alike.
+User-agent: *
+Allow: /
+
+Sitemap: https://guide.saleswim.com/sitemap-index.xml

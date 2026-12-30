@@ -1,0 +1,588 @@
+---
+/**
+ * CG-H: the home page below the hero: what the guide is for, the 6 steps to start selling online
+ * (with the "Get ready" checklist), what you can do with your store, guides by role, popular tasks
+ * and help. `not-content` keeps Starlight's article styles off these blocks.
+ */
+
+/** Small line icons (24 × 24, stroke), drawn for this page. */
+const icons: Record<string, string> = {
+	people: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><circle cx="17.5" cy="9" r="2.5"/><path d="M16.5 14.6c2.6.1 4.4 1.8 5 4.9"/>',
+	map: '<path d="M9 4 3 6.5v13L9 17l6 2.5 6-2.5V4l-6 2.5L9 4Z"/><path d="M9 4v13M15 6.5v13"/>',
+	picture: '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.8"/><path d="m21 16-5-5-8 9"/>',
+	box: '<path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5v-9Z"/><path d="m3 7.5 9 4.5 9-4.5M12 12v9"/>',
+	cart: '<circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2.5 3.5h3l2.4 11.2a1.5 1.5 0 0 0 1.5 1.2h8.2a1.5 1.5 0 0 0 1.5-1.1L21 8H6.6"/>',
+	warehouse: '<path d="M3 21V9l9-5 9 5v12"/><path d="M7 21v-8h10v8M7 17h10"/>',
+	till: '<rect x="4" y="11" width="16" height="9" rx="1.5"/><path d="M7 11V5h10v6M9 8h6M8 15h2M14 15h2"/>',
+	handshake: '<path d="m11 7-3-3-5 5 3 3"/><path d="m13 7 3-3 5 5-3 3"/><path d="m6 12 5 5a1.6 1.6 0 0 0 2.3 0l4.7-4.7-5-5-2.5 2.5a1.6 1.6 0 0 1-2.3-2.3L11 7"/>',
+	tag: '<path d="M3 12V4h8l9 9-8 8-9-9Z"/><circle cx="7.5" cy="8.5" r="1.4"/>',
+	chart: '<path d="M4 20V4M4 20h16"/><path d="M8 16v-4M12 16V8M16 16v-6"/>',
+	brush: '<path d="M14 4 20 10l-8 8H6v-6l8-8Z"/><path d="m11 7 6 6"/>',
+	owner: '<circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-4 3.6-6 7-6s6.2 2 7 6"/><path d="m16.5 3.5 1 1.8 2 .3-1.5 1.4.4 2-1.9-1-1.9 1 .4-2L13.6 5.6l2-.3 .9-1.8Z"/>',
+	staff: '<circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-4 3.6-6 7-6s6.2 2 7 6"/>',
+	cashier: '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h2M14 11h2M8 15h2M14 15h2"/>',
+	forklift: '<path d="M4 18V8h6l3 5v5"/><path d="M13 13h3V4M16 18h5"/><circle cx="6.5" cy="18.5" r="1.8"/><circle cx="11.5" cy="18.5" r="1.8"/>',
+	check: '<path d="m5 12.5 4.5 4.5L19 7.5"/>',
+	arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>',
+	help: '<circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.2-2.4 3.8M12 17.2v.1"/>',
+};
+const icon = (name: string) => `<svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${icons[name]}</svg>`;
+
+const purpose = [
+	{ icon: 'people', title: 'Who it is for', text: 'Anyone starting or running an online shop, and the people who help: staff, cashiers and warehouse workers.' },
+	{ icon: 'map', title: 'What it covers', text: '<strong>Enroll</strong>, where you open your store and manage your plan, and the <strong>eCommerce Store</strong>, where you run it day to day.' },
+	{ icon: 'picture', title: 'How it helps', text: 'Every screen with a picture, every field explained, and an example record you can copy.' },
+];
+
+const steps = [
+	{ title: 'Get ready', text: 'Gather what you need before you sign up: a name, your products, how you get paid and how you deliver.', links: [['Your checklist', '#get-ready']] },
+	{ title: 'Create your account', text: 'Sign up with Enroll and verify your email with the 6-digit code it sends you.', links: [['Create your account', '/enroll/sign-up/01-create-account/'], ['Verify your email', '/enroll/sign-up/02-verify-email/']] },
+	{ title: 'Choose your store', text: 'Pick a store type, the add-ons you need, your web address and a plan. Your store is set up within minutes.', links: [['Store type', '/enroll/sign-up/04-store-type/'], ['Domain', '/enroll/sign-up/06-domain/'], ['Plan', '/enroll/sign-up/07-plan/']] },
+	{ title: 'Add your products', text: 'Open your store admin and add products with prices, pictures and stock, one by one or from a spreadsheet.', links: [['A product', '/store/catalog/02-product/'], ['Import products', '/store/catalog/07-import/'], ['Stock', '/store/inventory/01-stock/']] },
+	{ title: 'Shipping, tax and payments', text: 'Decide where you deliver and at what cost, how GST applies, and how customers pay.', links: [['Shipping', '/store/sales/03-shipping/'], ['Tax', '/store/pricing-tax/08-where-you-collect-tax/'], ['Payments', '/store/sales/04-checkout-settings/']] },
+	{ title: 'Open and grow', text: 'Check your storefront, place a test order, open the shop, then grow with discounts, campaigns and reports.', links: [['Go live', '/get-started/#5-go-live'], ['Discounts', '/store/promotions-marketing/01-discounts/'], ['Reports', '/store/reports/01-reports/']] },
+];
+
+const ready = [
+	{ title: 'A name and an email', text: 'Your store’s name, and an email address customers can write to.' },
+	{ title: 'Your products', text: 'A clear photo, a short description and a price for each. A spreadsheet helps: you can import it.' },
+	{ title: 'GST', text: 'If your business must register for GST, have your GSTIN ready; your accountant can tell you. The store works out the tax on each order.' },
+	{ title: 'How you get paid', text: 'A bank account. For card and UPI payments online, a Razorpay account (it asks for KYC details such as your PAN). Cash on delivery and bank transfer need no account.' },
+	{ title: 'How you deliver', text: 'Where you deliver and what it costs, or a courier service you’ll connect later.' },
+	{ title: 'Your own domain (optional)', text: 'If you want your own web address. Otherwise your store gets a free address.' },
+];
+
+const features = [
+	{ icon: 'box', title: 'Products and catalog', text: 'Products, variants, categories, brands and collections.', href: '/store/catalog/01-products/' },
+	{ icon: 'cart', title: 'Orders and returns', text: 'Take orders, ship them, handle returns and refunds.', href: '/store/sales/01-orders/' },
+	{ icon: 'warehouse', title: 'Stock and warehouses', text: 'Stock at every location, transfers, counts and bins.', href: '/store/inventory/01-stock/' },
+	{ icon: 'till', title: 'Point of sale', text: 'Sell in your shop: the till, shifts and receipts.', href: '/store/pos/01-till/' },
+	{ icon: 'handshake', title: 'Customers and dealers', text: 'Customer accounts, companies, credit and quotes.', href: '/store/customers/01-customers/' },
+	{ icon: 'tag', title: 'Marketing and discounts', text: 'Coupons, automatic discounts and campaigns.', href: '/store/promotions-marketing/01-discounts/' },
+	{ icon: 'chart', title: 'Reports', text: 'Sales, stock and tax reports, and your own.', href: '/store/reports/01-reports/' },
+	{ icon: 'brush', title: 'Online store design', text: 'Themes, pages, menus and your home page.', href: '/store/content/01-design/' },
+];
+
+const roles = [
+	{ icon: 'owner', title: 'Store owner', text: 'From signing up to running the whole store.', href: '/roles/store-owner/' },
+	{ icon: 'staff', title: 'Store staff', text: 'Orders, products and customers.', href: '/roles/store-staff/' },
+	{ icon: 'cashier', title: 'Cashier', text: 'The till and your shift.', href: '/roles/cashier/' },
+	{ icon: 'forklift', title: 'Warehouse worker', text: 'Receiving, picking and stock.', href: '/roles/warehouse/' },
+];
+
+const tasks = [
+	['Create your account', '/enroll/sign-up/01-create-account/'],
+	['Connect your own domain', '/enroll/sign-up/06-domain/'],
+	['Choose a plan', '/enroll/sign-up/07-plan/'],
+	['Open your store’s admin', '/store/getting-in/04-open-from-enroll/'],
+	['Import your products', '/store/catalog/07-import/'],
+	['Words used in the guides', '/help/glossary/'],
+];
+---
+
+<div class="cg-home not-content">
+	<section class="cg-section" aria-labelledby="purpose">
+		<header class="cg-section__head">
+			<p class="cg-kicker">What this guide is for</p>
+			<h2 id="purpose">Everything you need to sell online, explained screen by screen</h2>
+		</header>
+		<div class="cg-grid cg-grid--3">
+			{purpose.map((p) => (
+				<article class="cg-card">
+					<span class="cg-icon" set:html={icon(p.icon)} />
+					<h3>{p.title}</h3>
+					<p set:html={p.text} />
+				</article>
+			))}
+		</div>
+	</section>
+
+	<section class="cg-section" id="start" aria-labelledby="start-title">
+		<header class="cg-section__head">
+			<p class="cg-kicker">Start here</p>
+			<h2 id="start-title">Start your online business in 6 steps</h2>
+			<p class="cg-lead">From an idea to a store that takes orders. Each step links to the detailed guide.</p>
+		</header>
+		<ol class="cg-steps">
+			{steps.map((s, i) => (
+				<li class="cg-step">
+					<span class="cg-step__num">{i + 1}</span>
+					<h3>{s.title}</h3>
+					<p>{s.text}</p>
+					<p class="cg-step__links">
+						{s.links.map(([label, href]) => <a href={href}>{label}</a>)}
+					</p>
+				</li>
+			))}
+		</ol>
+
+		<div class="cg-ready" id="get-ready">
+			<div class="cg-ready__intro">
+				<p class="cg-kicker">Step 1 · Get ready</p>
+				<h3>What to have before you start</h3>
+				<p>None of this is needed to sign up, but having it ready makes your first day much quicker.</p>
+				<a class="cg-link" href="/enroll/sign-up/01-create-account/">Ready? Create your account <span set:html={icon('arrow')} /></a>
+			</div>
+			<ul class="cg-ready__list">
+				{ready.map((r) => (
+					<li>
+						<span class="cg-tick" set:html={icon('check')} />
+						<div><strong>{r.title}</strong><span>{r.text}</span></div>
+					</li>
+				))}
+			</ul>
+		</div>
+	</section>
+
+	<section class="cg-section" id="guides" aria-labelledby="guides-title">
+		<header class="cg-section__head">
+			<p class="cg-kicker">The guides</p>
+			<h2 id="guides-title">What you can do with your store</h2>
+			<p class="cg-lead">Your eCommerce Store does far more than a shop window. Open any part to see how it works.</p>
+		</header>
+		<div class="cg-grid cg-grid--4">
+			{features.map((f) => (
+				<a class="cg-card cg-card--link" href={f.href}>
+					<span class="cg-icon" set:html={icon(f.icon)} />
+					<h3>{f.title}</h3>
+					<p>{f.text}</p>
+				</a>
+			))}
+		</div>
+		<div class="cg-split">
+			<a class="cg-banner" href="/enroll/">
+				<span class="cg-banner__label">Enroll guide</span>
+				<strong>Open and manage your store</strong>
+				<span>Sign-up, plans and add-ons, domains, billing and invoices.</span>
+			</a>
+			<a class="cg-banner cg-banner--amber" href="/store/">
+				<span class="cg-banner__label">eCommerce Store guide</span>
+				<strong>Run your store every day</strong>
+				<span>All the screens of your store admin, section by section.</span>
+			</a>
+		</div>
+	</section>
+
+	<section class="cg-section" aria-labelledby="roles-title">
+		<header class="cg-section__head">
+			<p class="cg-kicker">Guides by role</p>
+			<h2 id="roles-title">Start where your work starts</h2>
+		</header>
+		<div class="cg-grid cg-grid--4">
+			{roles.map((r) => (
+				<a class="cg-role" href={r.href}>
+					<span class="cg-icon" set:html={icon(r.icon)} />
+					<span><strong>{r.title}</strong><span>{r.text}</span></span>
+				</a>
+			))}
+		</div>
+	</section>
+
+	<section class="cg-section cg-bottom" aria-label="Popular tasks and help">
+		<div class="cg-tasks">
+			<h2>Popular tasks</h2>
+			<ul>
+				{tasks.map(([label, href]) => (
+					<li><a href={href}>{label}<span set:html={icon('arrow')} /></a></li>
+				))}
+			</ul>
+		</div>
+		<div class="cg-help">
+			<span class="cg-icon" set:html={icon('help')} />
+			<h2>Need help?</h2>
+			<p>Can’t find a menu, didn’t get an email, or something looks wrong? Start with the answers to common questions.</p>
+			<p class="cg-help__links">
+				<a class="cg-link" href="/help/faq/">Questions and problems <span set:html={icon('arrow')} /></a>
+				<a class="cg-link" href="/help/whats-new/">What’s new <span set:html={icon('arrow')} /></a>
+			</p>
+			<p class="cg-help__tip">On any screen of your store admin or Enroll account, select <strong>?</strong> in the top bar to open its page in this guide.</p>
+		</div>
+	</section>
+</div>
+
+<style>
+	.cg-home {
+		--cg-card-bg: color-mix(in srgb, var(--sl-color-gray-6) 55%, var(--sl-color-black));
+		--cg-border: var(--sl-color-gray-5);
+	}
+	.cg-section {
+		margin: 0 0 4.5rem;
+	}
+	.cg-section__head {
+		max-width: 44rem;
+		margin-bottom: 2rem;
+	}
+	.cg-kicker {
+		margin: 0 0 0.5rem;
+		color: var(--sl-color-accent-high);
+		font-size: var(--sl-text-sm);
+		font-weight: 700;
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+	}
+	h2 {
+		margin: 0;
+		color: var(--sl-color-white);
+		font-size: clamp(1.5rem, 3vw, 2.1rem);
+		line-height: 1.2;
+		letter-spacing: -0.015em;
+		font-weight: 750;
+	}
+	h3 {
+		margin: 0;
+		color: var(--sl-color-white);
+		font-size: 1.08rem;
+		font-weight: 680;
+	}
+	p {
+		margin: 0;
+	}
+	.cg-lead {
+		margin-top: 0.75rem;
+		color: var(--sl-color-gray-2);
+		font-size: 1.05rem;
+		line-height: 1.6;
+	}
+	.cg-grid {
+		display: grid;
+		gap: 1rem;
+		grid-template-columns: 1fr;
+	}
+	@media (min-width: 40rem) {
+		.cg-grid--3,
+		.cg-grid--4 {
+			grid-template-columns: repeat(2, 1fr);
+		}
+	}
+	@media (min-width: 60rem) {
+		.cg-grid--3 {
+			grid-template-columns: repeat(3, 1fr);
+		}
+		.cg-grid--4 {
+			grid-template-columns: repeat(4, 1fr);
+		}
+	}
+	.cg-card {
+		display: flex;
+		flex-direction: column;
+		gap: 0.6rem;
+		padding: 1.4rem;
+		border: 1px solid var(--cg-border);
+		border-radius: 1rem;
+		background: var(--cg-card-bg);
+		color: var(--sl-color-gray-2);
+		line-height: 1.55;
+		text-decoration: none;
+	}
+	.cg-card p {
+		font-size: var(--sl-text-sm);
+	}
+	.cg-card--link {
+		transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+	}
+	.cg-card--link:hover {
+		transform: translateY(-2px);
+		border-color: var(--sl-color-accent);
+		box-shadow: 0 12px 30px rgb(0 0 0 / 0.12);
+	}
+	.cg-icon {
+		display: inline-grid;
+		place-items: center;
+		width: 2.6rem;
+		height: 2.6rem;
+		border-radius: 0.75rem;
+		background: color-mix(in srgb, var(--sl-color-accent) 14%, transparent);
+		color: var(--sl-color-accent-high);
+		flex-shrink: 0;
+	}
+
+	/* The 6 steps. */
+	.cg-steps {
+		display: grid;
+		gap: 1rem;
+		grid-template-columns: 1fr;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	@media (min-width: 40rem) {
+		.cg-steps {
+			grid-template-columns: repeat(2, 1fr);
+		}
+	}
+	@media (min-width: 60rem) {
+		.cg-steps {
+			grid-template-columns: repeat(3, 1fr);
+		}
+	}
+	.cg-step {
+		position: relative;
+		display: flex;
+		flex-direction: column;
+		gap: 0.55rem;
+		padding: 1.4rem 1.4rem 1.2rem;
+		border: 1px solid var(--cg-border);
+		border-radius: 1rem;
+		background: var(--cg-card-bg);
+		color: var(--sl-color-gray-2);
+		font-size: var(--sl-text-sm);
+		line-height: 1.55;
+	}
+	.cg-step__num {
+		display: inline-grid;
+		place-items: center;
+		width: 2.1rem;
+		height: 2.1rem;
+		border-radius: 50%;
+		background: var(--sl-color-accent);
+		color: #fff;
+		font-weight: 750;
+	}
+	.cg-step__links {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.35rem 0.9rem;
+		margin-top: auto;
+		padding-top: 0.4rem;
+	}
+	.cg-step__links a,
+	.cg-tasks a,
+	.cg-link {
+		color: var(--sl-color-accent-high);
+		font-weight: 600;
+		text-decoration: none;
+	}
+	.cg-step__links a:hover,
+	.cg-link:hover {
+		text-decoration: underline;
+	}
+
+	/* Get ready. */
+	.cg-ready {
+		display: grid;
+		gap: 1.5rem 2.5rem;
+		grid-template-columns: 1fr;
+		margin-top: 1.5rem;
+		padding: 2rem;
+		border: 1px solid color-mix(in srgb, var(--cg-amber) 45%, var(--cg-border));
+		border-radius: 1.1rem;
+		background: linear-gradient(135deg, color-mix(in srgb, var(--cg-amber) 10%, transparent), transparent 60%), var(--cg-card-bg);
+		scroll-margin-top: calc(var(--sl-nav-height) + 1rem);
+	}
+	@media (min-width: 60rem) {
+		.cg-ready {
+			grid-template-columns: 0.8fr 1.6fr;
+		}
+	}
+	.cg-ready__intro {
+		display: flex;
+		flex-direction: column;
+		gap: 0.7rem;
+		color: var(--sl-color-gray-2);
+		line-height: 1.55;
+	}
+	.cg-ready__intro .cg-kicker {
+		color: color-mix(in srgb, var(--cg-amber) 75%, var(--sl-color-white));
+		margin: 0;
+	}
+	.cg-ready__intro h3 {
+		font-size: 1.3rem;
+	}
+	.cg-ready__list {
+		display: grid;
+		gap: 1rem 1.5rem;
+		grid-template-columns: 1fr;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	@media (min-width: 40rem) {
+		.cg-ready__list {
+			grid-template-columns: repeat(2, 1fr);
+		}
+	}
+	.cg-ready__list li {
+		display: flex;
+		gap: 0.75rem;
+		align-items: flex-start;
+	}
+	.cg-ready__list div {
+		display: flex;
+		flex-direction: column;
+		gap: 0.2rem;
+		font-size: var(--sl-text-sm);
+		line-height: 1.5;
+		color: var(--sl-color-gray-2);
+	}
+	.cg-ready__list strong {
+		color: var(--sl-color-white);
+	}
+	.cg-tick {
+		display: inline-grid;
+		place-items: center;
+		width: 1.6rem;
+		height: 1.6rem;
+		border-radius: 50%;
+		background: color-mix(in srgb, var(--cg-amber) 22%, transparent);
+		color: color-mix(in srgb, var(--cg-amber) 80%, var(--sl-color-white));
+		flex-shrink: 0;
+	}
+	.cg-tick :global(svg) {
+		width: 15px;
+		height: 15px;
+	}
+	.cg-link {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.35rem;
+	}
+	.cg-link :global(svg),
+	.cg-tasks a :global(svg) {
+		width: 16px;
+		height: 16px;
+	}
+
+	/* The two guides. */
+	.cg-split {
+		display: grid;
+		gap: 1rem;
+		grid-template-columns: 1fr;
+		margin-top: 1rem;
+	}
+	@media (min-width: 40rem) {
+		.cg-split {
+			grid-template-columns: 1fr 1fr;
+		}
+	}
+	.cg-banner {
+		display: flex;
+		flex-direction: column;
+		gap: 0.35rem;
+		padding: 1.5rem 1.6rem;
+		border-radius: 1rem;
+		background: linear-gradient(135deg, var(--sl-color-accent), color-mix(in srgb, var(--sl-color-accent) 60%, #0b1f1d));
+		color: #e6fffb;
+		text-decoration: none;
+		transition: transform 0.15s ease;
+	}
+	.cg-banner--amber {
+		background: linear-gradient(135deg, #b45309, #78350f);
+		color: #fff7ed;
+	}
+	.cg-banner:hover {
+		transform: translateY(-2px);
+	}
+	.cg-banner strong {
+		color: #fff;
+		font-size: 1.25rem;
+	}
+	.cg-banner__label {
+		font-size: var(--sl-text-xs);
+		font-weight: 700;
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+		opacity: 0.85;
+	}
+
+	/* Roles. */
+	.cg-role {
+		display: flex;
+		gap: 0.9rem;
+		align-items: center;
+		padding: 1rem 1.1rem;
+		border: 1px solid var(--cg-border);
+		border-radius: 1rem;
+		background: var(--cg-card-bg);
+		color: var(--sl-color-gray-2);
+		text-decoration: none;
+		font-size: var(--sl-text-sm);
+		transition: border-color 0.15s ease;
+	}
+	.cg-role:hover {
+		border-color: var(--sl-color-accent);
+	}
+	.cg-role > span:last-child {
+		display: flex;
+		flex-direction: column;
+		gap: 0.1rem;
+	}
+	.cg-role strong {
+		color: var(--sl-color-white);
+		font-size: 1rem;
+	}
+
+	/* Popular tasks and help. */
+	.cg-bottom {
+		display: grid;
+		gap: 1.5rem;
+		grid-template-columns: 1fr;
+	}
+	@media (min-width: 60rem) {
+		.cg-bottom {
+			grid-template-columns: 1.2fr 1fr;
+		}
+	}
+	.cg-bottom h2 {
+		font-size: 1.35rem;
+		margin-bottom: 1rem;
+	}
+	.cg-tasks ul {
+		display: grid;
+		grid-template-columns: 1fr;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		border-top: 1px solid var(--cg-border);
+	}
+	@media (min-width: 40rem) {
+		.cg-tasks ul {
+			grid-template-columns: 1fr 1fr;
+			column-gap: 1.5rem;
+		}
+	}
+	.cg-tasks li {
+		border-bottom: 1px solid var(--cg-border);
+	}
+	.cg-tasks a {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		padding: 0.85rem 0.1rem;
+		color: var(--sl-color-white);
+		font-weight: 550;
+	}
+	.cg-tasks a :global(svg) {
+		color: var(--sl-color-accent-high);
+		transition: transform 0.15s ease;
+	}
+	.cg-tasks a:hover :global(svg) {
+		transform: translateX(3px);
+	}
+	.cg-help {
+		display: flex;
+		flex-direction: column;
+		gap: 0.75rem;
+		padding: 1.6rem;
+		border: 1px solid var(--cg-border);
+		border-radius: 1rem;
+		background: var(--cg-card-bg);
+		color: var(--sl-color-gray-2);
+		line-height: 1.55;
+	}
+	.cg-help h2 {
+		margin: 0;
+	}
+	.cg-help__links {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem 1.25rem;
+	}
+	.cg-help__tip {
+		padding-top: 0.75rem;
+		border-top: 1px solid var(--cg-border);
+		font-size: var(--sl-text-sm);
+	}
+	.cg-help__tip strong {
+		color: var(--sl-color-white);
+	}
+</style>

@@ -1,0 +1,196 @@
+# eCommerce Guide
+
+> How to open and run your online store with Enroll and the eCommerce Store, step by step, with every screen explained.
+
+The user guide of two products: **Enroll**, where a seller signs up, chooses a store type, add-ons and a plan, and opens an online store; and the **eCommerce Store**, the store admin where they run it (products, stock, orders, POS, customers and dealers, marketing, tax, reports, settings). Each page explains one screen: what it is for, every field with an example, the steps, and the messages it can show. Written for store owners and their staff, with India in mind (INR, GST).
+
+The whole guide as one text file: https://guide.saleswim.com/llms-full.txt
+
+## Start here
+
+- [Start selling online, step by step](https://guide.saleswim.com/): How to open and run your online store with Enroll and the eCommerce Store, step by step, with every screen explained.
+- [Get started in 5 steps](https://guide.saleswim.com/get-started/): From signing up with Enroll to opening your eCommerce Store to customers.
+
+## Guides by role
+
+- [Store owner](https://guide.saleswim.com/roles/store-owner/): Where to start in the eCommerce Guide if you are a store owner.
+- [Store staff](https://guide.saleswim.com/roles/store-staff/): Where to start in the eCommerce Guide if you work on a store's staff.
+- [Cashier](https://guide.saleswim.com/roles/cashier/): Where to start in the eCommerce Guide if you are a cashier.
+- [Warehouse worker](https://guide.saleswim.com/roles/warehouse/): Where to start in the eCommerce Guide if you are a warehouse worker.
+
+## Enroll: open and manage your store
+
+- [About Enroll](https://guide.saleswim.com/enroll/): Enroll is where you sign up, choose your plan and add-ons, pay, and manage your stores.
+- [Sign in and reset your password](https://guide.saleswim.com/enroll/account/01-sign-in/): Getting back into your Enroll account, and choosing a new password if you forgot it.
+- [Your dashboard](https://guide.saleswim.com/enroll/account/02-dashboard/): The start page of your Enroll account, with every store and any setup you haven't finished.
+- [My Stores](https://guide.saleswim.com/enroll/account/03-my-stores/): Every store on your account, with its status and any invoice that is due.
+- [A store](https://guide.saleswim.com/enroll/account/04-store/): One store, its status, what it costs, its owner, its modules, its first payment and recent invoices.
+- [Edit a store and its add-ons](https://guide.saleswim.com/enroll/account/05-edit-store/): Change the store's name and email, and add or remove paid add-ons.
+- [A store's billing](https://guide.saleswim.com/enroll/account/06-store-billing/): Change a store's plan or billing cycle, or cancel its subscription.
+- [Pay an invoice](https://guide.saleswim.com/enroll/account/07-pay-invoice/): Pay a store's open invoice securely with Razorpay.
+- [Setup progress](https://guide.saleswim.com/enroll/account/08-provisioning/): Follow a new store being set up, task by task.
+- [Billing for all your stores](https://guide.saleswim.com/enroll/account/09-billing/): Subscriptions, next payments and invoices across every store on your account.
+- [Notifications](https://guide.saleswim.com/enroll/account/10-notifications/): Messages from Enroll about your account and stores.
+- [Support](https://guide.saleswim.com/enroll/account/11-support/): How to contact the Enroll team for help.
+- [Settings](https://guide.saleswim.com/enroll/account/12-settings/): Your name, email, phone and password, and verifying your email.
+- [Common tasks](https://guide.saleswim.com/enroll/account/13-common-tasks/): Short recipes for the things store owners do most in Enroll.
+- [Create your account](https://guide.saleswim.com/enroll/sign-up/01-create-account/): The first screen of Enroll, where you give your name, email, phone number and a password.
+- [Verify your email](https://guide.saleswim.com/enroll/sign-up/02-verify-email/): Enter the 6-digit code Enroll sent to your email.
+- [About your business](https://guide.saleswim.com/enroll/sign-up/03-about-your-business/): Step 1 of the store setup — a few questions that personalise your store.
+- [Choose your website type](https://guide.saleswim.com/enroll/sign-up/04-store-type/): Step 2 — the type of store, which decides the modules you start with.
+- [Configure your store](https://guide.saleswim.com/enroll/sign-up/05-store-setup/): Step 3 — your store's name and email, the modules included, and the add-ons you choose.
+- [Set up your domain](https://guide.saleswim.com/enroll/sign-up/06-domain/): Step 4 — a free subdomain, or your own domain.
+- [Choose your plan](https://guide.saleswim.com/enroll/sign-up/07-plan/): Step 5 — a plan and monthly or yearly billing.
+- [Review and pay](https://guide.saleswim.com/enroll/sign-up/08-review-and-pay/): Step 6 — check the order summary, then pay securely.
+- [Store created](https://guide.saleswim.com/enroll/sign-up/09-store-created/): Step 7 — a store the Enroll team created for you, being set up.
+
+## eCommerce Store: run your store
+
+- [About the eCommerce Store](https://guide.saleswim.com/store/): The eCommerce Store is where you run your shop day to day — online, at the counter and in the warehouse.
+- [Common tasks](https://guide.saleswim.com/store/common-tasks/): Short recipes for running a store, from adding a product to selling at the counter.
+- [Approvals](https://guide.saleswim.com/store/approvals/01-approvals/): Everything that waits for a second person's decision, in one inbox.
+- [Approval settings](https://guide.saleswim.com/store/approvals/02-approval-settings/): Who approves purchases, credit, refunds, adjustments and till discounts, and from which amount.
+- [RAG Chatbot settings](https://guide.saleswim.com/store/assistant/01-settings/): Where the shop assistant answers, what shoppers see, and its limits.
+- [Conversations and usage](https://guide.saleswim.com/store/assistant/02-conversations/): What shoppers and staff asked the assistant, and how much it was used.
+- [A conversation](https://guide.saleswim.com/store/assistant/03-conversation/): One conversation with the shop assistant, question by question.
+- [Dealers](https://guide.saleswim.com/store/b2b/01-dealers/): Your dealer companies, the business customers who buy at their own prices and terms.
+- [A dealer company](https://guide.saleswim.com/store/b2b/02-dealer/): One dealer company's details, people, approval rules, contracts, credit, tax certificates and notes.
+- [Dealer applications](https://guide.saleswim.com/store/b2b/03-applications/): Businesses that asked to become dealers, waiting for your decision.
+- [Quotes](https://guide.saleswim.com/store/b2b/04-quotes/): Prices you offer a dealer for a particular order, before they buy.
+- [A quote](https://guide.saleswim.com/store/b2b/05-quote/): Set the prices, the date and a message for one quote, then send it to the dealer.
+- [Tax certificates](https://guide.saleswim.com/store/b2b/06-tax-certificates/): Tax exemption certificates from your customers, to check and verify.
+- [B2B approvals](https://guide.saleswim.com/store/b2b/07-b2b-approvals/): The default approval levels for dealer companies' orders.
+- [Orders waiting for a dealer's approval](https://guide.saleswim.com/store/b2b/08-orders-waiting-for-approval/): A dealer company's order that waits for its own approver, and when to approve or reject it yourself.
+- [Products](https://guide.saleswim.com/store/catalog/01-products/): Every product in your catalog, with search and filters, and the way to add, import and export products.
+- [A product](https://guide.saleswim.com/store/catalog/02-product/): The product editor: name, pictures, variants and prices, status and where the product appears.
+- [Categories](https://guide.saleswim.com/store/catalog/03-categories/): The tree of categories shoppers browse, and the order they appear in the storefront's menu.
+- [Brands](https://guide.saleswim.com/store/catalog/04-brands/): The brands you sell, each with its own page on the storefront.
+- [Attributes](https://guide.saleswim.com/store/catalog/05-attributes/): The options products come in, such as colour and size, and the storefront's filters.
+- [Collections](https://guide.saleswim.com/store/catalog/06-collections/): Groups of products you choose, or that rules pick, for storefront pages and widgets.
+- [Import and export](https://guide.saleswim.com/store/catalog/07-import/): Add or change many products at once with a CSV file, and download your catalog.
+- [Store design](https://guide.saleswim.com/store/content/01-design/): Choose your storefront's layout and theme colours, preview them, and publish.
+- [Pages](https://guide.saleswim.com/store/content/02-pages/): Your storefront's pages, such as About us and Contact us, and the home page.
+- [A page](https://guide.saleswim.com/store/content/03-page/): Build a page from sections and widgets, preview it, and publish it.
+- [Menus](https://guide.saleswim.com/store/content/04-menus/): The storefront''s main menu and footer menu: categories, pages and links.
+- [Media](https://guide.saleswim.com/store/content/05-media/): The images for your pages, with alt text, stored in your store's own media storage.
+- [Redirects](https://guide.saleswim.com/store/content/06-redirects/): Send visitors from an old address on your store to a new one.
+- [Messages](https://guide.saleswim.com/store/content/07-messages/): Messages shoppers send with the contact form on your pages.
+- [Customers](https://guide.saleswim.com/store/customers/01-customers/): Everyone with an account in your shop, and the dealers among them.
+- [A customer](https://guide.saleswim.com/store/customers/02-customer/): One customer's details, orders, addresses, marketing consent and notes.
+- [Sign in to the store admin](https://guide.saleswim.com/store/getting-in/01-sign-in/): Sign in to your store's admin with your email and password, and a code from your phone if two-step login is on.
+- [Forgot your password](https://guide.saleswim.com/store/getting-in/02-forgot-password/): Get an email with a link, and choose a new password for the store admin.
+- [Accept your invitation](https://guide.saleswim.com/store/getting-in/03-accept-invitation/): Your first visit to the store admin, from the invitation email: choose your password.
+- [Open the store admin from Enroll](https://guide.saleswim.com/store/getting-in/04-open-from-enroll/): Go from your Enroll account straight into your store's admin.
+- [Change your password](https://guide.saleswim.com/store/getting-in/05-change-password/): Choose a new password for the store admin while you're signed in.
+- [Two-step login](https://guide.saleswim.com/store/getting-in/06-two-step-login/): Ask for a code from your phone after your password, so a stolen password alone can't open your admin.
+- [The dashboard](https://guide.saleswim.com/store/home/01-dashboard/): Your store at a glance: setup steps, sales, what's waiting for you, top products and the latest orders.
+- [Plan and modules](https://guide.saleswim.com/store/home/02-modules/): What your store's plan includes, and which add-ons it has.
+- [System status](https://guide.saleswim.com/store/home/03-system/): Whether your store and the services behind it are working, for when something seems wrong.
+- [The integrations hub](https://guide.saleswim.com/store/integrations-hub/01-hub/): Your connections to accounting, CRM and marketplaces, and the records sent to them.
+- [Call log](https://guide.saleswim.com/store/integrations-hub/02-call-log/): Every call the store made to a connected system, with its result.
+- [Zoho Books](https://guide.saleswim.com/store/integrations-hub/03-zoho-books/): Connect Zoho Books and map your GST taxes, items and payment modes.
+- [Tally](https://guide.saleswim.com/store/integrations-hub/04-tally/): Export paid orders, payments and refunds as a file for Tally Prime.
+- [Zoho CRM](https://guide.saleswim.com/store/integrations-hub/05-zoho-crm/): Connect Zoho CRM, choose the deal stages, and send the store's values to your CRM's own fields.
+- [Amazon.in](https://guide.saleswim.com/store/integrations-hub/06-amazon/): Link your Amazon.in listings to the store's products, send stock and prices, and bring the orders in.
+- [Flipkart](https://guide.saleswim.com/store/integrations-hub/07-flipkart/): Link your Flipkart listings to the store's products, send stock and prices, and bring the orders in.
+- [Imports](https://guide.saleswim.com/store/integrations-hub/08-imports/): Update stock and prices from a supplier's file, in its own columns, after checking every difference.
+- [API keys](https://guide.saleswim.com/store/integrations-hub/09-api-keys/): Let another system read your orders and products, or update stock and prices, with its own key.
+- [Stock levels](https://guide.saleswim.com/store/inventory/01-stock/): How much of each product you have, at each Location, and how to correct it.
+- [Transfers](https://guide.saleswim.com/store/inventory/02-transfers/): Move stock from one Location to another, such as from the warehouse to a shop.
+- [A transfer](https://guide.saleswim.com/store/inventory/03-transfer/): Send a transfer when the goods leave, and receive it when they arrive.
+- [Counts](https://guide.saleswim.com/store/inventory/04-counts/): Count the stock at a Location and correct what the store thinks you have.
+- [A count](https://guide.saleswim.com/store/inventory/05-count/): Enter what you counted, and post the differences to the stock.
+- [Messages](https://guide.saleswim.com/store/notifications/01-messages/): Every email, SMS and WhatsApp message your store sent, with the ones that failed.
+- [Templates](https://guide.saleswim.com/store/notifications/02-templates/): Every message your store can send, who gets it and on which channels.
+- [A template](https://guide.saleswim.com/store/notifications/03-template/): Change the wording of one message, preview it, send a test and go back to an earlier version.
+- [Automations](https://guide.saleswim.com/store/notifications/04-automations/): Rules that do something by themselves when something happens in your store.
+- [An automation](https://guide.saleswim.com/store/notifications/05-automation/): Set what starts a rule, its conditions, the wait and what it does.
+- [Scheduled tasks](https://guide.saleswim.com/store/notifications/06-scheduled-tasks/): The jobs the server runs on a timetable, and when each last ran.
+- [The till](https://guide.saleswim.com/store/pos/01-till/): Sell at the counter, scan products, take cash, card or UPI and print the receipt.
+- [Shifts](https://guide.saleswim.com/store/pos/02-shifts/): Every till shift, open and closed, with the difference counted at closing.
+- [A shift](https://guide.saleswim.com/store/pos/03-shift/): The end-of-day report of one till shift, its sales and its cash drawer.
+- [Registers and settings](https://guide.saleswim.com/store/pos/04-registers/): Your tills, where they sell from, and the store's point-of-sale settings.
+- [Price lists](https://guide.saleswim.com/store/pricing-tax/01-price-lists/): Give a group, one customer or everyone their own prices, for a time or for good.
+- [A price list](https://guide.saleswim.com/store/pricing-tax/02-price-list/): Enter a price list's prices per product, with lower prices for larger quantities.
+- [Markups](https://guide.saleswim.com/store/pricing-tax/03-markups/): Set selling prices from cost: a percentage on top of a brand''s or a category''s cost prices.
+- [Customer groups](https://guide.saleswim.com/store/pricing-tax/04-customer-groups/): Put customers in groups, such as trade buyers, to give them their own prices and discounts.
+- [Price check](https://guide.saleswim.com/store/pricing-tax/05-price-check/): See what a product costs a shopper, and which price list or rule gave that price.
+- [Pricing settings](https://guide.saleswim.com/store/pricing-tax/06-pricing-settings/): How calculated prices are rounded, what the storefront shows, and refreshing prices now.
+- [Tax rates](https://guide.saleswim.com/store/pricing-tax/07-tax-rates/): Enter the taxes you collect, by country and, where needed, state, county, city and district.
+- [Where you collect tax](https://guide.saleswim.com/store/pricing-tax/08-where-you-collect-tax/): The countries and states where your store must collect tax, and your tax registration numbers.
+- [Tax categories](https://guide.saleswim.com/store/pricing-tax/09-tax-categories/): Kinds of products that are taxed differently, such as books or food at a lower rate.
+- [Check tax](https://guide.saleswim.com/store/pricing-tax/10-check-tax/): Find problems in your tax setup, and try an address to see the tax an order would get.
+- [Tax calculations](https://guide.saleswim.com/store/pricing-tax/11-tax-calculations/): The log of every tax calculation at checkout: the address, the tax and why.
+- [Tax settings](https://guide.saleswim.com/store/pricing-tax/12-tax-settings/): Where tax comes from, what happens when it can't be worked out, and whether your prices include tax.
+- [Discounts](https://guide.saleswim.com/store/promotions-marketing/01-discounts/): All your discounts, automatic and with a coupon code, and how often each was used.
+- [A discount](https://guide.saleswim.com/store/promotions-marketing/02-discount/): One discount's value, products, customers, dates, limits and how it combines with others.
+- [Discount test](https://guide.saleswim.com/store/promotions-marketing/03-discount-test/): Build a test cart and see which discounts apply to it, and why others don't.
+- [Campaigns](https://guide.saleswim.com/store/promotions-marketing/04-campaigns/): Sales and promotions with dates, their discounts, and what the storefront shows while they run.
+- [A campaign](https://guide.saleswim.com/store/promotions-marketing/05-campaign/): One campaign's schedule, who and what it's for, its storefront content and its discounts.
+- [A campaign's report](https://guide.saleswim.com/store/promotions-marketing/06-campaign-report/): How many shoppers saw a campaign, clicked it, used its discounts, and what it sold.
+- [SEO health report](https://guide.saleswim.com/store/promotions-marketing/07-seo-report/): Check your pages, products and categories for what search engines need, and see what to fix.
+- [SEO and AI settings](https://guide.saleswim.com/store/promotions-marketing/08-seo-settings/): Which AI assistants and search engines may read your store, the sitemap and robots.txt.
+- [Store facts](https://guide.saleswim.com/store/promotions-marketing/09-store-facts/): Your returns, shipping times and customer service, for shoppers, search engines and AI assistants.
+- [Product feed](https://guide.saleswim.com/store/promotions-marketing/10-product-feed/): A Google Merchant Center product feed of your store, and what's missing from it.
+- [Segments](https://guide.saleswim.com/store/promotions-marketing/11-segments/): Groups of customers that match rules, such as repeat buyers, kept up to date by themselves.
+- [A segment](https://guide.saleswim.com/store/promotions-marketing/12-segment/): A segment's rules, who matches them now, and exporting its email addresses.
+- [Subscribers](https://guide.saleswim.com/store/promotions-marketing/13-subscribers/): The people who agreed to your marketing emails, with double opt-in.
+- [Marketing settings](https://guide.saleswim.com/store/promotions-marketing/14-marketing-settings/): The newsletter sign-up text, the confirmation email, and cart reminders.
+- [Purchase orders](https://guide.saleswim.com/store/purchasing/01-purchase-orders/): The stock you order from your suppliers, from draft to received.
+- [A purchase order](https://guide.saleswim.com/store/purchasing/02-purchase-order/): One purchase order: its lines, approval, sending, receiving the goods and its invoices.
+- [New purchase order](https://guide.saleswim.com/store/purchasing/03-new-purchase-order/): Order products from a supplier: the supplier, the delivery, the products and their costs.
+- [Requisitions](https://guide.saleswim.com/store/purchasing/04-requisitions/): Requests from your team for stock to be ordered, approved before they become purchase orders.
+- [A requisition](https://guide.saleswim.com/store/purchasing/05-requisition/): One request for stock: approve or reject it, then turn it into purchase orders.
+- [Suppliers](https://guide.saleswim.com/store/purchasing/06-suppliers/): The companies you buy stock from.
+- [A supplier](https://guide.saleswim.com/store/purchasing/07-supplier/): One supplier's details, contacts, and the products you buy from them.
+- [Supplier invoices](https://guide.saleswim.com/store/purchasing/08-supplier-invoices/): Record your suppliers' invoices and check them against what you ordered and received.
+- [A supplier invoice](https://guide.saleswim.com/store/purchasing/09-supplier-invoice/): One supplier invoice against what was ordered and received; dispute it or mark it paid.
+- [Returns to suppliers](https://guide.saleswim.com/store/purchasing/10-returns/): Send goods back to a supplier and record the credit you get for them.
+- [A return to supplier](https://guide.saleswim.com/store/purchasing/11-return/): One return to a supplier, and recording the supplier's credit note.
+- [Purchasing reports](https://guide.saleswim.com/store/purchasing/12-purchasing-reports/): What you ordered, received, were invoiced and returned, per supplier; open orders; supplier performance.
+- [Procurement settings](https://guide.saleswim.com/store/purchasing/13-procurement-settings/): The approval limit for purchase orders, and the default delivery Location.
+- [Reports](https://guide.saleswim.com/store/reports/01-reports/): Your store's standard reports, by area, and the custom reports your team builds.
+- [A report](https://guide.saleswim.com/store/reports/02-report/): One report's figures for the dates and filters you choose, with a chart and exports.
+- [Report builder](https://guide.saleswim.com/store/reports/03-report-builder/): Build a report of your own from your store's data, and save it for you or your team.
+- [Downloads](https://guide.saleswim.com/store/reports/04-downloads/): The report files you exported, kept for 7 days.
+- [Orders](https://guide.saleswim.com/store/sales/01-orders/): Every order, online and in store, with filters for what needs paying or shipping.
+- [An order](https://guide.saleswim.com/store/sales/02-order/): One order: ship it, record its payment, refund, adjust or cancel it, and print its invoice.
+- [Shipping](https://guide.saleswim.com/store/sales/03-shipping/): Where you deliver, what delivery costs, and the default box for parcels.
+- [Checkout settings](https://guide.saleswim.com/store/sales/04-checkout-settings/): How shoppers check out and pay, order numbers, and cart reminders.
+- [Returns](https://guide.saleswim.com/store/sales/05-returns/): Customers' returns, from the request to the refund.
+- [A return](https://guide.saleswim.com/store/sales/06-return/): Approve or reject a return, receive and inspect the items, and refund.
+- [Returns settings](https://guide.saleswim.com/store/sales/07-return-settings/): How long customers can return, the reasons they choose, who pays, and where returns go.
+- [Warranty claims](https://guide.saleswim.com/store/sales/08-warranty-claims/): The customers' warranty claims, from the request to the repair, replacement or refund.
+- [A warranty claim](https://guide.saleswim.com/store/sales/09-warranty-claim/): Approve or reject a claim, mark the product received, and resolve it.
+- [Registered products](https://guide.saleswim.com/store/sales/10-registered-products/): Every product under warranty, registering one by hand, and opening a claim for a customer.
+- [General](https://guide.saleswim.com/store/settings/01-general/): Your business name and the contact details shoppers and your team use.
+- [Regional](https://guide.saleswim.com/store/settings/02-regional/): Language and formats, time zone, the store's currency, and units.
+- [Storefront](https://guide.saleswim.com/store/settings/03-storefront/): Open your online shop, or close it for maintenance with a message.
+- [Locations](https://guide.saleswim.com/store/settings/04-locations/): Your offices, shops, warehouses and pick-up points, and which of them hold stock.
+- [Currencies](https://guide.saleswim.com/store/settings/05-currencies/): Let shoppers see prices and pay in other currencies, with automatic or fixed rates.
+- [Languages](https://guide.saleswim.com/store/settings/06-languages/): Offer your storefront in more languages, and change any of its text.
+- [Security](https://guide.saleswim.com/store/settings/07-security/): Who must use two-step login, and how long the audit log is kept.
+- [History](https://guide.saleswim.com/store/settings/08-history/): Every change to your store's settings, design, pages and menus, with who made it.
+- [Audit log](https://guide.saleswim.com/store/settings/09-audit/): A record of who did what in your store admin: sign-ins, views and changes.
+- [Notifications](https://guide.saleswim.com/store/settings/10-notifications/): Where store-admin emails go, text and WhatsApp messages, quiet hours and digests.
+- [Store admins](https://guide.saleswim.com/store/settings/11-staff/): Invite your team to the store admin, give each person a role, and disable access.
+- [Roles](https://guide.saleswim.com/store/settings/12-roles/): Decide what each kind of store admin may see and do.
+- [Integrations](https://guide.saleswim.com/store/settings/13-integrations/): Connect your own services, such as your mail server, file storage, payments, maps, analytics, the AI provider and SMS.
+- [The store email (SMTP)](https://guide.saleswim.com/store/settings/14-integration/): Send your store's emails through your own mail server, and test it.
+- [Stores](https://guide.saleswim.com/store/settings/15-stores/): Run several storefronts from one admin, each with its own domains, name, design and menus.
+- [Mailchimp](https://guide.saleswim.com/store/settings/16-mailchimp/): Send your subscribers, products, carts and orders to your Mailchimp audience.
+- [Shipping carriers](https://guide.saleswim.com/store/settings/17-shipping-carriers/): Live courier rates, labels and tracking with your own Shiprocket or EasyPost account.
+- [Bins and zones](https://guide.saleswim.com/store/warehouse/01-bins/): Switch bins on for a warehouse, lay out its zones and bins, and see the stock in each bin.
+- [Pick lists](https://guide.saleswim.com/store/warehouse/02-pick-lists/): The orders waiting to be picked at a warehouse, and the lists that send pickers round the shelves.
+- [Warehouse dashboard](https://guide.saleswim.com/store/warehouse/03-warehouse-dashboard/): The day's work at a warehouse at a glance, and the picking and expiry settings.
+- [Lots and serials](https://guide.saleswim.com/store/warehouse/04-lots/): Find a lot or a serial number, see where it went, and keep an eye on stock about to expire.
+- [The warehouse screens](https://guide.saleswim.com/store/warehouse/05-warehouse-screens/): The full-screen warehouse app for phones and handheld scanners, and how scanning works.
+- [Pick and pack](https://guide.saleswim.com/store/warehouse/06-pick-and-pack/): Pick a list bin by bin, then check each order's items and ship it, on a phone or scanner.
+- [Putaway and moves](https://guide.saleswim.com/store/warehouse/07-putaway-and-move/): Put new stock away into bins, move stock between bins, and refill pick bins.
+- [Counts and lookups](https://guide.saleswim.com/store/warehouse/08-count-and-look-up/): Count stock bin by bin on a phone, and look up what is in a bin or where a product is.
+
+## Help
+
+- [Questions and problems](https://guide.saleswim.com/help/faq/): Answers to common questions, and what to do when something doesn't work.
+- [Glossary](https://guide.saleswim.com/help/glossary/): The words used in Enroll, the eCommerce Store and this guide.
+- [What's new](https://guide.saleswim.com/help/whats-new/): What each version of this guide covers, newest first.

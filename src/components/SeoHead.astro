@@ -1,0 +1,100 @@
+---
+/**
+ * CG-I: Starlight's <head> (kept as it is), plus:
+ * - the share picture (og:image and twitter:image, public/og-image.png);
+ * - JSON-LD on every page: the WebSite, the WebPage and its BreadcrumbList (Home → the section's
+ *   own page, when it has one → this page); FAQPage on the FAQ, HowTo on "Get started".
+ * Replaces Starlight's Head in astro.config.mjs (components.Head).
+ */
+import Default from '@astrojs/starlight/components/Head.astro';
+import { getCollection } from 'astro:content';
+
+const SITE = (Astro.site?.href ?? 'https://guide.saleswim.com/').replace(/\/$/, '');
+const route = Astro.locals.starlightRoute;
+const id = route.id; // '' for the home page, 'store/catalog/02-product' for a page
+const { title, description } = route.entry.data;
+const url = id === '' ? `${SITE}/` : `${SITE}/${id}/`;
+const SITE_NAME = 'eCommerce Guide';
+const image = `${SITE}/og-image.png`;
+
+/** Plain text from a bit of Markdown: no links, emphasis, code marks or HTML. */
+const plain = (md: string) => md
+	.replace(/<[^>]+>/g, ' ')
+	.replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
+	.replace(/[*_`]+/g, '')
+	.replace(/^\s*(?:\d+\.|[-*])\s+/gm, '')
+	.replace(/\s+/g, ' ')
+	.trim();
+
+// Breadcrumbs: Home, then each parent path that has its own page (for example /store/), then this page.
+const pages = await getCollection('docs');
+const titles = new Map(pages.map((p) => [p.id === 'index' ? '' : p.id.replace(/\/index$/, ''), p.data.title]));
+const crumbs: { name: string; url: string }[] = [{ name: 'Home', url: `${SITE}/` }];
+if (id !== '') {
+	const parts = id.split('/');
+	for (let i = 1; i < parts.length; i++) {
+		const path = parts.slice(0, i).join('/');
+		const name = titles.get(path);
+		if (name) crumbs.push({ name, url: `${SITE}/${path}/` });
+	}
+	crumbs.push({ name: title, url });
+}
+
+const graph: Record<string, unknown>[] = [
+	{
+		'@type': 'WebSite',
+		'@id': `${SITE}/#website`,
+		url: `${SITE}/`,
+		name: SITE_NAME,
+		description: 'How to open and run your online store with Enroll and the eCommerce Store, step by step, with every screen explained.',
+		inLanguage: 'en',
+	},
+	{
+		'@type': 'WebPage',
+		'@id': `${url}#webpage`,
+		url,
+		name: title,
+		...(description ? { description } : {}),
+		isPartOf: { '@id': `${SITE}/#website` },
+		inLanguage: 'en',
+		primaryImageOfPage: { '@type': 'ImageObject', url: image },
+		breadcrumb: { '@id': `${url}#breadcrumb` },
+	},
+	{
+		'@type': 'BreadcrumbList',
+		'@id': `${url}#breadcrumb`,
+		itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: c.url })),
+	},
+];
+
+const body = route.entry.body ?? '';
+
+// The FAQ: each "### question" and the text under it, up to the next heading.
+if (id === 'help/faq') {
+	const questions = [...body.matchAll(/^###\s+(.+)\n([\s\S]*?)(?=^#{2,3}\s|(?![\s\S]))/gm)]
+		.map(([, q, a]) => ({ q: plain(q).replace(/^"|"$/g, ''), a: plain(a) }))
+		.filter((x) => x.q && x.a);
+	graph.push({
+		'@type': 'FAQPage',
+		'@id': `${url}#faq`,
+		mainEntity: questions.map((x) => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.a } })),
+	});
+}
+
+// "Get started": its numbered steps ("1. ### 1. Sign up" and the lines under each).
+if (id === 'get-started') {
+	const steps = [...body.matchAll(/^\d+\.\s+###\s+\d+\.\s+(.+)\n([\s\S]*?)(?=^\d+\.\s+###|^<\/Steps>)/gm)]
+		.map(([, name, text], i) => ({ '@type': 'HowToStep', position: i + 1, name: plain(name), text: plain(text), url: `${url}#${i + 1}-${plain(name).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}` }));
+	graph.push({ '@type': 'HowTo', '@id': `${url}#howto`, name: title, ...(description ? { description } : {}), step: steps });
+}
+
+const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c');
+---
+
+<Default />
+<meta property="og:image" content={image} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="eCommerce Guide: start selling online, step by step." />
+<meta name="twitter:image" content={image} />
+<script type="application/ld+json" set:html={jsonLd} />
