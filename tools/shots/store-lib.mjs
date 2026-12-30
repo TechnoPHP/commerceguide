@@ -108,6 +108,10 @@ async function setPasswordAt(page, link, password, before = null) {
  * afterwards through a password reset. Returns the signed-in page.
  */
 export async function signInOwner(page, hooks = {}) {
+	// Store app CR-51: the owner's store admin password is their Enroll password (the demo password),
+	// so a store made by Enroll lets the owner in with it; no email is needed. Tried first, unless hooks
+	// ask for the invitation or reset screens.
+	if (!hooks.invitation && !hooks.invited && !hooks.reset && await tryPassword(page, demo.password)) return page;
 	const password = oneRunPassword();
 	let ready = false;
 	const invitation = latestLink('accept-invitation');
@@ -133,6 +137,21 @@ export async function signInOwner(page, hooks = {}) {
 	await page.waitForURL((u) => !/\/admin\/(login|two-step)/.test(u.pathname), { timeout: 15000 });
 	await page.waitForLoadState('networkidle');
 	return page;
+}
+
+/** Signs in with this password; true when the store admin opened. */
+async function tryPassword(page, password) {
+	await page.goto(`${STORE}/admin/login`, { waitUntil: 'networkidle' });
+	await page.locator('input[type=email]').fill(OWNER);
+	await page.locator('input[type=password]').fill(password);
+	await page.locator('form button[type=submit]').click();
+	try {
+		await page.waitForURL((u) => !/\/admin\/(login|two-step)/.test(u.pathname), { timeout: 8000 });
+	} catch {
+		return false;
+	}
+	await page.waitForLoadState('networkidle');
+	return true;
 }
 
 /** Waits until a screen has loaded: no loading placeholders left, no requests running. */

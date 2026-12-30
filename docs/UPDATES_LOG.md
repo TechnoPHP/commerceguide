@@ -2,6 +2,22 @@
 
 The guide pages and pictures changed because a screen in Enroll or the store app changed, newest first.
 
+## 2026-12-30 — the demo store remade; three more pictures
+
+- **Demo store remade** (the local wipe had removed it): *Demo Home & Living*, Furniture Store, Growth yearly, store `5e8c8f193a8c401ab97ce5393dacd53a`, `demohome-my9z197k.shopify.local`, owner `asha.owner+my9z197k@example.com`.
+  - Local Enroll's S3 setting pointed at the test bucket `enroll-guide-test-cefb87` for the creation, then **set back to `vacdobucket`**.
+  - Created with `NO_PICTURES=1 npm run shots:enroll-staff -- --create-store --addons-only` (new `NO_PICTURES` switch: the team's pictures are not changed). The first run created the store and stopped at the add-ons; a second run stopped at Step 4 (the subdomain was taken) and created nothing.
+  - Edit store → Modules picture taken **before** the add-ons, so it shows **Add with Catalog**. Then every add-on was given with `--addons-only` (the list now has all 18) and sent to the store app with `bin/cake registry resync --store …`: 21 modules.
+- **Pictures retaken:**
+  - `enroll/account-store-edit-modules.png`: **Add with Catalog** on Cart and checkout (new marker 5; the page lists it). Markers 3 and 5 use the `{words}` form.
+  - `enroll/account-store.png`: the three rows of two boxes, one marker per box (9, as the page lists). The page's "picture shows the page before this change" note is removed.
+  - `store/home-modules.png`: **Needs Inventory and warehouses.** on Warehouse bins.
+- **Store sign-in for the scripts:** `store-lib.mjs` first signs in with the demo password, which is the owner's Enroll password (store app CR-51). A new store sends no email without its own SMTP, so the old invitation / reset-email way no longer works for a new store.
+- **Not retaken:**
+  - `store/home-dashboard.png`: needs the demo data, and `bin/cake demo seed` stops: it adds USD as a second currency, and the local Enroll lets stores use only INR (and only English).
+  - `store/settings-languages.png`: for the same reason the screen shows no language list (no Hindi). A picture taken on the way is **not committed**.
+  - The essential-settings notice (CR-51) now shows at the top of the store app pictures of this new store, as it does for every store without email, payment and business details.
+
 ## 2026-12-30 — pictures retaken after the last two days' Enroll changes
 
 - **Checked:** every owner-facing Enroll change of 29–30 December (CR-42, 47, 48, 49, 51, 52, 53, 55) already had its text in the guide. Team-only changes (CR-37, 38, 40, 41, 44, 45, 54) are not in the guide.

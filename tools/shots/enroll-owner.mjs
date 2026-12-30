@@ -119,11 +119,13 @@ try {
 		const s = store.replace(/\/$/, '');
 		if (all) {
 			await open(page, s);
-			await shot(page, 'account-store.png', ['.page-actions .btn-secondary', '.page-actions .btn-primary@right', '.flex.flex-gap-sm.mb-3', '.two-col .card', '.two-col .card:nth-child(2)', '.admin-content > .card:last-child .card-header']);
+			await shot(page, 'account-store.png', ['.page-actions .btn-secondary', '.page-actions .btn-primary@right', '.flex.flex-gap-sm.mb-3',
+				// Store app CR-48, CR-52, CR-53: three rows of two boxes, one marker on each box's title.
+				'.store-about .card-header', '.store-charges .card-header@right', '.store-owner .card-header', '.store-modules .card-header@right', '.store-first-payment .card-header', '.store-invoices .card-header@right']);
 			await open(page, `${s}/edit`);
 			await shot(page, 'account-store-edit-details.png', ['.tab-link[data-tab=details]', '#name', 'input[name=email]', '#tab-details .btn-primary@corner']);
 			await page.click('.tab-link[data-tab=modules]');
-			await shot(page, 'account-store-edit-modules.png', ['.tab-link[data-tab=modules]@right', '#tab-modules .eyebrow', '#tab-modules .eyebrow:nth-of-type(2)', '#tab-modules form button@right']);
+			await shot(page, 'account-store-edit-modules.png', ['.tab-link[data-tab=modules]@right', '#tab-modules .eyebrow', '#tab-modules .eyebrow{Add-ons}', '#tab-modules form button@right', '#tab-modules button{Add with}@right']);
 			await open(page, `${s}/billing`);
 			await shot(page, 'account-store-billing.png', ['.card.mb-3 .card-body@corner', '.billing-toggle', '.plan-card.is-selected', '#billingPlanForm > button.btn-primary@corner', '.card.mb-3 .btn-secondary@right']);
 			await open(page, `${s}/pay`);

@@ -6,6 +6,7 @@
 //   npm run shots:enroll-staff -- --review-only      the staff review picture only: the create steps up to Review, never confirmed
 //   npm run shots:enroll-staff -- --addons           give the demo store its add-ons first (CR-09, CG-D), then the pictures
 //   npm run shots:enroll-staff -- --addons-only      the add-ons only, no pictures
+//   NO_PICTURES=1 npm run shots:enroll-staff -- --create-store --addons-only   remake the demo store and its add-ons, no pictures
 //   ONLY=staff-modules npm run shots:enroll-staff    only the list and form pictures whose name contains the text (CR-39)
 //   ONLY=staff-edit-basic npm run shots:enroll-staff only that Edit store tab's picture (CR-42); any staff-edit-<tab> works
 //
@@ -44,7 +45,9 @@ if (!owner) throw new Error('No demo owner found: run `npm run shots:enroll` fir
 const run = owner.match(/\+([a-z0-9]+)@/)?.[1] ?? 'demo';
 const runSubdomain = `demohome-${run}`;
 const swaps = [[owner, demo.email], [runSubdomain, demo.subdomain], [staff.email, 'guide.staff@example.com']];
-const shot = (page, name, marks = [], clip = null) => take(page, OUT, name, EXPLORE ? [] : marks, { clip: EXPLORE ? null : clip, swaps });
+// NO_PICTURES=1: save no pictures (to remake the demo store without changing the team's pictures).
+const shot = (page, name, marks = [], clip = null) => (process.env.NO_PICTURES ? Promise.resolve()
+	: take(page, OUT, name, EXPLORE ? [] : marks, { clip: EXPLORE ? null : clip, swaps }));
 const ONLY = process.env.ONLY || '';
 const open = (page, path) => page.goto(`${BASE}${path}`, { waitUntil: 'networkidle' });
 
@@ -141,7 +144,10 @@ try {
 		let added = 0;
 		for (const name of ['Inventory and warehouses', 'Point of sale', 'Procurement and suppliers',
 			// CG-E2 (CG-E Q1 (a)): the six add-ons the demo store didn't have.
-			'Warehouse bins', 'Warranty', 'Integrations hub', 'Several stores', 'Email marketing', 'Shipping carriers']) {
+			'Warehouse bins', 'Warranty', 'Integrations hub', 'Several stores', 'Email marketing', 'Shipping carriers',
+			// 2026-12-30: the rest, so the remade demo store has every module (Furniture includes only the three core ones).
+			'Catalog', 'Pricing', 'Discounts and coupons', 'Customers and B2B', 'Tax', 'Promotions and campaigns', 'Cart and checkout',
+			'SEO, AI and answers', 'RAG Chatbot']) {
 			const box = page.locator('.tab-panel.is-active label').filter({ hasText: new RegExp(`^\\s*${name}\\s*$`) }).locator('input.module-check');
 			if (!(await box.count())) throw new Error(`No module "${name}" on the Modules tab.`);
 			if (!(await box.isChecked())) { await box.check(); added++; }
