@@ -275,7 +275,7 @@ const tasks = [
 		text-decoration: none;
 	}
 	.cg-card p {
-		font-size: var(--sl-text-sm);
+		font-size: var(--sl-text-base);
 	}
 	.cg-card--link {
 		transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
@@ -325,7 +325,7 @@ const tasks = [
 		border-radius: 1rem;
 		background: var(--cg-card-bg);
 		color: var(--sl-color-gray-2);
-		font-size: var(--sl-text-sm);
+		font-size: var(--sl-text-base);
 		line-height: 1.55;
 	}
 	.cg-step__num {
@@ -410,12 +410,13 @@ const tasks = [
 		display: flex;
 		flex-direction: column;
 		gap: 0.2rem;
-		font-size: var(--sl-text-sm);
+		font-size: var(--sl-text-base);
 		line-height: 1.5;
 		color: var(--sl-color-gray-2);
 	}
 	.cg-ready__list strong {
 		color: var(--sl-color-white);
+		font-size: var(--sl-text-sm); /* the item's title keeps its size */
 	}
 	.cg-tick {
 		display: inline-grid;
@@ -495,7 +496,7 @@ const tasks = [
 		background: var(--cg-card-bg);
 		color: var(--sl-color-gray-2);
 		text-decoration: none;
-		font-size: var(--sl-text-sm);
+		font-size: var(--sl-text-base);
 		transition: border-color 0.15s ease;
 	}
 	.cg-role:hover {
@@ -580,7 +581,7 @@ const tasks = [
 	.cg-help__tip {
 		padding-top: 0.75rem;
 		border-top: 1px solid var(--cg-border);
-		font-size: var(--sl-text-sm);
+		font-size: var(--sl-text-base);
 	}
 	.cg-help__tip strong {
 		color: var(--sl-color-white);
