@@ -2,6 +2,12 @@
 
 The guide pages and pictures changed because a screen in Enroll or the store app changed, newest first.
 
+## 2026-12-30 — the store owner's details on the store page (store app CR-52)
+
+- **Page:** [A store](../src/content/docs/enroll/account/04-store.mdx): the new Store owner box (name, email, phone, how you sign in, Owner since, Store contact email, Change in Settings).
+- **Picture:** `enroll/account-store.png` not retaken yet (the page already notes it). It waits for the guide's scripts.
+- **What's new:** not added. No owner task changes.
+
 ## 2026-12-29 — the owner's Enroll password opens the store admin; store email only through the store's own SMTP (store app CR-51)
 
 - **Pages:**
