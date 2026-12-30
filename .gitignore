@@ -1,5 +1,4 @@
-# build output
-dist/
+# build output: dist/ is committed so production serves it after git pull (no Node there)
 # generated types
 .astro/
 
