@@ -14,7 +14,7 @@ The guide pages and pictures changed because a screen in Enroll or the store app
 
 ## 2026-12-30 — top bar title and shipping the built site
 
-- The top bar and browser tab now read **CBfyCommerce Guide** (`astro.config.mjs`), commit `5b25a88`.
+- The top bar and browser tab now read **eCommerce Guide** (`astro.config.mjs`). First renamed CBfyCommerce Guide (`5b25a88`), then eCommerce Guide the same day.
 - `dist/` is committed (`b79d8f8`): production's document root is `commerceguide/dist` and `git pull` updates it, with no build on the server. Every guide commit includes a fresh `npm run build`.
 
 ## 2026-12-30 — the store page in three rows of two boxes (store app CR-53)

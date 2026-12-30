@@ -7,7 +7,7 @@ import starlight from '@astrojs/starlight';
 export default defineConfig({
 	integrations: [
 		starlight({
-			title: 'CBfyCommerce Guide',
+			title: 'eCommerce Guide',
 			description: 'How to sign up with Enroll and run your eCommerce Store: every screen, with examples.',
 			logo: { src: './src/assets/logo.svg' },
 			favicon: '/favicon.svg',
