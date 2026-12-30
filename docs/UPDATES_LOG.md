@@ -2,6 +2,21 @@
 
 The guide pages and pictures changed because a screen in Enroll or the store app changed, newest first.
 
+## 2026-12-30 — modules that need another module (store app CR-55)
+
+- **Pages:**
+  - [Step 3 · Configure your store](../src/content/docs/enroll/sign-up/05-store-setup.mdx): the "Needs …" line on add-on cards, the notes when one is added or removed with another, and the two messages;
+  - [Edit a store and its add-ons](../src/content/docs/enroll/account/05-edit-store.mdx): **Add with …**, the "Remove both?" question, "Stops working on …", Keep it keeping both, and the caution with both pairs;
+  - [Plan and modules](../src/content/docs/store/home/02-modules.mdx): **Needs …**, **Off: needs …** and the screen's explanation.
+- **Pictures:** not retaken (`enroll/signup-05-store-setup.png`, `enroll/account-store-edit-modules.png`, `store/home-modules.png`). They wait for the guide's scripts.
+- **What's new:** version 1.5.
+- Team pages not changed (the guide covers owners).
+
+## 2026-12-30 — top bar title and shipping the built site
+
+- The top bar and browser tab now read **CBfyCommerce Guide** (`astro.config.mjs`), commit `5b25a88`.
+- `dist/` is committed (`b79d8f8`): production's document root is `commerceguide/dist` and `git pull` updates it, with no build on the server. Every guide commit includes a fresh `npm run build`.
+
 ## 2026-12-30 — the store page in three rows of two boxes (store app CR-53)
 
 - **Page:** [A store](../src/content/docs/enroll/account/04-store.mdx): no text change. The callouts already list the boxes in their new order (Store owner after What you pay, then Modules).
