@@ -3,6 +3,8 @@
 //   npm run shots:enroll-owner      (ENROLL_URL defaults to http://enrollnow.local)
 //   ONLY=sign-in npm run shots:enroll-owner   (just the sign-in picture, filled in; nobody signs in)
 //   ONLY=progress npm run shots:enroll-owner  (just Step 7 and Setup progress; signs in, sends no codes)
+//   ONLY=pick PICTURES=account-store,account-store-edit-modules npm run shots:enroll-owner
+//                                             (just these pictures, exact names; signs in, sends no codes)
 //
 // - Signs in as the newest demo owner that `npm run shots:enroll` created (asha.owner+<run>@example.com,
 //   the demo password), or as OWNER_EMAIL if it is set. Every picture shows asha.owner@example.com.
@@ -24,7 +26,12 @@ const password = process.env.OWNER_PASSWORD || demo.password;
 const run = owner.match(/\+([a-z0-9]+)@/)?.[1];
 const swaps = [[owner, demo.email], ...(run ? [[`demohome-${run}`, demo.subdomain]] : [])];
 
-const shot = (page, name, marks = [], clip = null) => take(page, OUT, name, marks, { clip, swaps });
+// PICTURES=account-store,account-store-edit-modules: save only the pictures whose name contains one of these
+// (with any ONLY value, so no codes are emailed). The others are walked past but not saved.
+const pictures = (process.env.PICTURES ?? '').split(',').filter(Boolean);
+const shot = (page, name, marks = [], clip = null) => (pictures.length && !pictures.some((p) => name === `${p}.png`)
+	? Promise.resolve()
+	: take(page, OUT, name, marks, { clip, swaps }));
 const open = (page, path) => page.goto(`${BASE}${path}`, { waitUntil: 'networkidle' });
 
 const browser = await chromium.launch();

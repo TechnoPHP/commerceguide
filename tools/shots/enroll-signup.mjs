@@ -2,6 +2,7 @@
 //
 //   npm run shots:enroll            (ENROLL_URL defaults to http://enrollnow.local)
 //   ONLY=account npm run shots:enroll   (just Create your account, filled in; nothing is sent)
+//   ONLY=store-setup npm run shots:enroll   (store app CR-43: signs up as usual, takes only Step 3, stops there)
 //
 // - Signs up a demo owner ("Asha Demo") with a new example.com address each run, reads the
 //   verification code from the local Enroll log, then walks steps 1–6 with demo answers.
@@ -22,7 +23,10 @@ const demo = { ...base, runEmail: `asha.owner+${run}@example.com`, runSubdomain:
 const swaps = [[demo.runEmail, demo.email], [demo.runSubdomain, demo.subdomain]];
 
 /** A picture with this run's address and subdomain shown as the guide's example values. */
-const shot = (page, name, marks = [], clip = null) => take(page, OUT, name, marks, { clip, swaps });
+const ONLY = process.env.ONLY || '';
+const shot = (page, name, marks = [], clip = null) => (ONLY && ONLY !== 'account' && !name.includes(ONLY)
+	? Promise.resolve()
+	: take(page, OUT, name, marks, { clip, swaps }));
 
 const browser = await chromium.launch();
 const page = await (await browser.newContext({ viewport: { width: 1440, height: 900 } })).newPage();
@@ -72,11 +76,16 @@ try {
 	// Step 3 · Store setup: name, email and the first add-on.
 	await page.fill('#store_name', demo.store);
 	await page.fill('#store_email', demo.storeEmail);
-	for (const name of ['Inventory and warehouses', 'Point of sale']) {
+	// Store app CR-55: Cart and checkout needs Catalog, so ticking it ticks Catalog too, with a note.
+	for (const name of ['Inventory and warehouses', 'Point of sale', 'Cart and checkout']) {
 		const card = page.locator(`label.option-card:has(input[name="modules[]"]):has-text("${name}")`);
 		if (await card.count()) await card.first().click();
 	}
-	await shot(page, 'signup-05-store-setup.png', ['#store_name', '#store_email', 'div.option-card.is-selected', 'label.option-card:has(input[name="modules[]"])']);
+	await shot(page, 'signup-05-store-setup.png', ['#store_name', '#store_email', 'div.option-card.is-selected', 'label.option-card:has(input[name="modules[]"])', '.addon-needs@right', '#addon_needs_note@corner']);
+	if (ONLY === 'store-setup') {
+		await browser.close();
+		process.exit(0);
+	}
 	await next(page);
 
 	// Step 4 · Domain: the free subdomain.

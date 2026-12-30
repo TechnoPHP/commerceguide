@@ -2,6 +2,13 @@
 
 The guide pages and pictures changed because a screen in Enroll or the store app changed, newest first.
 
+## 2026-12-30 — pictures retaken after the last two days' Enroll changes
+
+- **Checked:** every owner-facing Enroll change of 29–30 December (CR-42, 47, 48, 49, 51, 52, 53, 55) already had its text in the guide. Team-only changes (CR-37, 38, 40, 41, 44, 45, 54) are not in the guide.
+- **Picture:** `enroll/signup-05-store-setup.png` retaken from the local Enroll with `ONLY=store-setup npm run shots:enroll`. The script now also ticks **Cart and checkout**, so the picture shows its **Needs Catalog** line (marker 5) and the note "Catalog was added too: Cart and checkout needs it." (marker 6). The page lists the two new markers.
+- **New script option:** `ONLY=pick PICTURES=account-store,account-store-edit-modules npm run shots:enroll-owner` saves only the named pictures and emails no codes.
+- **Not retaken yet:** `enroll/account-store.png`, `enroll/account-store-edit-modules.png`, `store/home-modules.png`, `store/home-dashboard.png` and `store/settings-languages.png`. They need the demo owner's store (`demohome-…`), which the local wipe removed: local Enroll and the store app hold only the store "signature".
+
 ## 2026-12-30 — modules that need another module (store app CR-55)
 
 - **Pages:**
