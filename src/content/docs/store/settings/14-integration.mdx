@@ -13,7 +13,7 @@ import { Aside } from '@astrojs/starlight/components';
 
 ## What this screen is for
 
-Every integration has a page like this one: its fields, **Save**, and often **Test the connection**. This is the store email. With it, admin invitations, password resets and customer emails go out from your own mail server and address. Until it is enabled and its last test passed, they go through the platform's mail server.
+Every integration has a page like this one: its fields, **Save**, and often **Test the connection**. This is the store email. With it, admin invitations, password resets and customer emails go out from your own mail server and address. Until it is enabled and its last test passed, **your store sends no email at all**: no order emails, password resets or staff invitations. That's why the dashboard lists it as **Required**.
 
 <Shot src="store/settings-integration.png" alt="Settings, Integrations, Email (SMTP), Not set up: send all store emails through your own mail server, used only when enabled and the last connection test passed. Fields: Enabled (not ticked), SMTP host, Port 587, Encryption STARTTLS, Username, From name, From email, Reply-to email, Password (Password is not set), and Save. Test the connection: not tested since the last change, Also send a test email to (optional), and Test connection." caption="The store email (SMTP)." />
 
@@ -48,7 +48,7 @@ Every integration has a page like this one: its fields, **Save**, and often **Te
 ## Good to know
 
 <Aside type="caution">
-Any change to the settings needs a new test. Until it passes, the store goes back to the platform's mail server.
+Any change to the settings needs a new test. Until it passes, the store sends no email.
 </Aside>
 
 - Many mail providers need an app password rather than your normal sign-in password.

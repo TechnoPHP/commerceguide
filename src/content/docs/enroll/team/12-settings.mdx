@@ -43,7 +43,7 @@ The platform tabs change how every store works. Saved secrets (passwords, keys, 
 | Tab | What it sets |
 |---|---|
 | Cache | Native file cache (the default) or Redis. If Redis can't be reached, Enroll goes back to the file cache by itself. |
-| Mail | Log only (the default) or SMTP: host, port, encryption, user, password, from address and name. It can send a test, and it is also used by stores that have no mail server of their own. |
+| Mail | Log only (the default) or SMTP: host, port, encryption, user, password, from address and name. It can send a test. Enroll's own emails only: stores send with their own mail server (Store → Settings → Integrations → SMTP). |
 | Razorpay | The key ID, key secret and webhook secret used at checkout. |
 | AWS S3 | Where files are kept: access key, secret, region, bucket and an optional CDN address. |
 | Cloudflare | How store addresses (DNS records) are made: through the API or an MCP server. |

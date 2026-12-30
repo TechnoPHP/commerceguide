@@ -13,7 +13,7 @@ import { Aside } from '@astrojs/starlight/components';
 
 ## What this screen is for
 
-Nobody chooses a store admin password for you. When your store is created, you (the owner) get an **invitation email**. Staff get one when you [invite them](/store/settings/11-staff/). Its link opens this screen, where you choose your password.
+Nobody chooses a store admin password for you. Staff get an **invitation email** when the owner [invites them](/store/settings/11-staff/). Its link opens this screen, where you choose your password. The store's owner gets no invitation: they [sign in](/store/getting-in/01-sign-in/) with their Enroll email and password.
 
 <Shot src="store/store-accept-invitation.png" alt="Set up your store admin account: Your name (optional), New password and Repeat the new password fields, and a Save password button." caption="Set up your store admin account." />
 
@@ -39,18 +39,19 @@ Nobody chooses a store admin password for you. When your store is created, you (
 
 ## Example record
 
-> When Demo Home & Living was created, Asha got an invitation for `asha.owner@example.com`. She entered *Asha Demo* and a password, and her account became **active** with the role *Super Admin (Owner)*.
+> Asha invited her colleague Ravi to Demo Home & Living. Ravi opened the invitation sent to `ravi.staff@example.com`, entered *Ravi* and a password, and his account became **active** with the role Asha gave him.
 
 ## Where it is useful
 
-- **The store's first day:** the owner's way in.
 - **A new member of staff:** each person accepts their own invitation, so nobody shares a password.
 
 ## Good to know
 
 <Aside type="caution">
-An invitation link works **once** and for **72 hours**. If it has run out, ask the store's owner to select **Resend invitation** next to your name in [Store admins](/store/settings/11-staff/). If you're the owner, use [Forgot your password](/store/getting-in/02-forgot-password/).
+An invitation link works **once** and for **72 hours**. If it has run out, ask the store's owner to select **Resend invitation** next to your name in [Store admins](/store/settings/11-staff/).
 </Aside>
+
+- Your store sends invitation emails only once [its own email (SMTP)](/store/settings/14-integration/) is set up and tested. Until then, Store admins says the email couldn't be sent.
 
 - Until you accept it, Store admins shows you as **invited**.
 

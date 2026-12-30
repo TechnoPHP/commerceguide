@@ -2,6 +2,20 @@
 
 The guide pages and pictures changed because a screen in Enroll or the store app changed, newest first.
 
+## 2026-12-29 — the owner's Enroll password opens the store admin; store email only through the store's own SMTP (store app CR-51)
+
+- **Pages:**
+  - [Sign in to the store admin](../src/content/docs/store/getting-in/01-sign-in.mdx): the owner's email and password are their Enroll ones; Good to know on changing it;
+  - [Accept your invitation](../src/content/docs/store/getting-in/03-accept-invitation.mdx): for staff only now; new example (Ravi); invitations need the store email;
+  - [Forgot your password](../src/content/docs/store/getting-in/02-forgot-password.mdx) and [Change your password](../src/content/docs/store/getting-in/05-change-password.mdx): no email without the store's own SMTP; the owner's first sign-in;
+  - [Dashboard](../src/content/docs/store/home/01-dashboard.mdx): the checklist in Required, Recommended and Optional with reasons, and the notice on every page;
+  - [Integrations](../src/content/docs/store/settings/13-integrations.mdx) and [The store email](../src/content/docs/store/settings/14-integration.mdx): without it the store sends no email;
+  - [FAQ](../src/content/docs/help/faq.mdx): "Which password do I use for the store admin?", and the email answers;
+  - [A store](../src/content/docs/enroll/account/04-store.mdx): the Store admin line in About this store; the "Accept the invitation" message.
+  - Team page [Settings](../src/content/docs/enroll/team/12-settings.mdx): the Mail row no longer says stores use it (factual fix).
+- **Pictures:** not retaken. `store/home-dashboard.png` shows the old ungrouped checklist and no notice; `enroll/account-store.png` lacks the Store admin line; `store/store-accept-invitation*.png` are unchanged screens. They wait for the guide's scripts.
+- **What's new:** added to version 1.4.
+
 ## 2026-12-29 — Hindi the only Indian regional language (store app CR-49)
 
 - **Page:** [Languages](../src/content/docs/store/settings/06-languages.mdx): alt text no longer counts the languages; Good to know lists the 11 a store can offer.
