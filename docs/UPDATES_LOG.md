@@ -2,6 +2,12 @@
 
 The guide pages and pictures changed because a screen in Enroll or the store app changed, newest first.
 
+## 2026-12-30 — the store page in three rows of two boxes (store app CR-53)
+
+- **Page:** [A store](../src/content/docs/enroll/account/04-store.mdx): no text change. The callouts already list the boxes in their new order (Store owner after What you pay, then Modules).
+- **Picture:** `enroll/account-store.png` not retaken (the page already notes it).
+- **What's new:** not added.
+
 ## 2026-12-30 — the store owner's details on the store page (store app CR-52)
 
 - **Page:** [A store](../src/content/docs/enroll/account/04-store.mdx): the new Store owner box (name, email, phone, how you sign in, Owner since, Store contact email, Change in Settings).
