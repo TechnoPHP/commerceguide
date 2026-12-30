@@ -2,6 +2,14 @@
 
 The guide pages and pictures changed because a screen in Enroll or the store app changed, newest first.
 
+## 2026-12-30 — the demo store's data; the dashboard picture (store app CR-56)
+
+- **Demo data:** the store app's seed now skips a currency or language the platform doesn't allow (store app CR-56), so `bin/cake demo seed --tenant 5e8c8f193a8c401ab97ce5393dacd53a` filled the remade demo store: 20 products, orders, customers, returns, purchasing, B2B, POS, warehouse and the rest. US dollar and Hindi were skipped: the local Enroll allows the stores only INR and English.
+- **Pictures retaken:**
+  - `store/home-dashboard.png`: the checklist in Required, Recommended and Optional groups, and the essential-settings notice (CR-51), now with one setting left (the store email); the figures come from the seed, all dated today.
+  - `store/home-modules.png` again, after the seed, so its notice matches.
+- **Still not retaken:** `store/settings-languages.png`. Without Hindi allowed by the platform, the screen shows no language list. It needs Hindi allowed in the local Enroll's platform languages.
+
 ## 2026-12-30 — the demo store remade; three more pictures
 
 - **Demo store remade** (the local wipe had removed it): *Demo Home & Living*, Furniture Store, Growth yearly, store `5e8c8f193a8c401ab97ce5393dacd53a`, `demohome-my9z197k.shopify.local`, owner `asha.owner+my9z197k@example.com`.
