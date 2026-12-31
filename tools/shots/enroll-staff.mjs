@@ -94,12 +94,16 @@ try {
 		});
 		await next(page);
 
-		// Step 2 · Furniture Store.
+		// Step 2 · Package (store app CR-59): Online store.
+		await page.locator('label.option-card:has(input[value="online-store"])').click();
+		await next(page);
+
+		// Step 3 · Furniture Store.
 		const furniture = page.locator('label.option-card:has-text("Furniture")');
 		await ((await furniture.count()) ? furniture.first() : page.locator('label.option-card').first()).click();
 		await next(page);
 
-		// Step 3 · Name, email, two add-ons.
+		// Step 4 · Name, email, two add-ons.
 		await page.fill('#store_name', demo.store);
 		await page.fill('#store_email', demo.storeEmail);
 		for (const name of ['Inventory and warehouses', 'Point of sale']) {
@@ -108,18 +112,18 @@ try {
 		}
 		await next(page);
 
-		// Step 4 · The free subdomain (unique per run; shown as "demohome").
+		// Step 5 · The free subdomain (unique per run; shown as "demohome").
 		await page.fill('#subdomain_input', runSubdomain);
 		await page.waitForTimeout(800);
 		await next(page);
 
-		// Step 5 · Yearly, the popular plan.
+		// Step 6 · Yearly, the popular plan.
 		await page.click('button[data-cycle=yearly]');
 		const popular = page.locator('label.plan-card:has(.plan-card__ribbon)');
 		await ((await popular.count()) ? popular.first() : page.locator('label.plan-card').first()).click();
 		await next(page);
 
-		// Step 6 · Review: the staff version (no payment), then confirm.
+		// Step 7 · Review: the staff version (no payment), then confirm.
 		if (!(await page.locator('form[action*="confirm-store"]').count())) throw new Error('This is not the staff review (no "Confirm & create store").');
 		await shot(page, 'staff-create-review.png', ['.flash-info', '.details-list li:nth-child(1)', 'form[action*="confirm-store"] button.btn-primary@right']);
 		if (REVIEW_ONLY) {

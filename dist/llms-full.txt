@@ -32,6 +32,7 @@ This page is the short route from nothing to a store that takes orders. Each ste
 2. ### 2. Choose your store and pay
 
    Answer a few questions about your business, then choose:
+   - [what your website will do](/enroll/sign-up/03b-website-package/);
    - [a store type](/enroll/sign-up/04-store-type/);
    - your [store's name and add-ons](/enroll/sign-up/05-store-setup/);
    - [a domain](/enroll/sign-up/06-domain/);
@@ -216,7 +217,7 @@ Enroll is where you sign up, choose your plan and add-ons, pay, and manage your 
 **Enroll** is the front door of the platform. You use it to:
 
 - **sign up** and verify your email;
-- **choose** a store type, add-ons, a domain and a plan;
+- **choose** what your website will do, a store type, add-ons, a domain and a plan;
 - **pay** for your subscription;
 - **follow** your store being created, then manage your stores from your dashboard.
 
@@ -226,6 +227,7 @@ Your day-to-day work (products, orders, customers) happens in the [eCommerce Sto
 
 The sign-up has an account part, then 7 numbered steps. It takes about 10 minutes.
 
+	
 	
 	
 	
@@ -585,7 +587,7 @@ Some modules need another one: **Cart and checkout** needs **Catalog**, and **Wa
 
 - [A store](/enroll/account/04-store/)
 - [Pay an invoice](/enroll/account/07-pay-invoice/)
-- [Step 3 · Configure your store](/enroll/sign-up/05-store-setup/): where you chose your first add-ons.
+- [Step 4 · Configure your store](/enroll/sign-up/05-store-setup/): where you chose your first add-ons.
 
 ---
 
@@ -593,30 +595,44 @@ Some modules need another one: **Cart and checkout** needs **Catalog**, and **Wa
 
 Address: https://guide.saleswim.com/enroll/account/06-store-billing/
 
-Change a store's plan or billing cycle, or cancel its subscription.
+Change a store's package, plan or billing cycle, or cancel its subscription.
 
 Where: Enroll → A store → Billing. Who: Store owners. Time: 2 minutes.
 
 ## What this screen is for
 
-You change the store's **plan**, switch between **monthly** and **yearly** billing, or **cancel** the subscription.
+You change the store's **package** (what the website does) or its **plan**, switch between **monthly** and **yearly** billing, or **cancel** the subscription.
 
-[Picture: Billing for a store: the current plan with a Cancel subscription button, a Monthly / Yearly switch, the plan cards with the current plan marked, and a Change plan button.]
+[Picture: Billing for a store: the current plan with a Cancel subscription button, the Website, Catalog and Online store package cards with the current package marked, a Monthly / Yearly switch, the plan cards with the current plan marked, and a Save package and plan button.]
 
 - Current plan: the plan, billing cycle and status.
+- The Package cards. Yours is marked Current package; select another card to choose it. The plan cards below then show only the plans offered with it.
 - The Monthly / Yearly switch.
 - The plan cards. Your plan is marked Current plan; select another card to choose it.
-- Change plan saves your choice and opens the payment of the new plan.
+- Save package and plan saves your choice. A new plan opens its payment; a new package on the same plan has nothing to pay.
 - Cancel subscription.
+
+## Change your package
+
+The package is what your website does: **Website** (pages and a contact form), **Catalog** (and your products, with no online payments) or **Online store** (and a cart, payments, shipping and orders). See [What will your website do?](/enroll/sign-up/03b-website-package/).
+
+1. Select the package card you want.
+2. Check the plan: if yours isn't offered with the new package, it is no longer selected, so select one of the plans shown.
+3. Select **Save package and plan**. The page says *Your store is now on the Catalog package.* (with your package's name), and lists the modules that changed.
+
+- **A bigger package** switches its modules on in your store at once.
+- **A smaller package:** the modules it doesn't include stay until the end of the period you've paid for, then switch off. Your data is kept, so they come back if you move up again.
+- **Same plan, new package:** nothing to pay. A new plan creates an invoice, as below.
 
 ## Change your plan
 
 1. Choose **Monthly** or **Yearly**.
 2. Select the plan you want.
-3. Select **Change plan**. Enroll creates an invoice for the new plan and takes you to [pay it](/enroll/account/07-pay-invoice/).
+3. Select **Save package and plan**. Enroll creates an invoice for the new plan and takes you to [pay it](/enroll/account/07-pay-invoice/).
 
 | Choice | Example |
 |---|---|
+| Package | Online store |
 | Billing cycle | Yearly |
 | Plan | Growth |
 
@@ -631,14 +647,16 @@ You change the store's **plan**, switch between **monthly** and **yearly** billi
 
 ## Where it is useful
 
-- **Growing:** a bigger plan when you need more.
+- **Growing:** a bigger package when you start selling, or a bigger plan when you need more.
 - **Saving:** yearly billing costs less over the year.
 - **Closing:** cancel and keep the store until the end of the period you paid for.
 
 ## Good to know
 
 Caution:
-Changing the plan **starts a new billing period on that day**, and the new invoice is for the new plan's full price for that period. Any unpaid invoice of the store is closed and replaced by the new one.
+Changing the plan (not only the package) **starts a new billing period on that day**, and the new invoice is for the new plan's full price for that period. Any unpaid invoice of the store is closed and replaced by the new one.
+
+- "The Growth plan is not offered with the Website package." means the plan you chose doesn't fit the package: select one of the plans shown under the package.
 
 ## Related screens
 
@@ -709,7 +727,7 @@ Where: Enroll → My Stores → Status. Who: Store owners with a store being set
 
 ## What this screen is for
 
-It shows the setup of a new store, task by task. It's the same information as [Step 7 · Store created](/enroll/sign-up/09-store-created/), and you can come back to it any time from **My Stores**, or with **View progress** on the store's card on your [dashboard](/enroll/account/02-dashboard/).
+It shows the setup of a new store, task by task. It's the same information as [Step 8 · Store created](/enroll/sign-up/09-store-created/), and you can come back to it any time from **My Stores**, or with **View progress** on the store's card on your [dashboard](/enroll/account/02-dashboard/).
 
 [Picture: Provisioning complete at 100%, All done!: the four setup tasks Database, Assets and CDN, SSL Certificate (Secure connection, HTTPS) and Application Deployment, all Done, the store's details and a Go to store button.]
 
@@ -740,7 +758,7 @@ If a task still shows **Waiting** after 15 minutes, contact [Support](/enroll/ac
 
 ## Related screens
 
-- [Step 7 · Store created](/enroll/sign-up/09-store-created/)
+- [Step 8 · Store created](/enroll/sign-up/09-store-created/)
 - [A store](/enroll/account/04-store/)
 
 ---
@@ -844,7 +862,7 @@ It's how you reach the **Enroll team** when you need help with your account, a p
 | The store's name | Demo Home & Living |
 | The Store ID, for a setup problem | From [Setup progress](/enroll/account/08-provisioning/) |
 | The invoice number, for a payment question | From the store's **Recent invoices** |
-| What happened, and what you expected | "Step 7 has shown Waiting for 30 minutes." |
+| What happened, and what you expected | "Step 8 has shown Waiting for 30 minutes." |
 
 ## Where it is useful
 
@@ -1118,7 +1136,7 @@ A few quick questions about your business, for example what you sell or how big 
 
 [Picture: Step 1, About your business: questions answered by choosing a card or an option from a list.]
 
-- The step you are on. There are 7 steps.
+- The step you are on. There are 8 steps.
 - A question answered by choosing one card: the chosen card shows a tick.
 - Continue saves your answers and opens the next step.
 
@@ -1142,7 +1160,7 @@ Every question needs an answer before **Continue** works. The Enroll team can ch
 
 ## Where it is useful
 
-- **A better starting point:** the store types and add-ons on the next screens are easier to choose with these answers in mind.
+- **A better starting point:** the packages, store types and add-ons on the next screens are easier to choose with these answers in mind.
 - **Talking to the Enroll team:** they see your answers if you ask for help.
 
 ## Good to know
@@ -1152,6 +1170,66 @@ Your answers are saved when you select Continue. If you stop here and sign in la
 ## Related screens
 
 - Previous: [Verify your email](/enroll/sign-up/02-verify-email/)
+- Next: [What will your website do?](/enroll/sign-up/03b-website-package/)
+
+---
+
+# What will your website do?
+
+Address: https://guide.saleswim.com/enroll/sign-up/03b-website-package/
+
+Step 2 — the package, Website, Catalog or Online store, which decides what your site can do.
+
+Where: Enroll → Step 2 · Package (/onboarding/package). Who: Store owners signing up. Time: 1 minute.
+
+## What this screen is for
+
+You choose a **package**: what your website will do. A package decides the **modules** you get, so you pay only for what you use.
+
+- **Website:** pages built with the page builder, menus, a contact form and your design. No products or online payments.
+- **Catalog:** everything in Website, plus your products with pictures, categories, brands and collections. Shoppers contact you about the products, and nobody pays online.
+- **Online store:** everything in Catalog, plus a cart, online payments, shipping and orders. Its modules come from the store type you choose next.
+
+[Picture: Step 2, What will your website do?: three cards, Website, Catalog and Online store, each with a description; Website and Catalog list their included modules and their add-ons, Online store says the modules depend on the store type chosen next, and Online store is ticked.]
+
+- The step you are on.
+- A package card, with its name and what it does.
+- Included: the modules that come with the package.
+- Add-ons: modules you can add for an extra charge, at Step 4.
+- On Online store: The modules depend on your store type, chosen next.
+- Continue saves your choice.
+
+## How to fill it in
+
+| Field | What it is | Example | Required |
+|---|---|---|---|
+| Package | What your website will do | Online store | Yes, one |
+
+1. Read the cards and choose the one that fits what you need **now**.
+2. Select **Continue →**. You go on to [Choose your website type](/enroll/sign-up/04-store-type/).
+
+## Example record
+
+> *Demo Home & Living* sells its furniture online, so Asha chooses **Online store**. A furniture maker who only wants to show its products and take enquiries would choose **Catalog**; a carpenter who only wants a few pages and a contact form, **Website**.
+
+## Where it is useful
+
+- **Paying for what you use:** a site with a few pages doesn't pay for a cart, orders and payments it never uses.
+- **Starting small:** begin with Website or Catalog and move up when you are ready to sell online.
+
+## Good to know
+
+Tip:
+You can change the package later on your store's [billing page](/enroll/account/06-store-billing/). A bigger package switches its modules on at once.
+
+- The package also decides the plans offered at [Step 6](/enroll/sign-up/07-plan/), and the add-ons at [Step 4](/enroll/sign-up/05-store-setup/).
+- A Website site has no product search box, and neither Website nor Catalog has a cart: shoppers get in touch through the contact form.
+- "Please choose what your website will do." means no card was chosen.
+- The Enroll team sets which modules each package has, so yours may differ a little from this page.
+
+## Related screens
+
+- Previous: [About your business](/enroll/sign-up/03-about-your-business/)
 - Next: [Choose your website type](/enroll/sign-up/04-store-type/)
 
 ---
@@ -1160,15 +1238,15 @@ Your answers are saved when you select Continue. If you stop here and sign in la
 
 Address: https://guide.saleswim.com/enroll/sign-up/04-store-type/
 
-Step 2 — the type of store, which decides the modules you start with.
+Step 3 — the type of store. For an online store, it decides the modules you start with.
 
-Where: Enroll → Step 2 · Store Type (/onboarding/store-type). Who: Store owners signing up. Time: 1 minute.
+Where: Enroll → Step 3 · Store Type (/onboarding/store-type). Who: Store owners signing up. Time: 1 minute.
 
 ## What this screen is for
 
-You choose the kind of store you are opening. Each type comes with a set of **modules**: the parts of the eCommerce Store you get, such as the catalog, orders or POS. Some are **included**, and others are offered as **add-ons** you can choose on the next screen.
+You choose the kind of store you are opening. With the **Online store** package, each type comes with a set of **modules**: the parts of the eCommerce Store you get, such as the catalog, orders or POS. Some are **included**, and others are offered as **add-ons** you can choose on the next screen.
 
-[Picture: Step 2, Choose your website type: store type cards, each listing its included modules and its add-ons.]
+[Picture: Step 3, Choose your website type: store type cards, each listing its included modules and its add-ons.]
 
 - A store type card, with its name and description.
 - Included: modules that come with this type.
@@ -1196,12 +1274,14 @@ You choose the kind of store you are opening. Each type comes with a set of **mo
 
 ## Good to know
 
+With the **Website** or **Catalog** package, the cards show no modules: the package you chose at [Step 2](/enroll/sign-up/03b-website-package/) decides them, and the page says *Your package decides the modules; the type helps us suggest products and a design.* You still choose the type that fits your business.
+
 Tip:
 Not sure? Choose the closest type. You can add or remove add-ons later from your Enroll account.
 
 ## Related screens
 
-- Previous: [About your business](/enroll/sign-up/03-about-your-business/)
+- Previous: [What will your website do?](/enroll/sign-up/03b-website-package/)
 - Next: [Configure your store](/enroll/sign-up/05-store-setup/)
 
 ---
@@ -1210,15 +1290,15 @@ Not sure? Choose the closest type. You can add or remove add-ons later from your
 
 Address: https://guide.saleswim.com/enroll/sign-up/05-store-setup/
 
-Step 3 — your store's name and email, the modules included, and the add-ons you choose.
+Step 4 — your store's name and email, the modules included, and the add-ons you choose.
 
-Where: Enroll → Step 3 · Store Setup (/onboarding/store-setup). Who: Store owners signing up. Time: 2 minutes.
+Where: Enroll → Step 4 · Store Setup (/onboarding/store-setup). Who: Store owners signing up. Time: 2 minutes.
 
 ## What this screen is for
 
-You name your store, give the email customers will see, and choose any **add-on modules** you want on top of the ones your plan includes.
+You name your store, give the email customers will see, and choose any **add-on modules** you want on top of the ones included. With the **Online store** package they come from your store type; with **Website** or **Catalog**, from the package.
 
-[Picture: Step 3, Configure your store: store name and store email, the included modules with their features, and add-on cards with a monthly price.]
+[Picture: Step 4, Configure your store: store name and store email, the included modules with their features, and add-on cards with a monthly price.]
 
 - Store Name: shown on your storefront, e-mails and invoices.
 - Store Email: where customers' replies and store notices go.
@@ -1252,8 +1332,9 @@ You name your store, give the email customers will see, and choose any **add-on 
 ## Good to know
 
 Tip:
-Add-on prices are shown per month or per year, depending on the billing cycle. You choose the cycle at [Step 5](/enroll/sign-up/07-plan/), and the totals are on the [review screen](/enroll/sign-up/08-review-and-pay/).
+Add-on prices are shown per month or per year, depending on the billing cycle. You choose the cycle at [Step 6](/enroll/sign-up/07-plan/), and the totals are on the [review screen](/enroll/sign-up/08-review-and-pay/).
 
+- With the **Website** package, the included modules are Store administration, Design and themes, and CMS and page builder; the add-ons are SEO, AI and answers, RAG Chatbot, Email marketing and Integrations hub. **Catalog** also includes Catalog, and adds Pricing, Customers and B2B, Inventory and warehouses, and Several stores to the add-ons.
 - "Please provide a store name and email." means one of the two is empty.
 - "Catalog was added too: Cart and checkout needs it." Enroll added the module that your add-on needs, and charges it with your plan.
 - "Cart and checkout needs Catalog, which isn't available for this store type." That add-on can't work in your store type, so it can't be chosen: its card is greyed out.
@@ -1269,15 +1350,15 @@ Add-on prices are shown per month or per year, depending on the billing cycle. Y
 
 Address: https://guide.saleswim.com/enroll/sign-up/06-domain/
 
-Step 4 — a free subdomain, or your own domain.
+Step 5 — a free subdomain, or your own domain.
 
-Where: Enroll → Step 4 · Domain (/onboarding/domain). Who: Store owners signing up. Time: 2 minutes.
+Where: Enroll → Step 5 · Domain (/onboarding/domain). Who: Store owners signing up. Time: 2 minutes.
 
 ## What this screen is for
 
 You choose the web address of your store: a **free subdomain** that works at once, or **your own domain** (for example one bought from GoDaddy or Namecheap).
 
-[Picture: Step 4, Set up your domain: two cards, Free Subdomain and Connect Existing Domain, and the subdomain box with the platform's address after it.]
+[Picture: Step 5, Set up your domain: two cards, Free Subdomain and Connect Existing Domain, and the subdomain box with the platform's address after it.]
 
 - Free Subdomain: your store at yourname.platform address, with no setup.
 - Connect Existing Domain: use a domain you already own.
@@ -1325,15 +1406,15 @@ Caution:
 
 Address: https://guide.saleswim.com/enroll/sign-up/07-plan/
 
-Step 5 — a plan and monthly or yearly billing.
+Step 6 — a plan and monthly or yearly billing.
 
-Where: Enroll → Step 5 · Billing (/onboarding/plan). Who: Store owners signing up. Time: 2 minutes.
+Where: Enroll → Step 6 · Billing (/onboarding/plan). Who: Store owners signing up. Time: 2 minutes.
 
 ## What this screen is for
 
-You choose your **plan** and how often you pay: **monthly**, or **yearly** to save.
+You choose your **plan** and how often you pay: **monthly**, or **yearly** to save. The page shows the plans offered with the package you chose at [Step 2](/enroll/sign-up/03b-website-package/).
 
-[Picture: Step 5, Choose your plan: a Monthly / Yearly switch and plan cards with a price per month and a list of what each plan includes.]
+[Picture: Step 6, Choose your plan: a Monthly / Yearly switch and plan cards with a price per month and a list of what each plan includes.]
 
 - The Monthly / Yearly switch. Yearly shows the monthly equivalent and the amount billed each year.
 - A plan card: its name, the price per month and, for yearly billing, the amount billed each year. A "Most Popular" ribbon may mark a recommended plan.
@@ -1361,7 +1442,10 @@ You choose your **plan** and how often you pay: **monthly**, or **yearly** to sa
 
 ## Good to know
 
-The add-ons you chose at [Step 3](/enroll/sign-up/05-store-setup/) are charged on the same cycle as the plan. You'll see every amount before you pay.
+The add-ons you chose at [Step 4](/enroll/sign-up/05-store-setup/) are charged on the same cycle as the plan. You'll see every amount before you pay.
+
+- The Enroll team can offer a plan with one package only. A plan for every package shows whatever you chose.
+- "The Growth plan is not offered with the Website package." means the plan doesn't fit your package: choose another plan, or go **Back** to [Step 2](/enroll/sign-up/03b-website-package/) for another package.
 
 ## Related screens
 
@@ -1374,16 +1458,17 @@ The add-ons you chose at [Step 3](/enroll/sign-up/05-store-setup/) are charged o
 
 Address: https://guide.saleswim.com/enroll/sign-up/08-review-and-pay/
 
-Step 6 — check the order summary, then pay securely.
+Step 7 — check the order summary, then pay securely.
 
-Where: Enroll → Step 6 · Checkout (/onboarding/checkout). Who: Store owners signing up. Time: 2–3 minutes.
+Where: Enroll → Step 7 · Checkout (/onboarding/checkout). Who: Store owners signing up. Time: 2–3 minutes.
 
 ## What this screen is for
 
-A last look at what you are buying (the plan, add-ons and any setup fee) before you pay. The payment itself happens in Razorpay's secure payment window.
+A last look at what you are buying (the package, the plan, add-ons and any setup fee) before you pay. The payment itself happens in Razorpay's secure payment window.
 
-[Picture: Step 6, Review and pay: an order summary with the plan, its price, add-ons, a one-time setup fee marked Not refundable, and the total due today, and a Proceed to payment button.]
+[Picture: Step 7, Review and pay: an order summary with the package, the plan, its price, add-ons, a one-time setup fee marked Not refundable, and the total due today, and a Proceed to payment button.]
 
+- The Package you chose at Step 2.
 - The plan and its billing cycle.
 - The plan's price. Each add-on with a price, and a one-time setup fee if there is one, follow on their own lines. The setup fee is marked Not refundable.
 - Total due today.
@@ -1393,7 +1478,7 @@ A last look at what you are buying (the plan, add-ons and any setup fee) before 
 
 Nothing to type here: check the summary.
 
-1. Check the plan, the cycle, the add-ons and the total.
+1. Check the package, the plan, the cycle, the add-ons and the total.
 2. To change anything, select **Back** and go to that step. Your other choices are kept.
 3. Select **Proceed to payment →**. Razorpay's payment window opens: choose a payment method there and pay.
 4. After paying, the page shows **Payment received. Setting up your store…** and opens your [dashboard](/enroll/account/02-dashboard/) with the message *Payment received, thank you. We're setting up your store; this takes a few minutes.* Your new store is at the top, marked **Setting up**: select **View progress** to follow its [setup](/enroll/account/08-provisioning/).
@@ -1402,6 +1487,7 @@ Nothing to type here: check the summary.
 
 | Line | Example amount |
 |---|---|
+| Package | Online store |
 | Plan | Growth (Yearly) |
 | Plan price | the yearly price of Growth |
 | Each add-on | its price, if it has one |
@@ -1435,15 +1521,15 @@ If the payment window doesn't open, check your internet connection and select **
 
 Address: https://guide.saleswim.com/enroll/sign-up/09-store-created/
 
-Step 7 — a store the Enroll team created for you, being set up.
+Step 8 — a store the Enroll team created for you, being set up.
 
-Where: Enroll → Step 7 · Store Created (/onboarding/confirmed). Who: Store owners whose store the Enroll team created. Time: 2–5 minutes of waiting.
+Where: Enroll → Step 8 · Store Created (/onboarding/confirmed). Who: Store owners whose store the Enroll team created. Time: 2–5 minutes of waiting.
 
 ## What this screen is for
 
 It shows a store the Enroll team created for you being set up. When you pay yourself, you go to your [dashboard](/enroll/account/02-dashboard/) instead, where **View progress** shows the same setup; this page shows only if the setup couldn't start after paying, with the reason, and it tries again by itself. Setup usually takes **2 to 5 minutes**: each task turns from **Waiting** to **Done**, and the page refreshes by itself every 10 seconds.
 
-[Picture: Step 7, Store Created: the store's details, the Created by admin box of a store the Enroll team made, what happens next, the setup progress at 100%, and the list of setup tasks, all Done.]
+[Picture: Step 8, Store Created: the store's details, the Created by admin box of a store the Enroll team made, what happens next, the setup progress at 100%, and the list of setup tasks, all Done.]
 
 - Store Created!: your store exists and is being set up.
 - Store Details: name, domain, plan, billing cycle and whether setup is complete.
@@ -8461,7 +8547,8 @@ The words used in Enroll, the eCommerce Store and this guide.
 | **Shipping zone** | An area you deliver to, with its own delivery methods and prices. |
 | **SKU** | Stock-keeping unit: the code of one sellable item, for example `SOFA-3S-GRY`. |
 | **Stock count** | Counting what's really on the shelf, so the store's figures can be corrected. |
-| **Store type** | The kind of store chosen at sign-up, which decides the modules you start with. |
+| **Package** | What your website does, chosen at sign-up and changed on the store's billing page: **Website** (pages and a contact form), **Catalog** (and your products, with no online payments) or **Online store** (and a cart, payments, shipping and orders). It decides your modules. |
+| **Store type** | The kind of store chosen at sign-up, which, with the Online store package, decides the modules you start with. |
 | **Storefront** | The part of your store that customers see and shop in. |
 | **Subdomain** | A free address under the platform's domain, for example `demohome.<platform address>`. |
 | **Supplier invoice** | A supplier's bill, recorded against your purchase orders and checked against what you received. See [Supplier invoices](/store/purchasing/08-supplier-invoices/). |
@@ -8482,6 +8569,10 @@ Address: https://guide.saleswim.com/help/whats-new/
 
 What each version of this guide covers, newest first.
 
+## Version 1.7 — 31 December 2026
+
+- **Choose what your website does:** sign-up has a new Step 2, **What will your website do?**, with three packages: **Website** (pages and a contact form), **Catalog** (and your products, with no online payments) and **Online store** (and a cart, payments, shipping and orders). The package decides your modules and the plans offered, and you can change it on your store's billing page. Existing stores are on Online store, so nothing changes for them. See [What will your website do?](/enroll/sign-up/03b-website-package/) and [A store's billing](/enroll/account/06-store-billing/#change-your-package).
+
 ## Version 1.6 — 31 December 2026
 
 - **Terms of Use, Privacy Policy and Disclaimer:** Enroll now has all three, linked at the bottom of its pages, and **Create your account** says that creating an account agrees to the Terms of Use and the Privacy Policy. See [Create your account](/enroll/sign-up/01-create-account/).
@@ -8489,7 +8580,7 @@ What each version of this guide covers, newest first.
 
 ## Version 1.5 — 30 December 2026
 
-- **Modules that need another module:** *Cart and checkout* needs *Catalog*, and *Warehouse bins* needs *Inventory and warehouses*. Enroll adds the needed module when you choose one at sign-up or with **Add with …**, asks before removing a module that another one needs, and the store admin explains when a module is off for that reason. See [Step 3 · Configure your store](/enroll/sign-up/05-store-setup/), [Edit a store and its add-ons](/enroll/account/05-edit-store/#modules) and [Plan and modules](/store/home/02-modules/).
+- **Modules that need another module:** *Cart and checkout* needs *Catalog*, and *Warehouse bins* needs *Inventory and warehouses*. Enroll adds the needed module when you choose one at sign-up or with **Add with …**, asks before removing a module that another one needs, and the store admin explains when a module is off for that reason. See [Configure your store](/enroll/sign-up/05-store-setup/), [Edit a store and its add-ons](/enroll/account/05-edit-store/#modules) and [Plan and modules](/store/home/02-modules/).
 
 ## Version 1.4 — 29 December 2026
 

@@ -1,23 +1,24 @@
 ---
 title: Review and pay
-description: Step 6 — check the order summary, then pay securely.
+description: Step 7 — check the order summary, then pay securely.
 sidebar:
-  order: 8
+  order: 9
 ---
 
 import ScreenInfo from '../../../../components/ScreenInfo.astro';
 import Shot from '../../../../components/Shot.astro';
 import { Aside, Steps } from '@astrojs/starlight/components';
 
-<ScreenInfo where="Enroll → Step 6 · Checkout (/onboarding/checkout)" who="Store owners signing up" time="2–3 minutes" />
+<ScreenInfo where="Enroll → Step 7 · Checkout (/onboarding/checkout)" who="Store owners signing up" time="2–3 minutes" />
 
 ## What this screen is for
 
-A last look at what you are buying (the plan, add-ons and any setup fee) before you pay. The payment itself happens in Razorpay's secure payment window.
+A last look at what you are buying (the package, the plan, add-ons and any setup fee) before you pay. The payment itself happens in Razorpay's secure payment window.
 
-<Shot src="enroll/signup-08-review.png" alt="Step 6, Review and pay: an order summary with the plan, its price, add-ons, a one-time setup fee marked Not refundable, and the total due today, and a Proceed to payment button." caption="Step 6 · Review and pay." />
+<Shot src="enroll/signup-08-review.png" alt="Step 7, Review and pay: an order summary with the package, the plan, its price, add-ons, a one-time setup fee marked Not refundable, and the total due today, and a Proceed to payment button." caption="Step 7 · Review and pay." />
 
 <ol class="cg-callouts">
+	<li>The <strong>Package</strong> you chose at Step 2.</li>
 	<li>The plan and its billing cycle.</li>
 	<li>The plan's price. Each add-on with a price, and a one-time setup fee if there is one, follow on their own lines. The setup fee is marked <strong>Not refundable</strong>.</li>
 	<li><strong>Total due today</strong>.</li>
@@ -30,7 +31,7 @@ Nothing to type here: check the summary.
 
 <Steps>
 
-1. Check the plan, the cycle, the add-ons and the total.
+1. Check the package, the plan, the cycle, the add-ons and the total.
 2. To change anything, select **Back** and go to that step. Your other choices are kept.
 3. Select **Proceed to payment →**. Razorpay's payment window opens: choose a payment method there and pay.
 4. After paying, the page shows **Payment received. Setting up your store…** and opens your [dashboard](/enroll/account/02-dashboard/) with the message *Payment received, thank you. We're setting up your store; this takes a few minutes.* Your new store is at the top, marked **Setting up**: select **View progress** to follow its [setup](/enroll/account/08-provisioning/).
@@ -41,6 +42,7 @@ Nothing to type here: check the summary.
 
 | Line | Example amount |
 |---|---|
+| Package | Online store |
 | Plan | Growth (Yearly) |
 | Plan price | the yearly price of Growth |
 | Each add-on | its price, if it has one |

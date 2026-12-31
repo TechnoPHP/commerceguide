@@ -2,7 +2,7 @@
 //
 //   npm run shots:enroll-owner      (ENROLL_URL defaults to http://enrollnow.local)
 //   ONLY=sign-in npm run shots:enroll-owner   (just the sign-in picture, filled in; nobody signs in)
-//   ONLY=progress npm run shots:enroll-owner  (just Step 7 and Setup progress; signs in, sends no codes)
+//   ONLY=progress npm run shots:enroll-owner  (just Step 8 and Setup progress; signs in, sends no codes)
 //   ONLY=pick PICTURES=account-store,account-store-edit-modules npm run shots:enroll-owner
 //                                             (just these pictures, exact names; signs in, sends no codes)
 //
@@ -75,7 +75,7 @@ try {
 	// The account's own pages.
 	await open(page, '/user/dashboard');
 	const store = await page.locator('.card > a[href*="/user/stores/"]').first().getAttribute('href').catch(() => null);
-	// Store app CR-36: ONLY=progress takes just Step 7 and Setup progress (the setup figure).
+	// Store app CR-36: ONLY=progress takes just Step 8 and Setup progress (the setup figure).
 	const all = process.env.ONLY !== 'progress';
 	if (all) {
 		await shot(page, 'account-dashboard.png', ['.admin-nav-link.is-active@right', '.admin-page-header h1@right', '.card .eyebrow', 'h3', '.admin-topbar .btn-primary']);
@@ -101,7 +101,7 @@ try {
 		await shot(page, 'account-settings-password.png', ['.tab-link[data-tab=password]@right', '#current_password', '#tab-password input[name=password]', '#tab-password #password_confirmation', '#tab-password .btn-primary@corner']);
 	}
 
-	// Step 7 · Store created, as the owner sees it (after the store is set up).
+	// Step 8 · Store created, as the owner sees it (after the store is set up).
 	await open(page, '/onboarding/confirmed');
 	if (page.url().includes('/onboarding/confirmed')) {
 		// The demo store was created by the Enroll team at no charge; a paying owner sees their amount here.
@@ -127,7 +127,7 @@ try {
 			await page.click('.tab-link[data-tab=modules]');
 			await shot(page, 'account-store-edit-modules.png', ['.tab-link[data-tab=modules]@right', '#tab-modules .eyebrow', '#tab-modules .eyebrow{Add-ons}', '#tab-modules form button@right', '#tab-modules button{Add with}@right']);
 			await open(page, `${s}/billing`);
-			await shot(page, 'account-store-billing.png', ['.card.mb-3 .card-body@corner', '.billing-toggle', '.plan-card.is-selected', '#billingPlanForm > button.btn-primary@corner', '.card.mb-3 .btn-secondary@right']);
+			await shot(page, 'account-store-billing.png', ['.card.mb-3 .card-body@corner', '.package-card.is-selected', '.billing-toggle', '.plan-card.is-selected', '#billingPlanForm > button.btn-primary@corner', '.card.mb-3 .btn-secondary@right']);
 			await open(page, `${s}/pay`);
 			if (page.url().endsWith('/pay')) {
 				await shot(page, 'account-store-pay.png', ['.card-header', '.details-list li:last-child', 'form button.btn-primary@corner']);

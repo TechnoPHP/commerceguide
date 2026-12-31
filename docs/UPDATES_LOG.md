@@ -2,6 +2,23 @@
 
 The guide pages and pictures changed because a screen in Enroll or the store app changed, newest first.
 
+## 2026-12-31 — packages: "What will your website do?" (store app CR-59)
+
+- **Enroll change:** sign-up has a new Step 2, the package (Website, Catalog or Online store); the later steps are one number higher (Store created is Step 8). The package decides the modules and the plans offered, and the review shows it. A store's billing page has **Package** cards and the button **Save package and plan**.
+- **New page:** [What will your website do?](../src/content/docs/enroll/sign-up/03b-website-package.mdx), at `/enroll/sign-up/03b-website-package/`. The name keeps every other page's address.
+- **Pages changed:**
+  - About your business (8 steps), Choose your website type (modules only with Online store), Configure your store (the Website and Catalog modules), Choose your plan (the package's plans and the "not offered with" message), Review and pay (the Package line, new marker 1), Store created: step numbers;
+  - A store's billing: the package cards (new marker 2), *Change your package*, the new button name;
+  - the Enroll start page, Get started, Edit a store, Setup progress, Support: step numbers and the new step;
+  - Glossary: **Package**; What's new: version 1.7.
+- **Pictures:**
+  - new `enroll/signup-03b-package.png`; retaken: `signup-01` to `signup-08` (the step bar now has 8 steps), with `npm run shots:enroll` (one more demo owner, as every run);
+  - `enroll/account-store-billing.png`, with `OWNER_EMAIL=asha.owner+my9z197k@example.com ONLY=pick PICTURES=account-store-billing npm run shots:enroll-owner`.
+- **Scripts:** `enroll-signup.mjs` and `enroll-staff.mjs` choose **Online store** at the package step; `enroll-owner.mjs` marks the current package on the billing picture.
+- **Not retaken:** `enroll/signup-09-created.png` still shows "Step 7 · Store Created": the demo owner's sign-up is not open, so the script skipped it.
+- **Enroll:** `config/guide_links.php` gives the package step its Help link; Enroll's `GuideLinkTest` accepts page names such as `03b-…`.
+- Team pages not changed.
+
 ## 2026-12-31 — the legal pages and "Not refundable" (store app CR-57)
 
 - **Enroll change:** Terms of Use, Privacy Policy and Disclaimer pages (linked in the footers); a line under **Create account** about agreeing to them; *Not refundable* next to the one-time setup fee at checkout, on the pay-invoice page and in the invoice lines.
