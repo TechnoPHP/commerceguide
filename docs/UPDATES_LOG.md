@@ -2,6 +2,20 @@
 
 The guide pages and pictures changed because a screen in Enroll or the store app changed, newest first.
 
+## 2026-12-31 — the legal pages and "Not refundable" (store app CR-57)
+
+- **Enroll change:** Terms of Use, Privacy Policy and Disclaimer pages (linked in the footers); a line under **Create account** about agreeing to them; *Not refundable* next to the one-time setup fee at checkout, on the pay-invoice page and in the invoice lines.
+- **Pictures retaken:**
+  - `enroll/signup-01-account.png`, with the agreement line under the button as new marker 6 (`ONLY=account npm run shots:enroll`; the script has the new marker);
+  - `enroll/signup-08-review.png`, with the setup fee marked Not refundable (`ONLY=signup-08 npm run shots:enroll`; it signs up one more demo owner, as every run does).
+- **Text:**
+  - Create your account: callout 6 and a note on the three pages.
+  - Review and pay: callout 2, the example table, and a note that payments to Enroll are not refundable.
+  - A store, Pay an invoice, and Billing (cancelling): the setup fee is marked Not refundable, and a paid period is not refunded.
+  - FAQ: *Can I get a refund?*
+  - What's new: version 1.6.
+- **Not retaken:** `enroll/account-store.png` and `enroll/account-store-pay.png`. The demo store was created by the Enroll team with no setup fee, so neither screen shows the badge.
+
 ## 2026-12-30 — the demo store's data; the dashboard picture (store app CR-56)
 
 - **Demo data:** the store app's seed now skips a currency or language the platform doesn't allow (store app CR-56), so `bin/cake demo seed --tenant 5e8c8f193a8c401ab97ce5393dacd53a` filled the remade demo store: 20 products, orders, customers, returns, purchasing, B2B, POS, warehouse and the rest. US dollar and Hindi were skipped: the local Enroll allows the stores only INR and English.

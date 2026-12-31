@@ -444,7 +444,7 @@ The page of one store. It describes the store, shows **what it costs you** line 
 - What you pay: the plan and each paid add-on with its price, and the Total per month (or per year), with the next renewal date. An add-on you removed shows with the date it ends; it isn't renewed, so it isn't in the total.
 - Store owner: your name, email (marked Not verified until you verify it), phone, how you sign in (Email and password, or Google), the date your Enroll account started (Owner since), and the Store contact email you gave the store at sign-up. Change in Settings opens [Settings](/enroll/account/12-settings/), where you change your name, email and phone.
 - Modules, in three groups: Included in your plan, Add-ons with their price, and Free add-ons (for example ones the Enroll team gave you).
-- First payment: what you paid when you signed up, line by line: the plan, each add-on and the plan's one-time setup fee, with the total and the date. For a store the Enroll team created: Created by the Enroll team, no charge.
+- First payment: what you paid when you signed up, line by line: the plan, each add-on and the plan's one-time setup fee (marked Not refundable), with the total and the date. For a store the Enroll team created: Created by the Enroll team, no charge.
 - Recent invoices: the latest 5, with number, status, date and total. Select one to see its lines.
 
 ## Messages you may see
@@ -623,7 +623,7 @@ You change the store's **plan**, switch between **monthly** and **yearly** billi
 ## Cancel the subscription
 
 1. Select **Cancel subscription** and confirm.
-2. The store stays active **until the end of the current billing period**. The current plan shows **Cancels** and the date.
+2. The store stays active **until the end of the current billing period**. The current plan shows **Cancels** and the date. The period you have paid for is not refunded.
 
 ## Example record
 
@@ -658,7 +658,7 @@ Where: Enroll → A store → Pay now. Who: Store owners. Time: 2 minutes.
 
 ## What this screen is for
 
-It shows a store's **unpaid invoice**, line by line, and lets you pay it.
+It shows a store's **unpaid invoice**, line by line, and lets you pay it. A one-time setup fee line is marked **Not refundable**.
 
 [Picture: Pay Invoice: the invoice number, its lines, the total due, and a Pay securely button.]
 
@@ -1005,13 +1005,14 @@ Where: Enroll → Get started (/onboarding/register). Who: Anyone opening a new 
 
 It creates your **Enroll account**: the login you use to set up your store, pay for your plan and manage your stores later. Your store itself is created at the end of the sign-up.
 
-[Picture: Create your account: EnrollNow's four points on the left; on the right the form with first name, last name, email, contact number, password and confirm password, filled in with the example below, each password with a Show button and a green tick under it.]
+[Picture: Create your account: EnrollNow's four points on the left; on the right the form with first name, last name, email, contact number, password and confirm password, filled in with the example below, each password with a Show button and a green tick under it, and under Create account a line saying that creating an account agrees to the Terms of Use and the Privacy Policy.]
 
 - Your first and last name, as the Enroll team will know you.
 - Your email: you sign in with it, and the verification code is sent to it.
 - Your contact number: for the Enroll team if they need to reach you.
 - A password of at least 8 characters, typed twice. Show lets you check what you typed. Under the fields, 8 characters or more and Passwords match turn green when they are.
 - Create account saves your details and sends the code.
+- By creating the account you agree to Enroll's Terms of Use and Privacy Policy. Each link opens the page in a new tab, so what you typed stays in the form.
 
 ## How to fill it in
 
@@ -1045,6 +1046,7 @@ If the email is already registered, the page says "An account with this email al
 
 - If something needs fixing, the page says **Please check the highlighted fields.** and shows what's wrong in red under each field, such as *Enter a valid email address* or *The passwords don't match*. What you typed stays, except the passwords, which you type again.
 - Your account can't be used until you verify your email.
+- The **Terms of Use**, **Privacy Policy** and **Disclaimer** are linked at the bottom of Enroll's pages. Among other things, the Terms of Use say that your store is your own business: you are the seller, and you are responsible to your customers for your products, orders, deliveries, returns and refunds.
 
 ## Related screens
 
@@ -1380,10 +1382,10 @@ Where: Enroll → Step 6 · Checkout (/onboarding/checkout). Who: Store owners s
 
 A last look at what you are buying (the plan, add-ons and any setup fee) before you pay. The payment itself happens in Razorpay's secure payment window.
 
-[Picture: Step 6, Review and pay: an order summary with the plan, its price, add-ons, a setup fee and the total due today, and a Proceed to payment button.]
+[Picture: Step 6, Review and pay: an order summary with the plan, its price, add-ons, a one-time setup fee marked Not refundable, and the total due today, and a Proceed to payment button.]
 
 - The plan and its billing cycle.
-- The plan's price. Each add-on with a price, and a one-time setup fee if there is one, follow on their own lines.
+- The plan's price. Each add-on with a price, and a one-time setup fee if there is one, follow on their own lines. The setup fee is marked Not refundable.
 - Total due today.
 - Proceed to payment opens the payment window.
 
@@ -1403,7 +1405,7 @@ Nothing to type here: check the summary.
 | Plan | Growth (Yearly) |
 | Plan price | the yearly price of Growth |
 | Each add-on | its price, if it has one |
-| One-time setup fee | if your plan has one |
+| One-time setup fee *(Not refundable)* | if your plan has one |
 | **Total due today** | the sum of the lines above |
 
 The amounts depend on the plans and prices set by the Enroll team, so this guide doesn't quote them.
@@ -1414,6 +1416,8 @@ The amounts depend on the plans and prices set by the Enroll team, so this guide
 - **Your records:** note the total before you pay, to match it with your payment.
 
 ## Good to know
+
+- Payments to Enroll are not refundable, the setup fee included, except a charge made twice or in error. See the Terms of Use, linked at the bottom of Enroll's pages.
 
 Caution:
 If the payment window doesn't open, check your internet connection and select **Pay now** again. If you paid but didn't come back to Enroll (you closed the page, or it stopped), don't pay again: sign in to Enroll and open your dashboard. Enroll checks the payment with Razorpay and sets up your store. If your store still isn't shown, contact the Enroll team with the payment's details.
@@ -8343,6 +8347,10 @@ Another store uses that name. Add a word or your city, for example `demohome-pun
 
 Setup usually takes 2 to 5 minutes. On your [dashboard](/enroll/account/02-dashboard/), your new store shows **Setting up**: select **View progress** to follow it; the page refreshes by itself. Don't pay again. If you paid but didn't come back to Enroll, sign in and open your dashboard: Enroll checks the payment with Razorpay and sets up your store. If it still isn't ready after 15 minutes, contact the Enroll team with your store's name.
 
+### Can I get a refund?
+
+No. What you pay Enroll (the plan, the add-ons and the one-time setup fee) is not refundable, even if you cancel or remove an add-on during the period: it stays active until the period ends. Only a charge made twice or in error is refunded, once the Enroll team has checked it. A refund to one of *your* customers is yours to give, under your shop's own refund policy. See the Terms of Use, linked at the bottom of Enroll's pages.
+
 ## Using the eCommerce Store
 
 ### How do I find help for the screen I'm on?
@@ -8473,6 +8481,11 @@ The words used in Enroll, the eCommerce Store and this guide.
 Address: https://guide.saleswim.com/help/whats-new/
 
 What each version of this guide covers, newest first.
+
+## Version 1.6 — 31 December 2026
+
+- **Terms of Use, Privacy Policy and Disclaimer:** Enroll now has all three, linked at the bottom of its pages, and **Create your account** says that creating an account agrees to the Terms of Use and the Privacy Policy. See [Create your account](/enroll/sign-up/01-create-account/).
+- **The setup fee says Not refundable:** at checkout, on an invoice and on your store's page. See [Review and pay](/enroll/sign-up/08-review-and-pay/) and [Can I get a refund?](/help/faq/#can-i-get-a-refund)
 
 ## Version 1.5 — 30 December 2026
 

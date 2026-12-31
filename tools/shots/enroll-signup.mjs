@@ -40,7 +40,7 @@ try {
 	await page.fill('input[name=password]', demo.password);
 	await page.fill('#password_confirmation', demo.password);
 	// Store app CR-31: the whole page (the pitch beside the form).
-	await shot(page, 'signup-01-account.png', ['#first_name', 'input[name=email]', 'input[name=phone]', 'input[name=password]', 'form button.btn-primary@corner']);
+	await shot(page, 'signup-01-account.png', ['#first_name', 'input[name=email]', 'input[name=phone]', 'input[name=password]', 'form button.btn-primary@corner', '.auth-split__terms']);
 	if (process.env.ONLY === 'account') {
 		await browser.close();
 		process.exit(0);
