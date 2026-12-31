@@ -7243,6 +7243,7 @@ Your business name and the contact details shoppers and your team use.
 
 ## Good to know
 
+- **Contact phone** is required: General can't be saved without it. The other fields can stay empty.
 - **Website** is a full web address starting with `https://`, for example `https://www.example.com`, as the hint under the field says. Without it, Save says *Enter a full web address starting with https://.*
 - Each change is listed in [History](/store/settings/08-history/).
 

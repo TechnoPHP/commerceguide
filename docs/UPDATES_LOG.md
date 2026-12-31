@@ -2,6 +2,11 @@
 
 The guide pages and pictures changed because a screen in Enroll or the store app changed, newest first.
 
+## 2026-12-31 — Contact phone is required (store app CR-62)
+
+- **Store app change:** Settings → General can't be saved without a **Contact phone** ("This field is required."); the field shows the required mark.
+- **Page:** [General](../src/content/docs/store/settings/01-general.mdx), a line under *Good to know*. Picture not retaken.
+
 ## 2026-12-31 — the Website setting's https:// hint (store app CR-61)
 
 - **Store app change:** Settings → General, the Website field says *Start with https://, for example https://www.example.com*.
