@@ -1,0 +1,47 @@
+---
+title: Reddit
+description: Connect a Reddit app that Reddit has approved, or share posts to Reddit by hand.
+sidebar:
+  order: 21
+---
+
+import ScreenInfo from '../../../../components/ScreenInfo.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+<ScreenInfo where="Store → Settings → Integrations → Reddit" who="Store owners" permission="integrations.view (integrations.manage to change)" module="Social media" time="Ten minutes, with an approved app" />
+
+## What this screen is for
+
+With the **Social media** add-on, the store posts to a subreddit, or to your Reddit profile, from [Social posts](/store/promotions-marketing/15-social-posts/).
+
+<Aside type="caution">
+Reddit lets only apps it has approved in writing use its API. It stopped taking new requests on 31 October 2026. Connect this card only if Reddit has already approved your app. Without one, use the **Share on Reddit** button of a saved post instead: it opens Reddit with the post filled in, for you to post yourself.
+</Aside>
+
+The card has these fields:
+
+- **App client ID** and **App secret**: your approved app's keys. It must be a *script* app.
+- **Reddit username** and **Reddit password**: the account to post as.
+- **Subreddit to post to**: the name without *r/*. Leave it empty to post to your profile.
+
+## Steps
+
+1. At **reddit.com/prefs/apps**, open your approved *script* app. Copy its client ID (under the app's name) and its secret.
+2. In the store, open **Settings → Integrations → Reddit**, enter the values, tick **Enabled** and select **Save**.
+3. Select **Test connection**. It says *Connected as u/…* and where posts go.
+
+## Example record
+
+> The demo store has no Reddit app connected: it shows **Not set up**.
+
+## Good to know
+
+- Reddit needs a title. Write one in the post's **Title** field.
+- A post with a link becomes a link post. A post without one becomes a text post. Pictures aren't sent to Reddit.
+- Many subreddits have their own rules for posts from shops. Read them before you post.
+- An account that signs in with two-step verification can't be used with a password here.
+
+## Related screens
+
+- [Integrations](/store/settings/13-integrations/)
+- [A social post](/store/promotions-marketing/16-social-post/)

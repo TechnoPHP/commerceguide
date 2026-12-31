@@ -1,0 +1,50 @@
+---
+title: Facebook Page
+description: Connect your Facebook Page so the store can post to it.
+sidebar:
+  order: 18
+---
+
+import ScreenInfo from '../../../../components/ScreenInfo.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+<ScreenInfo where="Store → Settings → Integrations → Facebook Page" who="Store owners" permission="integrations.view (integrations.manage to change)" module="Social media" time="Twenty minutes" />
+
+## What this screen is for
+
+With the **Social media** add-on, the store posts to your Facebook Page from [Social posts](/store/promotions-marketing/15-social-posts/). It uses your own Meta developer app. Posting to a Page you manage needs no review by Meta, and it is free.
+
+The card has these fields:
+
+- **Page ID**: your Page's number.
+- **App ID (optional)**, **App secret (optional)**: your app's ID and secret. With them, the test turns a short-lived token into the Page's own token, which does not expire.
+- **Page access token**: a Page token, or a user token together with the app ID and secret.
+
+## Steps
+
+1. Sign in at **developers.facebook.com** with the Facebook account that manages your Page, and create an app of the business kind.
+2. Give the app the permissions **pages_manage_posts** and **pages_read_engagement**.
+3. In Meta's **Graph API Explorer**, choose your app, ask for a user token with those permissions, and choose your Page. Copy the token.
+4. Find your **Page ID**: Page → About → Page transparency, or the Explorer shows it next to the Page.
+5. Optional: copy the **App ID** and **App secret** from the app's dashboard (App settings → Basic).
+6. In the store, open **Settings → Integrations → Facebook Page**, enter the values, tick **Enabled** and select **Save**.
+7. Select **Test connection**. It says *Connected to the Page "…"*. If you gave the app ID and secret, it also says that the token was replaced by the Page's own token, which does not expire.
+
+## Example record
+
+> The demo store has no Facebook Page connected: it shows **Not set up**.
+
+## Good to know
+
+<Aside>
+The token and the app secret are stored encrypted and never shown again. Leave a field empty to keep the saved value.
+</Aside>
+
+- Without the app ID and secret, a token from the Explorer stops working after about an hour or two. Posts then fail with *Facebook refused the request*, and the card shows *Needs attention*.
+- A post with a picture goes up as a photo, with the text and the link under it. A post without a picture shows the link's preview.
+- Meta changes its developer screens from time to time. If a name here doesn't match, look for the same permission names.
+
+## Related screens
+
+- [Integrations](/store/settings/13-integrations/)
+- [Social posts](/store/promotions-marketing/15-social-posts/)

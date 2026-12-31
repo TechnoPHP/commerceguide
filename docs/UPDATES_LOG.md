@@ -2,6 +2,16 @@
 
 The guide pages and pictures changed because a screen in Enroll or the store app changed, newest first.
 
+## 2026-12-31 — social media posts (store app CR-65)
+
+- **Store app change:** a new add-on, **Social media**. It adds Marketing → Social posts (a list, and a post with text, title, link, picture, accounts, Post now / Schedule / Save as draft, the result per account, Send again and the Share buttons), **Share on social media** on an active product's page, and four cards in Settings → Integrations: Facebook Page, Instagram, X and Reddit.
+- **New pages:**
+  - [Social posts](../src/content/docs/store/promotions-marketing/15-social-posts.mdx) and [A social post](../src/content/docs/store/promotions-marketing/16-social-post.mdx);
+  - [Facebook Page](../src/content/docs/store/settings/18-facebook.mdx), [Instagram](../src/content/docs/store/settings/19-instagram.mdx), [X](../src/content/docs/store/settings/20-x.mdx) and [Reddit](../src/content/docs/store/settings/21-reddit.mdx): how to make each app or key, and what each platform asks for and costs.
+- **Pages changed:** Integrations (the four cards), the store start page (Marketing and Settings lines), What's new 1.8.
+- **Pictures:** none yet. The local demo store doesn't have the Social media add-on, so its screens can't be photographed. The new screens aren't in the store admin's Help map until they have pictures.
+- Team pages not changed.
+
 ## 2026-12-31 — Contact phone is required (store app CR-62)
 
 - **Store app change:** Settings → General can't be saved without a **Contact phone** ("This field is required."); the field shows the required mark.

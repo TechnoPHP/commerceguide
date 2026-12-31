@@ -1,0 +1,48 @@
+---
+title: X
+description: Connect your X account so the store can post to it. X charges for each post.
+sidebar:
+  order: 20
+---
+
+import ScreenInfo from '../../../../components/ScreenInfo.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+<ScreenInfo where="Store → Settings → Integrations → X" who="Store owners" permission="integrations.view (integrations.manage to change)" module="Social media" time="Fifteen minutes" />
+
+## What this screen is for
+
+With the **Social media** add-on, the store posts to your X account from [Social posts](/store/promotions-marketing/15-social-posts/). It uses an app in your own X developer account.
+
+<Aside type="caution">
+X charges for every post, from the prepaid credits in your developer account. At the end of 2026 it was about US$0.015 a post, and about US$0.20 for a post with a link. X sets these prices, not this store, and can change them. Check them in X's developer console.
+</Aside>
+
+The card has four keys:
+
+- **API key (consumer key)** and **API key secret**: your app's keys.
+- **Access token** and **Access token secret**: your account's keys for the app.
+
+## Steps
+
+1. Sign in at **console.x.com** with the X account to post from, and create a project and an app.
+2. In the app's settings, set the permission to **Read and write**.
+3. Add credits to the developer account.
+4. Under the app's keys, copy the **API key** and **API key secret**. Then generate the **Access token** and **Access token secret**. Generate them after setting Read and write, or they can't post.
+5. In the store, open **Settings → Integrations → X**, enter the four keys, tick **Enabled** and select **Save**.
+6. Select **Test connection**. It says *Connected as @…*. The test doesn't post anything.
+
+## Example record
+
+> The demo store has no X account connected: it shows **Not set up**.
+
+## Good to know
+
+- A post to X can be 280 characters long. Any link counts as 23, whatever its length.
+- A post that fails is not sent again by itself, in case X posted it anyway. Check X first, then use **Send again**.
+- Without keys, the **Share on X** button of a saved post opens X with the post filled in. You post from your own account there, at no cost.
+
+## Related screens
+
+- [Integrations](/store/settings/13-integrations/)
+- [A social post](/store/promotions-marketing/16-social-post/)

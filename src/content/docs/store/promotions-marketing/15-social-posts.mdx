@@ -1,0 +1,50 @@
+---
+title: Social posts
+description: Your posts to your Facebook Page, Instagram, X and Reddit, with how each one went.
+sidebar:
+  order: 15
+---
+
+import ScreenInfo from '../../../../components/ScreenInfo.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+<ScreenInfo where="Marketing → Social posts" who="Store owners and marketing staff" permission="social.view (social.manage to write and send)" module="Social media" time="A glance" />
+
+## What this screen is for
+
+With the **Social media** add-on, you write a post once in the store's admin and send it to your own accounts: your **Facebook Page**, **Instagram**, **X** and **Reddit**. You can send it at once or at a time you choose. This screen lists your posts, newest first.
+
+Each row shows:
+
+- **Post**: its title, or the start of its text. Select it to open it.
+- **Accounts**: where it goes. An account that failed says *(failed)*.
+- **Status**:
+  - *Draft*: saved, not sent.
+  - *Scheduled*: waiting for its time.
+  - *Sending*: on its way, or waiting to be tried again.
+  - *Posted*: live on every account.
+  - *Partly posted*: live on some accounts, failed on others.
+  - *Failed*: not live anywhere.
+- **When**: when it was sent, or when it is due.
+
+Use **Show** to list only the posts with one status. Select **New post** to write one.
+
+## Steps
+
+1. Connect your accounts first, in **Settings → Integrations**. See [Facebook Page](/store/settings/18-facebook/), [Instagram](/store/settings/19-instagram/), [X](/store/settings/20-x/) and [Reddit](/store/settings/21-reddit/).
+2. Select **New post**, and see [A social post](/store/promotions-marketing/16-social-post/).
+
+## Good to know
+
+<Aside>
+Each store uses its own accounts and its own keys. The platform never posts for you.
+</Aside>
+
+- The screen lists the accounts that aren't connected. You can still share a saved post to them by hand with its **Share** buttons.
+- From a product's page in the admin, **Share on social media** starts a post with the product's name, its main picture and a link to it.
+- Every post, change and new attempt is recorded in the [audit log](/store/settings/09-audit/).
+
+## Related screens
+
+- [A social post](/store/promotions-marketing/16-social-post/)
+- [Integrations](/store/settings/13-integrations/)

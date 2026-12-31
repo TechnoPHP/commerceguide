@@ -137,6 +137,8 @@ The whole guide as one text file: https://guide.saleswim.com/llms-full.txt
 - [A segment](https://guide.saleswim.com/store/promotions-marketing/12-segment/): A segment's rules, who matches them now, and exporting its email addresses.
 - [Subscribers](https://guide.saleswim.com/store/promotions-marketing/13-subscribers/): The people who agreed to your marketing emails, with double opt-in.
 - [Marketing settings](https://guide.saleswim.com/store/promotions-marketing/14-marketing-settings/): The newsletter sign-up text, the confirmation email, and cart reminders.
+- [Social posts](https://guide.saleswim.com/store/promotions-marketing/15-social-posts/): Your posts to your Facebook Page, Instagram, X and Reddit, with how each one went.
+- [A social post](https://guide.saleswim.com/store/promotions-marketing/16-social-post/): Write a post with a picture and a link, choose your accounts, and send it now or at a set time.
 - [Purchase orders](https://guide.saleswim.com/store/purchasing/01-purchase-orders/): The stock you order from your suppliers, from draft to received.
 - [A purchase order](https://guide.saleswim.com/store/purchasing/02-purchase-order/): One purchase order: its lines, approval, sending, receiving the goods and its invoices.
 - [New purchase order](https://guide.saleswim.com/store/purchasing/03-new-purchase-order/): Order products from a supplier: the supplier, the delivery, the products and their costs.
@@ -181,6 +183,10 @@ The whole guide as one text file: https://guide.saleswim.com/llms-full.txt
 - [Stores](https://guide.saleswim.com/store/settings/15-stores/): Run several storefronts from one admin, each with its own domains, name, design and menus.
 - [Mailchimp](https://guide.saleswim.com/store/settings/16-mailchimp/): Send your subscribers, products, carts and orders to your Mailchimp audience.
 - [Shipping carriers](https://guide.saleswim.com/store/settings/17-shipping-carriers/): Live courier rates, labels and tracking with your own Shiprocket or EasyPost account.
+- [Facebook Page](https://guide.saleswim.com/store/settings/18-facebook/): Connect your Facebook Page so the store can post to it.
+- [Instagram](https://guide.saleswim.com/store/settings/19-instagram/): Connect your Instagram professional account so the store can post pictures to it.
+- [X](https://guide.saleswim.com/store/settings/20-x/): Connect your X account so the store can post to it. X charges for each post.
+- [Reddit](https://guide.saleswim.com/store/settings/21-reddit/): Connect a Reddit app that Reddit has approved, or share posts to Reddit by hand.
 - [Bins and zones](https://guide.saleswim.com/store/warehouse/01-bins/): Switch bins on for a warehouse, lay out its zones and bins, and see the stock in each bin.
 - [Pick lists](https://guide.saleswim.com/store/warehouse/02-pick-lists/): The orders waiting to be picked at a warehouse, and the lists that send pickers round the shelves.
 - [Warehouse dashboard](https://guide.saleswim.com/store/warehouse/03-warehouse-dashboard/): The day's work at a warehouse at a glance, and the picking and expiry settings.

@@ -1,0 +1,48 @@
+---
+title: Instagram
+description: Connect your Instagram professional account so the store can post pictures to it.
+sidebar:
+  order: 19
+---
+
+import ScreenInfo from '../../../../components/ScreenInfo.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+<ScreenInfo where="Store → Settings → Integrations → Instagram" who="Store owners" permission="integrations.view (integrations.manage to change)" module="Social media" time="Twenty minutes" />
+
+## What this screen is for
+
+With the **Social media** add-on, the store posts pictures to your Instagram account from [Social posts](/store/promotions-marketing/15-social-posts/). Your account must be a **professional** account (Business or Creator). Posting to your own account is free, up to 100 posts a day.
+
+The card has these fields:
+
+- **Instagram account ID**: your account's number.
+- **Access token**: the token for your account.
+
+## Steps
+
+1. In the Instagram app, switch your account to a professional account if it isn't one yet (Settings → Account type and tools).
+2. Sign in at **developers.facebook.com** and create an app with the **Instagram API** (Instagram Login).
+3. Add your Instagram account to the app, and give it **instagram_business_basic** and **instagram_business_content_publish**.
+4. Make an access token for your account in the app's dashboard, and copy it and the account ID shown next to the account.
+5. In the store, open **Settings → Integrations → Instagram**, enter both, tick **Enabled** and select **Save**.
+6. Select **Test connection**. It says *Connected as @…*.
+
+## Example record
+
+> The demo store has no Instagram account connected: it shows **Not set up**.
+
+## Good to know
+
+<Aside>
+An Instagram token lasts 60 days. Every week, the store renews it for you. If a renewal fails, the card shows *Needs attention*: make a new token and enter it.
+</Aside>
+
+- Every Instagram post needs a picture. A post without one can't select Instagram.
+- Instagram takes JPEG pictures only. The store makes a JPEG copy of your picture for it.
+- Links in an Instagram caption can't be clicked. The link is still in the text.
+
+## Related screens
+
+- [Integrations](/store/settings/13-integrations/)
+- [A social post](/store/promotions-marketing/16-social-post/)

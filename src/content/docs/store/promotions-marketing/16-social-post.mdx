@@ -1,0 +1,60 @@
+---
+title: A social post
+description: Write a post with a picture and a link, choose your accounts, and send it now or at a set time.
+sidebar:
+  order: 16
+---
+
+import ScreenInfo from '../../../../components/ScreenInfo.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+<ScreenInfo where="Marketing → Social posts → New post (or a post)" who="Store owners and marketing staff" permission="social.manage" module="Social media" time="A few minutes" />
+
+## What this screen is for
+
+Write a post once and send it to the accounts you choose. After it is sent, the same screen shows the result for each account.
+
+The screen has these parts:
+
+- **Text**: what the post says.
+- **Title (Reddit)**: Reddit needs a title. The other platforms show only the text.
+- **Link**: a product, a collection, one of your pages, or another address that starts with `https://`. A product, collection or page must be live on your storefront. The link is added after the text, except on Reddit, where it becomes a link post.
+- **Picture**: one of the linked product's pictures, or one from the [media library](/store/content/05-media/). Instagram needs a picture. Reddit doesn't post pictures.
+- **Accounts**: tick the accounts to post to. Each shows its text count and limit, and whether it is connected.
+- **When**: **Post now**, or **Schedule** with a date and time.
+
+## Steps
+
+1. Write the **Text**. Add a **Title** if you post to Reddit.
+2. Choose a **Link** and a **Picture**, if you want them.
+3. Tick the **Accounts**. A count shown in red is over that account's limit: shorten the text or untick the account.
+4. Choose **Post now** or **Schedule**, then select the button with the same name. **Save as draft** keeps the post without sending it.
+5. Within a minute, each account shows **Posted** with **Open the post**, or **Failed** with the platform's reason. Select **Refresh** to see the latest.
+6. If an account failed, fix the cause, for example by connecting it again, then select **Send again** next to it.
+
+## Example record
+
+> A post with the text *Our linen cushions are back.*, a link to the product *Linen Cushion* and its main picture, sent to the Facebook Page, Instagram and X. On X, the text and the link count as 28 + 2 + 23 = 53 of 280 characters.
+
+## Where it is useful
+
+- **A new product or collection**: start from the product's page with **Share on social media**.
+- **A sale that starts at a set time**: schedule the post for that time.
+
+## Good to know
+
+<Aside type="caution">
+X charges your X developer account for every post, and more for a post with a link. A post to X that fails is not sent again by itself, in case it was posted anyway. Check X, then select **Send again** if it isn't there.
+</Aside>
+
+- The limits are: X 280 characters, where any link counts as 23; Instagram 2,200; Facebook and Reddit are much longer.
+- Instagram can't be ticked without a picture. Instagram accepts JPEG pictures only, so the store makes a JPEG copy for it.
+- A draft or a scheduled post can be changed or deleted until it is sent. A sent post stays as it is. Deleting it here doesn't remove it from the platform.
+- If a platform is busy or can't be reached, the store tries again after 5 and then 10 minutes (not on X).
+- If a platform refuses your keys, the post fails and the account's card in **Settings → Integrations** shows *Needs attention*. Test the connection again there.
+- **Share by hand**: **Share on Facebook** (a post with a link), **Share on X** and **Share on Reddit** open the platform's own new-post page with the saved post filled in. You post from your own account there. This is free and needs no keys, but it can't be scheduled.
+
+## Related screens
+
+- [Social posts](/store/promotions-marketing/15-social-posts/)
+- [Media library](/store/content/05-media/)

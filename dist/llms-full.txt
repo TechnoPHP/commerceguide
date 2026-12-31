@@ -1585,7 +1585,7 @@ The **eCommerce Store** is your shop. It has:
 | **Customers and B2B** | Customers, dealer companies, dealer applications, contracts, quotes and credit |
 | **Purchasing** | Suppliers, requisitions, purchase orders, supplier invoices and returns |
 | **Pricing and tax** | Price lists, customer groups, markups, GST rates and exemptions |
-| **Marketing** | Segments, subscribers, SEO, campaigns and discounts |
+| **Marketing** | Segments, subscribers, social posts, SEO, campaigns and discounts |
 | **Content and design** | Pages, menus, the storefront's design, redirects and forms |
 | **Reports** | Ready-made reports, your own reports and downloads |
 | **Integrations** | Zoho Books, Zoho CRM, Tally, Amazon, Flipkart and API keys |
@@ -1600,14 +1600,14 @@ The menus you see depend on your **role** (what you are allowed to do) and your 
 - [Home](/store/home/01-dashboard/): the dashboard, your modules and the system status.
 - [Catalog](/store/catalog/01-products/), [Inventory](/store/inventory/01-stock/), [Sales](/store/sales/01-orders/) (with warranty claims) and [Customers](/store/customers/01-customers/).
 - [Warehouse](/store/warehouse/01-bins/): bins and zones, pick lists, lots and serial numbers, and the warehouse screens for phones and scanners.
-- [Settings and team](/store/settings/01-general/): your store's details, Locations, currencies, languages, security, history, staff, roles, several stores, and integrations such as the store email, Mailchimp and shipping carriers.
+- [Settings and team](/store/settings/01-general/): your store's details, Locations, currencies, languages, security, history, staff, roles, several stores, and integrations such as the store email, Mailchimp, shipping carriers and your social media accounts.
 - [B2B](/store/b2b/01-dealers/): dealer companies, applications, quotes, tax certificates, the dealers' approval levels and their orders waiting for approval.
 - [Approvals](/store/approvals/01-approvals/): the inbox of requests waiting for a decision, and who approves what.
 - [Point of sale](/store/pos/01-till/): the till, shifts and registers.
 - [Notifications and automations](/store/notifications/01-messages/): sent messages, templates, automation rules and scheduled tasks.
 - [Shop assistant](/store/assistant/01-settings/): the RAG Chatbot's settings and conversations.
 - [Pricing and tax](/store/pricing-tax/01-price-lists/): price lists, markups, customer groups, tax rates and where you collect tax.
-- [Promotions and marketing](/store/promotions-marketing/01-discounts/): discounts and coupon codes, campaigns, SEO, the product feed, segments and subscribers.
+- [Promotions and marketing](/store/promotions-marketing/01-discounts/): discounts and coupon codes, campaigns, SEO, the product feed, segments, subscribers and social posts.
 - [Content and design](/store/content/01-design/): the storefront's design, pages, menus, media, redirects and form messages.
 - [Reports](/store/reports/01-reports/): ready-made reports, the report builder and downloads.
 - [Purchasing](/store/purchasing/01-purchase-orders/): purchase orders, requisitions, suppliers, supplier invoices and returns.
@@ -5937,6 +5937,107 @@ The checkout box is never ticked for the shopper: they tick it themselves.
 
 ---
 
+# Social posts
+
+Address: https://guide.saleswim.com/store/promotions-marketing/15-social-posts/
+
+Your posts to your Facebook Page, Instagram, X and Reddit, with how each one went.
+
+## What this screen is for
+
+With the **Social media** add-on, you write a post once in the store's admin and send it to your own accounts: your **Facebook Page**, **Instagram**, **X** and **Reddit**. You can send it at once or at a time you choose. This screen lists your posts, newest first.
+
+Each row shows:
+
+- **Post**: its title, or the start of its text. Select it to open it.
+- **Accounts**: where it goes. An account that failed says *(failed)*.
+- **Status**:
+  - *Draft*: saved, not sent.
+  - *Scheduled*: waiting for its time.
+  - *Sending*: on its way, or waiting to be tried again.
+  - *Posted*: live on every account.
+  - *Partly posted*: live on some accounts, failed on others.
+  - *Failed*: not live anywhere.
+- **When**: when it was sent, or when it is due.
+
+Use **Show** to list only the posts with one status. Select **New post** to write one.
+
+## Steps
+
+1. Connect your accounts first, in **Settings → Integrations**. See [Facebook Page](/store/settings/18-facebook/), [Instagram](/store/settings/19-instagram/), [X](/store/settings/20-x/) and [Reddit](/store/settings/21-reddit/).
+2. Select **New post**, and see [A social post](/store/promotions-marketing/16-social-post/).
+
+## Good to know
+
+Each store uses its own accounts and its own keys. The platform never posts for you.
+
+- The screen lists the accounts that aren't connected. You can still share a saved post to them by hand with its **Share** buttons.
+- From a product's page in the admin, **Share on social media** starts a post with the product's name, its main picture and a link to it.
+- Every post, change and new attempt is recorded in the [audit log](/store/settings/09-audit/).
+
+## Related screens
+
+- [A social post](/store/promotions-marketing/16-social-post/)
+- [Integrations](/store/settings/13-integrations/)
+
+---
+
+# A social post
+
+Address: https://guide.saleswim.com/store/promotions-marketing/16-social-post/
+
+Write a post with a picture and a link, choose your accounts, and send it now or at a set time.
+
+## What this screen is for
+
+Write a post once and send it to the accounts you choose. After it is sent, the same screen shows the result for each account.
+
+The screen has these parts:
+
+- **Text**: what the post says.
+- **Title (Reddit)**: Reddit needs a title. The other platforms show only the text.
+- **Link**: a product, a collection, one of your pages, or another address that starts with `https://`. A product, collection or page must be live on your storefront. The link is added after the text, except on Reddit, where it becomes a link post.
+- **Picture**: one of the linked product's pictures, or one from the [media library](/store/content/05-media/). Instagram needs a picture. Reddit doesn't post pictures.
+- **Accounts**: tick the accounts to post to. Each shows its text count and limit, and whether it is connected.
+- **When**: **Post now**, or **Schedule** with a date and time.
+
+## Steps
+
+1. Write the **Text**. Add a **Title** if you post to Reddit.
+2. Choose a **Link** and a **Picture**, if you want them.
+3. Tick the **Accounts**. A count shown in red is over that account's limit: shorten the text or untick the account.
+4. Choose **Post now** or **Schedule**, then select the button with the same name. **Save as draft** keeps the post without sending it.
+5. Within a minute, each account shows **Posted** with **Open the post**, or **Failed** with the platform's reason. Select **Refresh** to see the latest.
+6. If an account failed, fix the cause, for example by connecting it again, then select **Send again** next to it.
+
+## Example record
+
+> A post with the text *Our linen cushions are back.*, a link to the product *Linen Cushion* and its main picture, sent to the Facebook Page, Instagram and X. On X, the text and the link count as 28 + 2 + 23 = 53 of 280 characters.
+
+## Where it is useful
+
+- **A new product or collection**: start from the product's page with **Share on social media**.
+- **A sale that starts at a set time**: schedule the post for that time.
+
+## Good to know
+
+Caution:
+X charges your X developer account for every post, and more for a post with a link. A post to X that fails is not sent again by itself, in case it was posted anyway. Check X, then select **Send again** if it isn't there.
+
+- The limits are: X 280 characters, where any link counts as 23; Instagram 2,200; Facebook and Reddit are much longer.
+- Instagram can't be ticked without a picture. Instagram accepts JPEG pictures only, so the store makes a JPEG copy for it.
+- A draft or a scheduled post can be changed or deleted until it is sent. A sent post stays as it is. Deleting it here doesn't remove it from the platform.
+- If a platform is busy or can't be reached, the store tries again after 5 and then 10 minutes (not on X).
+- If a platform refuses your keys, the post fails and the account's card in **Settings → Integrations** shows *Needs attention*. Test the connection again there.
+- **Share by hand**: **Share on Facebook** (a post with a link), **Share on X** and **Share on Reddit** open the platform's own new-post page with the saved post filled in. You post from your own account there. This is free and needs no keys, but it can't be scheduled.
+
+## Related screens
+
+- [Social posts](/store/promotions-marketing/15-social-posts/)
+- [Media library](/store/content/05-media/)
+
+---
+
 # Purchase orders
 
 Address: https://guide.saleswim.com/store/purchasing/01-purchase-orders/
@@ -7748,7 +7849,7 @@ Connect your own services, such as your mail server, file storage, payments, map
 
 ## What this screen is for
 
-Your store can use your own accounts with outside services: your own file storage, your own mail server, Google Maps and Analytics, the AI provider for the [shop assistant](/store/assistant/01-settings/), Razorpay for online payments and MSG91 for SMS and WhatsApp. Add-ons bring more cards: [Shiprocket and EasyPost](/store/settings/17-shipping-carriers/) (Shipping carriers), [Mailchimp](/store/settings/16-mailchimp/) (Email marketing), and Zoho Books, Zoho CRM, Amazon.in, Flipkart and Tally Prime for the [integrations hub](/store/integrations-hub/01-hub/). Each card says whether it is set up and on.
+Your store can use your own accounts with outside services: your own file storage, your own mail server, Google Maps and Analytics, the AI provider for the [shop assistant](/store/assistant/01-settings/), Razorpay for online payments and MSG91 for SMS and WhatsApp. Add-ons bring more cards: [Shiprocket and EasyPost](/store/settings/17-shipping-carriers/) (Shipping carriers), [Mailchimp](/store/settings/16-mailchimp/) (Email marketing), [Facebook Page](/store/settings/18-facebook/), [Instagram](/store/settings/19-instagram/), [X](/store/settings/20-x/) and [Reddit](/store/settings/21-reddit/) (Social media), and Zoho Books, Zoho CRM, Amazon.in, Flipkart and Tally Prime for the [integrations hub](/store/integrations-hub/01-hub/). Each card says whether it is set up and on.
 
 [Picture: Settings, Integrations tab, with cards for Media storage (S3), Email (SMTP), Google Maps, Google Analytics, AI provider, Razorpay payments, Shiprocket (shipping in India), EasyPost (USPS, UPS, FedEx, DHL...), Mailchimp, MSG91 (SMS and WhatsApp), Zoho Books, Zoho CRM, Amazon.in, Flipkart and Tally Prime, each Not set up and Disabled, with a short description. Under them, Coming later: more payment providers (Stripe, PayPal), a tax provider (Stripe Tax, Avalara or TaxJar) and more marketing e-mail services (Brevo, Klaviyo).]
 
@@ -7780,7 +7881,7 @@ Each card's badge says *Not set up*, *Set up* or *Needs attention*, and under th
 
 Keys and passwords you enter are stored encrypted and never shown again. Leave such a field empty to keep the saved value.
 
-- Some add-ons put their own cards here, such as email marketing (Mailchimp) and shipping carriers.
+- Some add-ons put their own cards here, such as email marketing (Mailchimp), social media and shipping carriers.
 - The Google Maps key is public (it is used in the shopper's browser): restrict it to your store's domains in Google Cloud.
 
 ## Related screens
@@ -7991,6 +8092,181 @@ Return labels also come from these carriers: a prepaid return label from a retur
 - [Integrations](/store/settings/13-integrations/)
 - [Shipping](/store/sales/03-shipping/)
 - [A return](/store/sales/06-return/)
+
+---
+
+# Facebook Page
+
+Address: https://guide.saleswim.com/store/settings/18-facebook/
+
+Connect your Facebook Page so the store can post to it.
+
+## What this screen is for
+
+With the **Social media** add-on, the store posts to your Facebook Page from [Social posts](/store/promotions-marketing/15-social-posts/). It uses your own Meta developer app. Posting to a Page you manage needs no review by Meta, and it is free.
+
+The card has these fields:
+
+- **Page ID**: your Page's number.
+- **App ID (optional)**, **App secret (optional)**: your app's ID and secret. With them, the test turns a short-lived token into the Page's own token, which does not expire.
+- **Page access token**: a Page token, or a user token together with the app ID and secret.
+
+## Steps
+
+1. Sign in at **developers.facebook.com** with the Facebook account that manages your Page, and create an app of the business kind.
+2. Give the app the permissions **pages_manage_posts** and **pages_read_engagement**.
+3. In Meta's **Graph API Explorer**, choose your app, ask for a user token with those permissions, and choose your Page. Copy the token.
+4. Find your **Page ID**: Page → About → Page transparency, or the Explorer shows it next to the Page.
+5. Optional: copy the **App ID** and **App secret** from the app's dashboard (App settings → Basic).
+6. In the store, open **Settings → Integrations → Facebook Page**, enter the values, tick **Enabled** and select **Save**.
+7. Select **Test connection**. It says *Connected to the Page "…"*. If you gave the app ID and secret, it also says that the token was replaced by the Page's own token, which does not expire.
+
+## Example record
+
+> The demo store has no Facebook Page connected: it shows **Not set up**.
+
+## Good to know
+
+The token and the app secret are stored encrypted and never shown again. Leave a field empty to keep the saved value.
+
+- Without the app ID and secret, a token from the Explorer stops working after about an hour or two. Posts then fail with *Facebook refused the request*, and the card shows *Needs attention*.
+- A post with a picture goes up as a photo, with the text and the link under it. A post without a picture shows the link's preview.
+- Meta changes its developer screens from time to time. If a name here doesn't match, look for the same permission names.
+
+## Related screens
+
+- [Integrations](/store/settings/13-integrations/)
+- [Social posts](/store/promotions-marketing/15-social-posts/)
+
+---
+
+# Instagram
+
+Address: https://guide.saleswim.com/store/settings/19-instagram/
+
+Connect your Instagram professional account so the store can post pictures to it.
+
+## What this screen is for
+
+With the **Social media** add-on, the store posts pictures to your Instagram account from [Social posts](/store/promotions-marketing/15-social-posts/). Your account must be a **professional** account (Business or Creator). Posting to your own account is free, up to 100 posts a day.
+
+The card has these fields:
+
+- **Instagram account ID**: your account's number.
+- **Access token**: the token for your account.
+
+## Steps
+
+1. In the Instagram app, switch your account to a professional account if it isn't one yet (Settings → Account type and tools).
+2. Sign in at **developers.facebook.com** and create an app with the **Instagram API** (Instagram Login).
+3. Add your Instagram account to the app, and give it **instagram_business_basic** and **instagram_business_content_publish**.
+4. Make an access token for your account in the app's dashboard, and copy it and the account ID shown next to the account.
+5. In the store, open **Settings → Integrations → Instagram**, enter both, tick **Enabled** and select **Save**.
+6. Select **Test connection**. It says *Connected as @…*.
+
+## Example record
+
+> The demo store has no Instagram account connected: it shows **Not set up**.
+
+## Good to know
+
+An Instagram token lasts 60 days. Every week, the store renews it for you. If a renewal fails, the card shows *Needs attention*: make a new token and enter it.
+
+- Every Instagram post needs a picture. A post without one can't select Instagram.
+- Instagram takes JPEG pictures only. The store makes a JPEG copy of your picture for it.
+- Links in an Instagram caption can't be clicked. The link is still in the text.
+
+## Related screens
+
+- [Integrations](/store/settings/13-integrations/)
+- [A social post](/store/promotions-marketing/16-social-post/)
+
+---
+
+# X
+
+Address: https://guide.saleswim.com/store/settings/20-x/
+
+Connect your X account so the store can post to it. X charges for each post.
+
+## What this screen is for
+
+With the **Social media** add-on, the store posts to your X account from [Social posts](/store/promotions-marketing/15-social-posts/). It uses an app in your own X developer account.
+
+Caution:
+X charges for every post, from the prepaid credits in your developer account. At the end of 2026 it was about US$0.015 a post, and about US$0.20 for a post with a link. X sets these prices, not this store, and can change them. Check them in X's developer console.
+
+The card has four keys:
+
+- **API key (consumer key)** and **API key secret**: your app's keys.
+- **Access token** and **Access token secret**: your account's keys for the app.
+
+## Steps
+
+1. Sign in at **console.x.com** with the X account to post from, and create a project and an app.
+2. In the app's settings, set the permission to **Read and write**.
+3. Add credits to the developer account.
+4. Under the app's keys, copy the **API key** and **API key secret**. Then generate the **Access token** and **Access token secret**. Generate them after setting Read and write, or they can't post.
+5. In the store, open **Settings → Integrations → X**, enter the four keys, tick **Enabled** and select **Save**.
+6. Select **Test connection**. It says *Connected as @…*. The test doesn't post anything.
+
+## Example record
+
+> The demo store has no X account connected: it shows **Not set up**.
+
+## Good to know
+
+- A post to X can be 280 characters long. Any link counts as 23, whatever its length.
+- A post that fails is not sent again by itself, in case X posted it anyway. Check X first, then use **Send again**.
+- Without keys, the **Share on X** button of a saved post opens X with the post filled in. You post from your own account there, at no cost.
+
+## Related screens
+
+- [Integrations](/store/settings/13-integrations/)
+- [A social post](/store/promotions-marketing/16-social-post/)
+
+---
+
+# Reddit
+
+Address: https://guide.saleswim.com/store/settings/21-reddit/
+
+Connect a Reddit app that Reddit has approved, or share posts to Reddit by hand.
+
+## What this screen is for
+
+With the **Social media** add-on, the store posts to a subreddit, or to your Reddit profile, from [Social posts](/store/promotions-marketing/15-social-posts/).
+
+Caution:
+Reddit lets only apps it has approved in writing use its API. It stopped taking new requests on 31 October 2026. Connect this card only if Reddit has already approved your app. Without one, use the **Share on Reddit** button of a saved post instead: it opens Reddit with the post filled in, for you to post yourself.
+
+The card has these fields:
+
+- **App client ID** and **App secret**: your approved app's keys. It must be a *script* app.
+- **Reddit username** and **Reddit password**: the account to post as.
+- **Subreddit to post to**: the name without *r/*. Leave it empty to post to your profile.
+
+## Steps
+
+1. At **reddit.com/prefs/apps**, open your approved *script* app. Copy its client ID (under the app's name) and its secret.
+2. In the store, open **Settings → Integrations → Reddit**, enter the values, tick **Enabled** and select **Save**.
+3. Select **Test connection**. It says *Connected as u/…* and where posts go.
+
+## Example record
+
+> The demo store has no Reddit app connected: it shows **Not set up**.
+
+## Good to know
+
+- Reddit needs a title. Write one in the post's **Title** field.
+- A post with a link becomes a link post. A post without one becomes a text post. Pictures aren't sent to Reddit.
+- Many subreddits have their own rules for posts from shops. Read them before you post.
+- An account that signs in with two-step verification can't be used with a password here.
+
+## Related screens
+
+- [Integrations](/store/settings/13-integrations/)
+- [A social post](/store/promotions-marketing/16-social-post/)
 
 ---
 
@@ -8570,6 +8846,10 @@ The words used in Enroll, the eCommerce Store and this guide.
 Address: https://guide.saleswim.com/help/whats-new/
 
 What each version of this guide covers, newest first.
+
+## Version 1.8 — 31 December 2026
+
+- **Post to your social media accounts:** with the new **Social media** add-on, connect your own Facebook Page, Instagram account, X account and an approved Reddit app. Write a post once, with a picture and a link to a product, collection or page, and send it to them now or at a set time. Each account then shows its result. A product's page has **Share on social media**, and every saved post has **Share** buttons that open the platform with the post filled in. X charges your X account for each post. See [Social posts](/store/promotions-marketing/15-social-posts/), [A social post](/store/promotions-marketing/16-social-post/), and how to connect [Facebook](/store/settings/18-facebook/), [Instagram](/store/settings/19-instagram/), [X](/store/settings/20-x/) and [Reddit](/store/settings/21-reddit/).
 
 ## Version 1.7 — 31 December 2026
 
