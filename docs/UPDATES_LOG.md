@@ -2,6 +2,12 @@
 
 The guide pages and pictures changed because a screen in Enroll or the store app changed, newest first.
 
+## 2026-12-31 — the Website setting's https:// hint (store app CR-61)
+
+- **Store app change:** Settings → General, the Website field says *Start with https://, for example https://www.example.com*.
+- **Page:** [General](../src/content/docs/store/settings/01-general.mdx), a line under *Good to know*.
+- **Picture:** `store/settings-general.png` not retaken (the hint is a small line under the field).
+
 ## 2026-12-31 — packages: "What will your website do?" (store app CR-59)
 
 - **Enroll change:** sign-up has a new Step 2, the package (Website, Catalog or Online store); the later steps are one number higher (Store created is Step 8). The package decides the modules and the plans offered, and the review shows it. A store's billing page has **Package** cards and the button **Save package and plan**.
