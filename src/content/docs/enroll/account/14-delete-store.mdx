@@ -1,0 +1,83 @@
+---
+title: Delete your store
+description: Delete a store and everything in it for good, after a backup, with 7 days to change your mind.
+sidebar:
+  order: 14
+---
+
+import ScreenInfo from '../../../../components/ScreenInfo.astro';
+import Shot from '../../../../components/Shot.astro';
+import { Aside, Steps } from '@astrojs/starlight/components';
+
+<ScreenInfo where="Enroll → A store → Billing → Delete store…" who="The store's owner" time="3 minutes, then 7 days" />
+
+## What this screen is for
+
+You delete a store **permanently**: its products, orders, customers, pages and pictures, its database and its address. Only you, the store's owner, can ask for this.
+
+If you only want to stop paying, you don't need this: [cancel the subscription](/enroll/account/06-store-billing/#cancel-the-subscription) instead. The store then stays until the end of the period you have paid for.
+
+<Aside type="caution" title="This can't be undone">
+Once the 7 days are over, the store is gone. A backup is kept for 30 days, but only the platform can restore it, and the store's name and address may by then belong to someone else.
+</Aside>
+
+<Shot src="enroll/account-store-delete.png" alt="Delete your store: a red box titled Delete Demo Home & Living permanently, with What happens in four steps, what is kept, two ticks (the backup, and that the name and address become free), the store's name and your password to type, and the Delete my store in 7 days and Cancel buttons." caption="Deleting a store." />
+
+<ol class="cg-callouts">
+	<li>The store you are deleting.</li>
+	<li><strong>What happens</strong>, in order. Below it: <strong>what is kept</strong>.</li>
+	<li>Tick that a backup is made first and kept for 30 days.</li>
+	<li>Tick that, once the store is deleted, <strong>its name and its address are free</strong>, and someone else can use them for their store.</li>
+	<li>Type the store's name exactly as shown. Capitals don't matter.</li>
+	<li>Your EnrollNow password.</li>
+	<li><strong>Delete my store in 7 days</strong>. <strong>Cancel</strong> goes back to Billing.</li>
+</ol>
+
+## Delete a store
+
+<Steps>
+
+1. **My Stores** → **View** → **Billing**. At the bottom, in **Delete this store**, select **Delete store…**.
+2. Read **What happens**.
+3. Tick both boxes, type the store's name and your password.
+4. Select **Delete my store in 7 days**. Billing says the store will be deleted, and when. If something is wrong, the form says what (for example *Your password is not right.*) and nothing changes.
+
+</Steps>
+
+## What happens next
+
+- **At once:** the store closes. Shoppers and your team can't open it. You get an email saying when it will be deleted.
+- **For 7 days:** you can change your mind. Billing shows **Your store will be deleted**, with the date and time (in UTC), who asked for it and from which internet (IP) address, and a **Cancel the deletion** button. Cancelling opens the store again as it was.
+- **After 7 days:**
+  1. An encrypted backup of the store is made. If the backup fails, **nothing is deleted**. Billing then says the deletion is *waiting for the platform team*, who fix it and run it again. Until they do, you can still cancel.
+  2. The Razorpay subscription is cancelled. Nothing is refunded by itself.
+  3. The store is removed: its database, its pictures and files, and its address. An address of your own (your own domain) stays with you, but it no longer opens the store. Remove its records at your domain provider.
+  4. You get an email that the store has been deleted.
+
+## What is kept
+
+- **Your invoices and payments.** They stay in [Billing](/enroll/account/09-billing/) for your accounts.
+- **Your EnrollNow account.** You can sign in and create a new store.
+- **A record of the deletion**, for the platform: who asked for it, when, and from which internet address.
+
+## Good to know
+
+- **The name and address become free.** Once the store is deleted, anyone (you too) can create a store with the same name and address.
+- **The backup** is kept for 30 days and then removed. If you need your data back within that time, [contact support](/enroll/account/11-support/) straight away.
+- **Who can do this:** the store's owner and the platform's super admin. Your team in the store admin can't.
+- **A store can't be deleted** while a deletion is already waiting, or when it is used as a template by the platform.
+
+## Example record
+
+| Field | Example |
+|---|---|
+| Store | Demo Home & Living |
+| Address | demohome.yourplatform.example |
+| Asked for | 1 January 2027, 10:15 |
+| Deleted on | 8 January 2027, about 10:15 |
+
+## Related screens
+
+- [A store's billing](/enroll/account/06-store-billing/)
+- [Billing for all your stores](/enroll/account/09-billing/)
+- [Support](/enroll/account/11-support/)

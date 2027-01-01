@@ -34,6 +34,7 @@ The whole guide as one text file: https://guide.saleswim.com/llms-full.txt
 - [Support](https://guide.saleswim.com/enroll/account/11-support/): How to contact the Enroll team for help.
 - [Settings](https://guide.saleswim.com/enroll/account/12-settings/): Your name, email, phone and password, and verifying your email.
 - [Common tasks](https://guide.saleswim.com/enroll/account/13-common-tasks/): Short recipes for the things store owners do most in Enroll.
+- [Delete your store](https://guide.saleswim.com/enroll/account/14-delete-store/): Delete a store and everything in it for good, after a backup, with 7 days to change your mind.
 - [Create your account](https://guide.saleswim.com/enroll/sign-up/01-create-account/): The first screen of Enroll, where you give your name, email, phone number and a password.
 - [Verify your email](https://guide.saleswim.com/enroll/sign-up/02-verify-email/): Enter the 6-digit code Enroll sent to your email.
 - [About your business](https://guide.saleswim.com/enroll/sign-up/03-about-your-business/): Step 1 of the store setup — a few questions that personalise your store.

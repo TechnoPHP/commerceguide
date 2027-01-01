@@ -127,7 +127,10 @@ try {
 			await page.click('.tab-link[data-tab=modules]');
 			await shot(page, 'account-store-edit-modules.png', ['.tab-link[data-tab=modules]@right', '#tab-modules .eyebrow', '#tab-modules .eyebrow{Add-ons}', '#tab-modules form button@right', '#tab-modules button{Add with}@right']);
 			await open(page, `${s}/billing`);
-			await shot(page, 'account-store-billing.png', ['.card.mb-3 .card-body@corner', '.package-card.is-selected', '.billing-toggle', '.plan-card.is-selected', '#billingPlanForm > button.btn-primary@corner', '.card.mb-3 .btn-secondary@right']);
+			await shot(page, 'account-store-billing.png', ['.card.mb-3 .card-body@corner', '.package-card.is-selected', '.billing-toggle', '.plan-card.is-selected', '#billingPlanForm > button.btn-primary@corner', '.card.mb-3 .btn-secondary@right', '.card.mt-3 .btn-danger@right']);
+			// Store app CR-66: the form to delete the store. Only opened, never sent.
+			await open(page, `${s}/delete`);
+			await shot(page, 'account-store-delete.png', ['.card-header', 'ol', 'input[name=backup]@right', 'input[name=consent]@right', '#confirm-name', '#confirm-password', '#storeDeletionForm .btn-danger@corner']);
 			await open(page, `${s}/pay`);
 			if (page.url().endsWith('/pay')) {
 				await shot(page, 'account-store-pay.png', ['.card-header', '.details-list li:last-child', 'form button.btn-primary@corner']);

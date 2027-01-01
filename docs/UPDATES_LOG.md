@@ -2,6 +2,20 @@
 
 The guide pages and pictures changed because a screen in Enroll or the store app changed, newest first.
 
+## 2027-01-01 — delete a store permanently (store app CR-66)
+
+- **Enroll change:** a store's Billing page has a **Delete this store** box. Its form asks for two ticks (a backup first; the name and address become free for someone else), the store's name and the owner's password. The store closes at once and is deleted after 7 days, and the owner can cancel until then. The super admin's own form is a team screen and isn't in the guide.
+- **New page:** [Delete your store](../src/content/docs/enroll/account/14-delete-store.mdx).
+- **Pages changed:**
+  - [A store's billing](../src/content/docs/enroll/account/06-store-billing.mdx): marker 7, a *Delete the store* section, and a related link;
+  - [Common tasks](../src/content/docs/enroll/account/13-common-tasks.mdx): *Delete a store permanently*;
+  - What's new 1.9.
+- **Pictures** (`OWNER_EMAIL=asha.owner+my9z197k@example.com ONLY=pick PICTURES=account-store-billing,account-store-delete npm run shots:enroll-owner`):
+  - `enroll/account-store-delete.png` is new. The script only opens the form and never sends it.
+  - `enroll/account-store-billing.png` was retaken with the new box (marker 7).
+- **Help link:** Enroll's `config/guide_links.php` maps `user.stores.delete` to the new page.
+- Team pages not changed.
+
 ## 2027-01-01 — pictures for the social media pages (store app CR-65)
 
 - **Demo store:** local Enroll gave *Demo Home & Living* the Social media add-on (free, as a super admin does on the store's Modules tab), and the store has one draft post, *Velvet cushions, back in six colours*, for the Facebook Page, X and Reddit. No account is connected. The demo products have no pictures, so the draft has none and Instagram can't be ticked.
