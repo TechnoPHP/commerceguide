@@ -6,6 +6,7 @@ sidebar:
 ---
 
 import ScreenInfo from '../../../../components/ScreenInfo.astro';
+import Shot from '../../../../components/Shot.astro';
 import { Aside } from '@astrojs/starlight/components';
 
 <ScreenInfo where="Store → Settings → Integrations → X" who="Store owners" permission="integrations.view (integrations.manage to change)" module="Social media" time="Fifteen minutes" />
@@ -18,10 +19,18 @@ With the **Social media** add-on, the store posts to your X account from [Social
 X charges for every post, from the prepaid credits in your developer account. At the end of 2026 it was about US$0.015 a post, and about US$0.20 for a post with a link. X sets these prices, not this store, and can change them. Check them in X's developer console.
 </Aside>
 
-The card has four keys:
+<Shot src="store/settings-integration-x.png" alt="The X card: a Not set up badge, a short description with X's prices, an unticked Enabled box, API key (consumer key), API key secret, Access token, Access token secret, a Save button, and Test the connection with a Test connection button." caption="The X card." />
 
-- **API key (consumer key)** and **API key secret**: your app's keys.
-- **Access token** and **Access token secret**: your account's keys for the app.
+<ol class="cg-callouts">
+	<li><strong>Not set up</strong>: the card's state. It says <em>Set up</em> once saved, and <em>Needs attention</em> if X refuses the keys.</li>
+	<li><strong>Enabled</strong>: tick it to let the store post to the account.</li>
+	<li><strong>API key (consumer key)</strong>: your app's key.</li>
+	<li><strong>API key secret</strong>: your app's secret.</li>
+	<li><strong>Access token</strong>: your account's token for the app.</li>
+	<li><strong>Access token secret</strong>: your account's secret for the app.</li>
+	<li><strong>Save</strong>.</li>
+	<li><strong>Test connection</strong>: checks the keys with the platform.</li>
+</ol>
 
 ## Steps
 

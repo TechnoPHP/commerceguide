@@ -6,6 +6,7 @@ sidebar:
 ---
 
 import ScreenInfo from '../../../../components/ScreenInfo.astro';
+import Shot from '../../../../components/Shot.astro';
 import { Aside } from '@astrojs/starlight/components';
 
 <ScreenInfo where="Store → Settings → Integrations → Facebook Page" who="Store owners" permission="integrations.view (integrations.manage to change)" module="Social media" time="Twenty minutes" />
@@ -14,11 +15,18 @@ import { Aside } from '@astrojs/starlight/components';
 
 With the **Social media** add-on, the store posts to your Facebook Page from [Social posts](/store/promotions-marketing/15-social-posts/). It uses your own Meta developer app. Posting to a Page you manage needs no review by Meta, and it is free.
 
-The card has these fields:
+<Shot src="store/settings-integration-facebook.png" alt="The Facebook Page card: a Not set up badge, a short description, an unticked Enabled box, Page ID, App ID (optional, to get a token that does not expire), Page access token (or a user token, with the app ID and secret), App secret (optional), a Save button, and Test the connection with a Test connection button." caption="The Facebook Page card." />
 
-- **Page ID**: your Page's number.
-- **App ID (optional)**, **App secret (optional)**: your app's ID and secret. With them, the test turns a short-lived token into the Page's own token, which does not expire.
-- **Page access token**: a Page token, or a user token together with the app ID and secret.
+<ol class="cg-callouts">
+	<li><strong>Not set up</strong>: the card's state. It says <em>Set up</em> once saved, and <em>Needs attention</em> if Facebook refuses the keys.</li>
+	<li><strong>Enabled</strong>: tick it to let the store post to the Page.</li>
+	<li><strong>Page ID</strong>: your Page's number.</li>
+	<li><strong>App ID (optional)</strong>: your app's ID. With it and the app secret, the test turns a short-lived token into the Page's own token, which does not expire.</li>
+	<li><strong>Page access token</strong>: a Page token, or a user token together with the app ID and secret.</li>
+	<li><strong>App secret (optional)</strong>: your app's secret.</li>
+	<li><strong>Save</strong>.</li>
+	<li><strong>Test connection</strong>: checks the keys with the platform.</li>
+</ol>
 
 ## Steps
 

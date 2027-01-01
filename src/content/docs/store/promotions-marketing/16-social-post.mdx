@@ -6,6 +6,7 @@ sidebar:
 ---
 
 import ScreenInfo from '../../../../components/ScreenInfo.astro';
+import Shot from '../../../../components/Shot.astro';
 import { Aside } from '@astrojs/starlight/components';
 
 <ScreenInfo where="Marketing → Social posts → New post (or a post)" who="Store owners and marketing staff" permission="social.manage" module="Social media" time="A few minutes" />
@@ -14,14 +15,19 @@ import { Aside } from '@astrojs/starlight/components';
 
 Write a post once and send it to the accounts you choose. After it is sent, the same screen shows the result for each account.
 
-The screen has these parts:
+<Shot src="store/marketing-social-post.png" alt="A draft social post: Text, Our velvet cushions are back, in six colours.; Title (Reddit); Link to A product, Velvet Cushion; Picture, none, with a Choose from the media library button; Accounts with Facebook Page, X and Reddit ticked and Instagram greyed out because it needs a picture, each with its text count and not connected; When, Post now or Schedule; Post now, Save as draft and Delete buttons; and Share by hand with Share on Facebook, Share on X and Share on Reddit." caption="A draft social post." />
 
-- **Text**: what the post says.
-- **Title (Reddit)**: Reddit needs a title. The other platforms show only the text.
-- **Link**: a product, a collection, one of your pages, or another address that starts with `https://`. A product, collection or page must be live on your storefront. The link is added after the text, except on Reddit, where it becomes a link post.
-- **Picture**: one of the linked product's pictures, or one from the [media library](/store/content/05-media/). Instagram needs a picture. Reddit doesn't post pictures.
-- **Accounts**: tick the accounts to post to. Each shows its text count and limit, and whether it is connected.
-- **When**: **Post now**, or **Schedule** with a date and time.
+<ol class="cg-callouts">
+	<li><strong>Text</strong>: what the post says.</li>
+	<li><strong>Title (Reddit)</strong>: Reddit needs a title. The other platforms show only the text.</li>
+	<li><strong>Link to</strong>: a product, a collection, one of your pages, or another address that starts with <code>https://</code>. A product, collection or page must be live on your storefront. The link is added after the text, except on Reddit, where it becomes a link post.</li>
+	<li><strong>Picture</strong>: one of the linked product's pictures, or one from the <a href="/store/content/05-media/">media library</a>. Reddit doesn't post pictures.</li>
+	<li><strong>Accounts</strong>: tick the accounts to post to. Each shows its text count and limit, and whether it is connected.</li>
+	<li><strong>Instagram</strong> can't be ticked without a picture.</li>
+	<li><strong>When</strong>: <strong>Post now</strong>, or <strong>Schedule</strong> with a date and time.</li>
+	<li><strong>Save as draft</strong>: keep the post without sending it. The button before it sends or schedules it.</li>
+	<li><strong>Share by hand</strong>: open the platform's own new-post page with the saved post filled in.</li>
+</ol>
 
 ## Steps
 
@@ -34,7 +40,7 @@ The screen has these parts:
 
 ## Example record
 
-> A post with the text *Our linen cushions are back.*, a link to the product *Linen Cushion* and its main picture, sent to the Facebook Page, Instagram and X. On X, the text and the link count as 28 + 2 + 23 = 53 of 280 characters.
+> Demo Home & Living has a draft: *Our velvet cushions are back, in six colours.*, titled *Velvet cushions, back in six colours*, with a link to the product *Velvet Cushion*, for the Facebook Page, X and Reddit. It has no picture, so Instagram can't be ticked. On X, the text and the link count 70 of 280 characters: 45 for the text, 2 for the line breaks before the link, and 23 for the link.
 
 ## Where it is useful
 

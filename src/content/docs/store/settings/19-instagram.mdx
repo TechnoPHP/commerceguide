@@ -6,6 +6,7 @@ sidebar:
 ---
 
 import ScreenInfo from '../../../../components/ScreenInfo.astro';
+import Shot from '../../../../components/Shot.astro';
 import { Aside } from '@astrojs/starlight/components';
 
 <ScreenInfo where="Store → Settings → Integrations → Instagram" who="Store owners" permission="integrations.view (integrations.manage to change)" module="Social media" time="Twenty minutes" />
@@ -14,10 +15,16 @@ import { Aside } from '@astrojs/starlight/components';
 
 With the **Social media** add-on, the store posts pictures to your Instagram account from [Social posts](/store/promotions-marketing/15-social-posts/). Your account must be a **professional** account (Business or Creator). Posting to your own account is free, up to 100 posts a day.
 
-The card has these fields:
+<Shot src="store/settings-integration-instagram.png" alt="The Instagram card: a Not set up badge, a short description, an unticked Enabled box, Instagram account ID, Access token, a Save button, and Test the connection with a Test connection button." caption="The Instagram card." />
 
-- **Instagram account ID**: your account's number.
-- **Access token**: the token for your account.
+<ol class="cg-callouts">
+	<li><strong>Not set up</strong>: the card's state. It says <em>Set up</em> once saved, and <em>Needs attention</em> if Instagram refuses the token.</li>
+	<li><strong>Enabled</strong>: tick it to let the store post to the account.</li>
+	<li><strong>Instagram account ID</strong>: your account's number.</li>
+	<li><strong>Access token</strong>: the token for your account.</li>
+	<li><strong>Save</strong>.</li>
+	<li><strong>Test connection</strong>: checks the keys with the platform.</li>
+</ol>
 
 ## Steps
 

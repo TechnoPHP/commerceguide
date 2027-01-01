@@ -148,6 +148,9 @@ const screens = [
 	['marketing-segment', firstLink(`${A}/marketing/segments`, `/segments/${uuid}`), m('main label{Name}', 'main h2{Customers who match}', 'main label{At least}', 'main label{Add a condition}', 'main button{Save segment}', 'main a.btn{Export subscribed}')],
 	['marketing-subscribers', `${A}/marketing/subscribers`, m('main a.btn{Export CSV}', 'main label{E-mail}', 'main label{Import CSV}', 'main select', 'main th{Status}@after', 'main th{Source}@after', 'main .badge{Subscribed}@right')],
 	['marketing-settings', `${A}/marketing/settings`, m('main label{Consent text}', 'main .form-check{Offer the newsletter}', 'main label{Confirmation e-mail subject}', 'main button{Save marketing settings}', 'main h2{Mailchimp}')],
+	// Store app CR-65: the Social media add-on. The demo store has one draft post and no account connected.
+	['marketing-social-posts', `${A}/marketing/social`, m('main a.btn{New post}', 'main label{Show}', 'main th{Accounts}@after', 'main .badge{Draft}@right', 'main th{When}@after')],
+	['marketing-social-post', firstLink(`${A}/marketing/social`, `/marketing/social/${uuid}`), m('main label{Text}', 'main label{Title (Reddit)}', 'main label{Link to}', 'main button{Choose from the media library}', 'main .form-check{Facebook Page}', 'main label{Instagram}@after', 'main .form-check{Schedule}', 'main button{Save as draft}', 'main h2{Share by hand}')],
 
 	['content-design', `${A}/design`, m('main h2{Live on your storefront}', 'main h2{Draft}', 'main button{Publish}', 'main button.nav-link{Layout}', 'main button.nav-link{Theme}', 'main h2{Classic}', 'main button{Use this layout}')],
 	['content-pages', `${A}/pages`, m('main button{New page}', 'main a.btn{Redirects}', 'main select', 'main a.btn{Build the home page}', 'main th{Status}@after', 'main .badge{Published}@right')],
@@ -223,6 +226,10 @@ const screens = [
 	['settings-stores', `${A}/settings/stores`, m('main h2{Stores}', 'main .badge{Main}@right', 'main button{Open}', 'main h3{New store}', 'main button{Make the store}')],
 	['settings-integration-mailchimp', `${A}/settings/integrations/mailchimp`, m('main .badge{Not set up}@right', 'main h3{Provided by the platform}', 'main label{Audience ID}', 'main label{API key}', 'main label{Webhook secret}', 'main button{Test connection}')],
 	['settings-integration-shiprocket', `${A}/settings/integrations/shiprocket`, m('main .badge{Not set up}@right', 'main label{API user e-mail}', 'main label{Webhook token}', 'main button{Test connection}')],
+	['settings-integration-facebook', `${A}/settings/integrations/facebook_page`, m('main .badge{Not set up}@right', 'main .form-check{Enabled}', 'main label{Page ID}', 'main label{App ID}', 'main label{Page access token}', 'main label{App secret}', 'main button{Save}', 'main button{Test connection}')],
+	['settings-integration-instagram', `${A}/settings/integrations/instagram`, m('main .badge{Not set up}@right', 'main .form-check{Enabled}', 'main label{Instagram account ID}', 'main label{Access token}', 'main button{Save}', 'main button{Test connection}')],
+	['settings-integration-x', `${A}/settings/integrations/x`, m('main .badge{Not set up}@right', 'main .form-check{Enabled}', 'main label{API key (consumer key)}', 'main label{API key secret}', 'main label{Access token}', 'main label{Access token secret}', 'main button{Save}', 'main button{Test connection}')],
+	['settings-integration-reddit', `${A}/settings/integrations/reddit`, m('main .badge{Not set up}@right', 'main .form-check{Enabled}', 'main label{App client ID}', 'main label{Reddit username}', 'main label{Subreddit}', 'main label{App secret}', 'main label{Reddit password}', 'main button{Save}', 'main button{Test connection}')],
 
 	['assistant-conversation', firstLink(`${A}/assistant/conversations`, `/assistant/conversations/${uuid}`), m('main h1', 'main button{Delete conversation}')],
 	['settings-integrations', `${A}/settings/integrations`, m('main h2{Media storage}', 'main h2{Email (SMTP)}', 'main h2{AI provider}', 'main h2{Razorpay}', 'main h2{Coming later}')],

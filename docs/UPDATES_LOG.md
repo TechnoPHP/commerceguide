@@ -2,6 +2,15 @@
 
 The guide pages and pictures changed because a screen in Enroll or the store app changed, newest first.
 
+## 2027-01-01 — pictures for the social media pages (store app CR-65)
+
+- **Demo store:** local Enroll gave *Demo Home & Living* the Social media add-on (free, as a super admin does on the store's Modules tab), and the store has one draft post, *Velvet cushions, back in six colours*, for the Facebook Page, X and Reddit. No account is connected. The demo products have no pictures, so the draft has none and Instagram can't be ticked.
+- **New pictures** (`STORE_HOST=demohome-my9z197k.shopify.local npm run shots:store -- --only=…`): `store/marketing-social-posts.png`, `store/marketing-social-post.png`, `store/settings-integration-facebook.png`, `store/settings-integration-instagram.png`, `store/settings-integration-x.png`, `store/settings-integration-reddit.png`, each with numbered notes on its page.
+- **Picture retaken:** `store/settings-integrations.png`, which now shows the four social cards; its description on [Integrations](../src/content/docs/store/settings/13-integrations.mdx) names them.
+- **Example record** on [A social post](../src/content/docs/store/promotions-marketing/16-social-post.mdx): now the demo's draft, with X's count (45 + 2 + 23 = 70 of 280).
+- **Help links:** `npm run help-links` added the six screens to the store admin's Help map (144 addresses).
+- Team pages not changed.
+
 ## 2026-12-31 — social media posts (store app CR-65)
 
 - **Store app change:** a new add-on, **Social media**. It adds Marketing → Social posts (a list, and a post with text, title, link, picture, accounts, Post now / Schedule / Save as draft, the result per account, Send again and the Share buttons), **Share on social media** on an active product's page, and four cards in Settings → Integrations: Facebook Page, Instagram, X and Reddit.
